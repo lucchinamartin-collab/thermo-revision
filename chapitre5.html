@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 5 — Changements d'état des corps purs | Thermo Révision</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/common.js"></script>
+<script defer src="assets/js/widgets.js"></script>
+</head>
+<body data-page="chap5">
+<nav class="topnav"><div class="container">
+<a class="brand" href="index.html">🌡️ Thermo Révision</a>
+<a class="navlink" data-nav="accueil" href="index.html">Accueil</a>
+<details><summary>Chapitres ▾</summary><div class="dropdown">
+<a href="chapitre1.html">1 · Description des systèmes</a>
+<a href="chapitre2.html">2 · Énergie — premier principe</a>
+<a href="chapitre3.html">3 · Entropie — deuxième principe</a>
+<a href="chapitre4.html">4 · Machines thermiques</a>
+<a href="chapitre5.html">5 · Changements d'état</a>
+</div></details>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
+</div></nav>
+<main class="container">
+
+<h1>Chapitre 5 — Changements d'état des corps purs</h1>
+<div class="keypoint"><span class="tag">Objectifs (questions de cours)</span>
+Savoir représenter et lire le diagramme de phase \((P,T)\) (points triple et critique, cas de l'eau) et le diagramme de Clapeyron \((P,v)\) ; énoncer et <strong>démontrer le théorème des moments</strong> pour \(v\), \(u\), \(h\), \(s\) ; établir la <strong>relation entre enthalpie et entropie de changement d'état</strong> ; connaître les changements d'état hors équilibre (évaporation, ébullition, retards, états métastables) et quelques applications.</div>
+
+<div class="sommaire"><strong>Sommaire</strong><ul>
+<li><a href="#s1">1. Diagramme de phase (P, T)</a></li>
+<li><a href="#s2">2. Diagramme de Clapeyron (P, v)</a></li>
+<li><a href="#s3">3. Théorème des moments (démonstration)</a></li>
+<li><a href="#s4">4. Enthalpie et entropie de changement d'état (démos)</a></li>
+<li><a href="#s5">5. Diagramme des frigoristes</a></li>
+<li><a href="#s6">6. Hors équilibre : évaporation, ébullition, retards</a></li>
+<li><a href="#s7">7. Applications</a></li>
+</ul></div>
+
+<h2 id="s1">1. Diagramme de phase dans le plan (P, T) <span class="qc">Question de cours n°1</span></h2>
+<div class="definition"><span class="tag">Diagramme (P, T) d'un corps pur</span>
+On y représente les <strong>domaines de stabilité</strong> des phases <strong>solide</strong>, <strong>liquide</strong> et <strong>vapeur</strong>, séparés par trois courbes d'<strong>équilibre diphasé</strong> :
+<ul>
+<li><strong>courbe de sublimation</strong> (équilibre solide–vapeur), du bas jusqu'au <strong>point triple</strong> ;</li>
+<li><strong>courbe de vaporisation</strong> (équilibre liquide–vapeur), du point triple au <strong>point critique</strong> ; au-delà, pas de distinction liquide/vapeur : <strong>fluide supercritique</strong> ;</li>
+<li><strong>courbe de fusion</strong> (équilibre solide–liquide), quasi <strong>verticale</strong> (la pression influence peu la température de fusion).</li>
+</ul>
+<strong>Point triple</strong> \((T_t, P_t)\) : les <strong>trois phases coexistent</strong>. Pour l'eau : \(T_t = 273{,}16\ \text{K}\) (0,01 °C), \(P_t = 611\ \text{Pa}\).
+<strong>Point critique</strong> \((T_c, P_c)\) : fin de la courbe de vaporisation. Pour l'eau : \(T_c = 647\ \text{K}\), \(P_c = 221\ \text{bar}\).
+<strong>Cas particulier de l'eau</strong> : la courbe de fusion a une <strong>pente négative</strong> (\(dP/dT < 0\)) car la glace est <strong>moins dense</strong> que l'eau liquide (la glace flotte) : comprimer de la glace <em>fund</em> à température plus basse. C'est aussi pourquoi le patinage est possible.</div>
+
+<div id="widget-phase" class="widget"></div>
+
+<h2 id="s2">2. Diagramme de Clapeyron (P, v) et isothermes de Andrew <span class="qc">Question de cours n°2</span></h2>
+<div class="definition"><span class="tag">Allure des isothermes (diagramme de Clapeyron)</span>
+On trace \(P(v)\) à \(T\) imposée pour un corps pur :
+<ul>
+<li><strong>\(T > T_c\)</strong> : isotherme <strong>monotone décroissante</strong>, sans palier — le fluide reste <strong>supercritique</strong>, on passe continûment d'un état « gazeux » à un état « liquide » sans changement d'état.</li>
+<li><strong>\(T < T_c\)</strong> : en comprimant la vapeur, \(P\) augmente jusqu'à la <strong>pression de vapeur saturante</strong> \(P_{sat}(T)\), puis apparaît un <strong>palier horizontal</strong> : à \(T\) et \(P = P_{sat}(T)\) <strong>constantes</strong>, la vapeur se <strong>liquéfie</strong> et le volume massique <strong>diminue</strong> de \(v_v\) (vapeur saturante) à \(v_l\) (liquide saturant) — c'est la zone <strong>diphasée liquide–vapeur</strong>. Une fois tout liquéfié, \(P\) remonte <strong>très raide</strong> : le liquide est <strong>très peu compressible</strong>.</li>
+<li><strong>\(T = T_c\)</strong> : le palier se réduit à un <strong>point d'inflexion à tangente horizontale</strong> : le <strong>point critique</strong>.</li>
+</ul>
+<strong>Justification qualitative</strong> : tant que les deux phases coexistent à l'équilibre, \(T\) et \(P\) sont <strong>imposées l'une par l'autre</strong> (\(P = P_{sat}(T)\)) ; seul le <strong>titre</strong> (proportion vapeur/liquide) change le volume — d'où le palier. Hors de cette zone, une seule phase est présente et \(P\) varie avec \(v\).</div>
+
+<h2 id="s3">3. Composition d'un mélange diphasé : le théorème des moments</h2>
+<div class="definition"><span class="tag">Titre massique</span>
+Dans un mélange diphasé liquide–vapeur de masse totale \(m = m_l + m_v\), on définit le <strong>titre massique en vapeur</strong> (ou <strong>qualité</strong>) :
+\[ x = \frac{m_v}{m} \qquad \text{avec} \qquad 1 - x = \frac{m_l}{m}. \]
+\(x = 0\) : liquide saturant pur ; \(x = 1\) : vapeur saturante pure ; \(0 < x < 1\) : mélange diphasé sur le palier.</div>
+
+<div class="demo"><span class="tag">Démonstration 1 — Théorème des moments <span class="qc">Question de cours n°3</span></span>
+<p><strong>Énoncé</strong> : dans un mélange diphasé à l'équilibre, toute <strong>fonction d'état massique extensive</strong> \(f\) (\(v\), \(u\), \(h\), \(s\)…) du mélange est la <strong>moyenne pondérée par les masses</strong> des valeurs dans chaque phase :</p>
+\[ f = (1 - x)\,f_l + x\,f_v \]
+<p><strong>Démonstration pour le volume massique \(v\)</strong> :</p>
+<ol>
+<li>Le volume total est la somme des volumes de chaque phase : \(V = V_l + V_v\).</li>
+<li>Par définition des volumes massiques de chaque phase : \(V_l = m_l v_l\) et \(V_v = m_v v_v\).</li>
+<li>Le volume massique du mélange vaut :</li>
+\[ v = \frac{V}{m} = \frac{m_l v_l + m_v v_v}{m} = \frac{m_l}{m}v_l + \frac{m_v}{m}v_v. \]
+<li>Or \(\dfrac{m_v}{m} = x\) et \(\dfrac{m_l}{m} = 1 - x\), donc \(v = (1-x)v_l + x v_v\).</li>
+</ol>
+<p><strong>Généralisation à \(u\), \(h\), \(s\)</strong> : ces grandeurs sont <strong>extensives</strong>, donc <strong>additives</strong> : \(U = U_l + U_v = m_l u_l + m_v u_v\), et en divisant par \(m\) on obtient \(u = (1-x)u_l + x u_v\). Même raisonnement pour \(H\) et \(S\), d'où \(h = (1-x)h_l + x h_v\) et \(s = (1-x)s_l + x s_v\).</p>
+<div class="result"><span class="tag">Résultat — théorème des moments</span>\[ \boxed{v = (1-x)v_l + x v_v \quad ; \quad u = (1-x)u_l + x u_v \quad ; \quad h = (1-x)h_l + x h_v \quad ; \quad s = (1-x)s_l + x s_v} \]</div>
+<p>Graphiquement, sur le palier du diagramme \((P, v)\), le point représentatif du mélange se déplace <strong>linearement</strong> entre \(v_l\) (\(x=0\)) et \(v_v\) (\(x=1\)) : les fractions massiques sont des <strong>rapports de segments</strong> (« règle des moments » ou « règle du levier »).</p>
+</div>
+
+<div id="widget-moments" class="widget"></div>
+
+<h2 id="s4">4. Enthalpie et entropie de changement d'état</h2>
+<div class="definition"><span class="tag">Définitions</span>
+À la température \(T\) de changement d'état (sous \(P = P_{sat}(T)\)) :
+<ul>
+<li><strong>enthalpie massique de changement d'état</strong> (ou <strong>chaleur latente massique</strong>) : \(L(T) = h_{\text{phase finale}}(T) - h_{\text{phase initiale}}(T)\). Exemple : \(L_{vap}(T) = h_v(T) - h_l(T)\) ; pour l'eau à 100 °C, \(L_{vap} \approx 2257\ \text{kJ/kg}\).</li>
+<li><strong>entropie massique de changement d'état</strong> : \(\Delta s(T) = s_{\text{final}}(T) - s_{\text{initial}}(T)\).</li>
+</ul>
+La chaleur latente correspond à l'énergie nécessaire pour <strong>casser les liaisons</strong> entre molécules (liquide → gaz) <strong>sans varier la température</strong>.</div>
+
+<div class="demo"><span class="tag">Démonstration 2 — Relation entre enthalpie et entropie de changement d'état <span class="qc">Question de cours n°4</span></span>
+<p>Considérons la vaporisation <strong>réversible</strong> d'une masse \(m\) de liquide pur à \(T\) constante, sous \(P = P_{sat}(T)\) constante (transformation isotherme <strong>et</strong> isobare, réversible car à l'équilibre des phases).</p>
+<ol>
+<li>1er principe avec \(H\) (chapitre 2, monobare avec \(P_i = P_f = P_{ext}\)) : le transfert thermique reçu vaut \[ Q = \Delta H = m\,(h_v - h_l) = m\,L_{vap}(T). \]</li>
+<li>2nd principe : la transformation est <strong>réversible</strong> et <strong>isotherme</strong> à \(T\), donc \[ \Delta S = S_{éch} = \frac{Q}{T} = \frac{m\,L_{vap}(T)}{T}. \]</li>
+<li>Mais \(\Delta S = m\,(s_v - s_l) = m\,\Delta s_{vap}\). En identifiant :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{L_{vap}(T) = T\,\Delta s_{vap}(T) \qquad \text{soit} \qquad h_v - h_l = T\,(s_v - s_l)} \]</div>
+<p><strong>Autre démonstration (potentiels chimiques)</strong> : à l'équilibre des phases, les enthalpies libres massiques \(g = h - Ts\) sont égales : \(g_l = g_v\), donc \(h_l - T s_l = h_v - T s_v\), d'où le même résultat. Valable pour <strong>tout</strong> changement d'état (fusion, sublimation…) : \(\boxed{\Delta h_{\text{chgt}}(T) = T\,\Delta s_{\text{chgt}}(T)}\).</p>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 3 — Relation de Clapeyron (bonus)</span>
+<ol>
+<li>Le long de la courbe d'équilibre \(P_{sat}(T)\), les deux phases restent à l'équilibre : \(dg_l = dg_v\).</li>
+<li>Or \(dg = -s\,dT + v\,dP\) (identité thermodynamique pour \(g = h - Ts\)). Donc \(-s_l\,dT + v_l\,dP = -s_v\,dT + v_v\,dP\).</li>
+<li>En réarrangeant : \(\dfrac{dP}{dT} = \dfrac{s_v - s_l}{v_v - v_l} = \dfrac{\Delta s_{vap}}{\Delta v}\), puis avec \(\Delta s_{vap} = L_{vap}/T\) :</li>
+</ol>
+<div class="result"><span class="tag">Résultat — relation de Clapeyron</span>\[ \boxed{\frac{dP_{sat}}{dT} = \frac{L_{vap}(T)}{T\,(v_v - v_l)}} \]</div>
+<p>Cette relation explique la <strong>pente de la courbe de vaporisation</strong> et permet de calculer \(P_{sat}(T)\) si \(L_{vap}\) est connu (utilisée dans le schéma interactif du §1).</p>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 4 — Variation d'énergie interne lors d'une vaporisation <span class="qc">Petites questions (corrigé du cours)</span></span>
+<ol>
+<li>Vaporisation isotherme de \(m\) kg à \(T_0\), sous \(P_{sat}(T_0)\) : \(\Delta H = m L_{vap}\).</li>
+<li>Or \(H = U + PV\), avec \(P\) constante : \(\Delta H = \Delta U + P_{sat}\,\Delta V\).</li>
+<li>Donc :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\Delta U = m\,L_{vap}(T_0) - P_{sat}(T_0)\,\Delta V} \]</div>
+<p>Comme \(\Delta V > 0\) (fortement, pour une vaporisation), \(\Delta U < m L_{vap}\) : <strong>une partie de l'énergie reçue sert à repousser l'atmosphère</strong> (travail \(-P\Delta V\)), pas seulement à augmenter \(U\). « Au cours d'un changement d'état isotherme, \(U\) ne varie pas » et « \(\Delta U = L_{vap}\) pour 1 kg vaporisé » sont donc <strong>faux</strong>.</p>
+</div>
+
+<div class="pitfall"><span class="tag">⚠ Pièges (corrigés du cours)</span>
+<ul>
+<li>« Lorsqu'on fournit de la chaleur à un corps, sa température augmente » : <strong>faux</strong> — pendant un changement d'état, \(Q\) sert de <strong>chaleur latente</strong> et \(T\) reste constante (fixée par \(P_{sat}(T)\)).</li>
+<li>« Un changement d'état a lieu à température et pression constantes » : <strong>faux en général</strong>. Si l'une des deux est imposée, l'autre l'est aussi (\(P = P_{sat}(T)\)) ; mais rien n'impose d'opérer à \(T\) ou \(P\) constante : dans une enceinte <strong>calorifugée</strong> initialement vide, introduire de l'eau liquide la <strong>fait se vaporiser en refroidissant</strong>.</li>
+<li>« Au point triple, l'état est parfaitement déterminé » : <strong>faux</strong> — \(P_t\) et \(T_t\) sont fixées, mais les <strong>proportions</strong> des trois phases (solide, liquide, vapeur) ne le sont pas.</li>
+</ul></div>
+
+<h2 id="s5">5. Variations de fonctions d'état et diagramme des frigoristes</h2>
+<div class="method"><span class="tag">Méthode — calculer ΔU, ΔH, ΔS avec changement d'état</span>
+On <strong>découpe le chemin</strong> en étapes simples : échauffement/refroidissement de chaque phase (\(Q = mc\Delta T\), \(\Delta S = mc\ln(T_f/T_i)\)) <strong>+</strong> changements d'état à \(T\) constante (\(\Delta H = mL\), \(\Delta S = mL/T\), \(\Delta U = mL - P\Delta V\)). Les fonctions d'état s'<strong>additionnent</strong> le long du chemin.
+<strong>Exemple</strong> : passer 1 kg de glace à \(-10\ ^\circ\text{C}\) à de la vapeur à \(120\ ^\circ\text{C}\) : échauffer la glace jusqu'à 0 °C, fondre (\(L_f = 334\ \text{kJ/kg}\)), chauffer l'eau jusqu'à 100 °C, vaporiser (\(L_{vap} = 2257\ \text{kJ/kg}\)), chauffer la vapeur jusqu'à 120 °C.</div>
+
+<div class="definition"><span class="tag">Diagramme des frigoristes (ln P, h)</span>
+Diagramme \((\ln P, h)\) d'un fluide frigorigène : on y trace les courbes de <strong>saturation</strong> (liquide saturant et vapeur saturante) qui délimitent la <strong>cloche diphasée</strong>. Il permet de lire <strong>directement</strong> les cycles des machines frigorifiques :
+<ul>
+<li><strong>évaporation/condensation</strong> : à \(P\) (donc \(T\)) constante, sur l'horizontale dans la cloche — la chaleur échangée se lit comme une <strong>variation de \(h\)</strong> (\(Q = \Delta H\) à \(P\) constante) ;</li>
+<li><strong>compression</strong> : on monte verticalement (\(P\) augmente, \(h\) augmente car \(W\) reçu) ;</li>
+<li><strong>détente dans le détendeur</strong> : <strong>isenthalpique</strong> (\(h = \text{cste}\)) — trait <strong>vertical vers le bas</strong> dans ce diagramme.</li>
+</ul>
+C'est l'outil de dimensionnement des <strong>frigos, climatiseurs et PAC</strong> (chapitre 4).</div>
+
+<h2 id="s6">6. Changements d'état hors équilibre</h2>
+<table class="data">
+<tr><th>Phénomène</th><th>Description</th></tr>
+<tr><td><strong>Évaporation</strong></td><td>Se produit <strong>en surface</strong>, à <strong>toute température</strong>, tant que la pression partielle de vapeur au-dessus du liquide est <strong>inférieure à \(P_{sat}(T)\)</strong>. Les molécules les plus énergétiques quittent le liquide (qui <strong>se refroidit</strong> : c'est le principe de la transpiration).</td></tr>
+<tr><td><strong>Ébullition</strong></td><td>Se produit <strong>dans toute la masse</strong> du liquide, par formation de <strong>bulles de vapeur</strong>, lorsque \(P_{sat}(T) = P_{ext}\) : la température d'ébullition <strong>dépend de la pression extérieure</strong> (l'eau bout à \(\approx 70\ ^\circ\text{C}\) au sommet de l'Everest, et à \(> 100\ ^\circ\text{C}\) en autocuiseur).</td></tr>
+<tr><td><strong>Retards aux changements d'état</strong></td><td>En l'absence de <strong>sites de nucléation</strong> (impuretés, rugosités), le changement d'état peut être <strong>retardé</strong> : <strong>surfusion</strong> (liquide refroidi sous \(T_{fus}\) sans se solidifier), <strong>surchauffe</strong> (liquide chauffé au-dessus de \(T_{éb}\) sans bouillir — risque de <strong>ébullition brutale</strong> et dangereuse).</td></tr>
+<tr><td><strong>États métastables</strong></td><td>États <strong>hors équilibre mais durables</strong> (surfondus, sursaturés) : une petite perturbation suffit à déclencher brutalement le changement d'état vers l'état stable.</td></tr>
+</table>
+
+<h2 id="s7">7. Applications des changements d'état</h2>
+<ul>
+<li><strong>Machines thermiques</strong> : une <strong>grande chaleur latente</strong> permet d'échanger beaucoup d'énergie <strong>à température constante</strong> — c'est le cœur des cycles <strong>à changement d'état</strong> : cycle de <strong>Rankine</strong> des centrales thermiques et nucléaires (eau vaporisée puis condensée), cycles <strong>frigorifiques</strong> et <strong>PAC</strong> (chapitre 4). Le rendement des centrales est limité par le 2nd principe (source froide = rivière ou atmosphère).</li>
+<li><strong>Stockage des fluides</strong> : liquéfier un gaz réduit énormément son volume (facteur \(\sim 600\) pour le GNL) : <strong>GPL</strong> liquéfié sous pression dans les briquets et citernes, <strong>GNL</strong> (gaz naturel liquéfié) transporté à \(-162\ ^\circ\text{C}\), stockage de l'<strong>hydrogène liquide</strong> pour les fusées.</li>
+<li><strong>Lyophilisation</strong> : congeler un produit puis <strong>sublimer la glace sous vide</strong> à basse température — utilisé pour conserver aliments (café soluble), médicaments et échantillons biologiques sans les cuire.</li>
+<li><strong>Distillation</strong> et <strong>refroidissement par évaporation</strong> ( tours de refroidissement, brumisation).</li>
+</ul>
+
+<div class="keypoint"><span class="tag">Fiche express</span>
+<ul>
+<li>Diagramme \((P,T)\) : 3 courbes, point triple (3 phases), point critique (fin du palier) ; eau : pente de fusion <strong>négative</strong>.</li>
+<li>Clapeyron \((P,v)\) : palier horizontal à \(P_{sat}(T)\) pour \(T < T_c\) = zone diphasée.</li>
+<li>Moments : \(f = (1-x)f_l + x f_v\) pour \(v, u, h, s\), avec \(x = m_v/m\).</li>
+<li>Changement d'état réversible : \(Q = mL = \Delta H\) et \(\Delta S = mL/T\) ⇒ \(\boxed{L = T\Delta s}\).</li>
+<li>\(\Delta U = mL - P_{sat}\Delta V\) lors d'une vaporisation.</li>
+<li>Clapeyron : \(dP_{sat}/dT = L/(T\Delta v)\).</li>
+<li>Ébullition : \(P_{sat}(T_{éb}) = P_{ext}\) ; évaporation : en surface, à toute \(T\).</li>
+</ul>
+</div>
+
+<div class="chapter-nav">
+<a class="btn secondary" href="chapitre4.html">← Chapitre 4</a>
+<a class="btn secondary" href="index.html">Accueil</a>
+</div>
+<div class="card">
+<h3>✅ À vous de jouer</h3>
+<p>Refaites les démonstrations du théorème des moments et de \(L = T\Delta s\) sans regarder :</p>
+<p><a class="btn" href="quiz.html#chap5">Quiz du chapitre 5</a> <a class="btn secondary" href="flashcards.html#chap5">Flashcards du chapitre 5</a></p>
+<button class="btn" id="read-toggle" data-chapter="5"></button>
+</div>
+
+<div class="footer">Thermo Révision — L2 CY Cergy Paris Université. Contenu aligné sur le plan de cours et les questions de cours. Progression sauvegardée localement dans votre navigateur.</div>
+</main>
+</body>
+</html>

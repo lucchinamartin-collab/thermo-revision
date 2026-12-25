@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thermo Révision — Thermodynamique L2</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/common.js"></script>
+</head>
+<body data-page="accueil">
+<nav class="topnav"><div class="container">
+<a class="brand" href="index.html">🌡️ Thermo Révision</a>
+<a class="navlink" data-nav="accueil" href="index.html">Accueil</a>
+<details><summary>Chapitres ▾</summary><div class="dropdown">
+<a href="chapitre1.html">1 · Description des systèmes</a>
+<a href="chapitre2.html">2 · Énergie — premier principe</a>
+<a href="chapitre3.html">3 · Entropie — deuxième principe</a>
+<a href="chapitre4.html">4 · Machines thermiques</a>
+<a href="chapitre5.html">5 · Changements d'état</a>
+</div></details>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
+</div></nav>
+<main class="container">
+
+<div class="hero">
+<span class="badge">L2 · CY Cergy Paris Université · Thermodynamique</span>
+<h1>Réviser la thermodynamique en comprenant, pas en récitant.</h1>
+<p>Tout le cours en 5 chapitres avec <strong>toutes les démonstrations détaillées pas à pas</strong> (organisées à partir des questions de cours de l'examen), des <strong>schémas interactifs</strong> pour manipuler les notions, des <strong>quiz auto-corrigés</strong> et des <strong>flashcards</strong> construits sur les corrigés du cours — et un suivi de progression sauvegardé dans votre navigateur.</p>
+<p><a class="btn" href="chapitre1.html" style="background:#fff;color:var(--accent-dark);">Commencer par le chapitre 1 →</a>
+<a class="btn secondary" href="#methode" style="background:rgba(255,255,255,0.15);color:#fff;">Voir les méthodes de révision</a></p>
+</div>
+
+<h2 id="methode">🎯 Méthodes de révision intégrées au site</h2>
+<div class="grid cols-2">
+<div class="method"><span class="tag">1 · Rappel actif</span>
+Ne relisez pas passivement : <strong>fermez le cours et récupérer en mémoire</strong>. Utilisez les <a href="flashcards.html">flashcards</a> (question au recto, réponse au verso) et les <a href="quiz.html">quiz</a> <em>avant</em> de rouvrir le cours. L'effort de rappel est ce qui ancre les connaissances.</div>
+<div class="method"><span class="tag">2 · Refaire les démonstrations</span>
+Chaque chapitre contient les démonstrations des <strong>questions de cours</strong> avec la structure <strong>hypothèses → étapes → résultat → pièges</strong>. Entraînez-vous à les <strong>refaire sur feuille blanche</strong> dans cet ordre, puis comparez. C'est exactement ce qui est demandé à l'examen.</div>
+<div class="method"><span class="tag">3 · Répétition espacée</span>
+Planifiez des passages répétés : <strong>J+1, J+3, J+7, J+30</strong> après chaque chapitre. Le site sauvegarde vos <strong>meilleurs scores de quiz</strong> et vos sessions de flashcards : revenez sur les chapitres où ils sont faibles plutôt que de tout relire.</div>
+<div class="method"><span class="tag">4 · Manipuler pour comprendre</span>
+Les <strong>schémas interactifs</strong> (piston, courbes de Laplace, bilan d'entropie, cycle de Carnot, diagramme de phase) permettent de <strong>faire varier les paramètres et voir les conséquences</strong> : construisez votre intuition avant les calculs.</div>
+<div class="method"><span class="tag">5 · Expliquer à voix haute (Feynman)</span>
+Pour chaque notion, expliquez-la <strong>avec vos mots, comme à un camarade</strong> : sens physique, hypothèses, résultat. Si vous bloquez, vous venez de repérer précisément ce qu'il faut retravailler dans le cours.</div>
+<div class="method"><span class="tag">6 · Alterner cours, quiz et exercices</span>
+Alternez les chapitres et les formats (cours → flashcards → quiz → démonstrations) plutôt que de blocs longs sur une seule notion : l'<strong>entrelacement</strong> améliore la discrimination entre méthodes proches (isotherme/adiabatique, monobare/isobare…).</div>
+</div>
+
+<h2>📊 Ma progression</h2>
+<div class="card">
+<p id="progress-global"></p>
+<div class="progress-bar"><div id="progress-bar-fill" style="width:0%;"></div></div>
+<div class="grid cols-2" id="progress-chapters"></div>
+<p style="margin-bottom:0;"><button class="btn secondary" id="progress-reset">↺ Réinitialiser ma progression</button>
+<span class="hint"> — données stockées uniquement dans ce navigateur (localStorage).</span></p>
+</div>
+
+<h2>📚 Le cours en 5 chapitres</h2>
+<div class="grid cols-2">
+<div class="card"><a class="chapter-link" href="chapitre1.html">
+<span class="num">1</span><h3>Description des systèmes thermodynamiques</h3>
+<p>Systèmes fermé/ouvert/isolé, échelle mésoscopique, sens physique de \(P\) et \(T\), grandeurs extensives/intensives, équilibre. <strong>Démos</strong> : pression cinétique, température cinétique, \(PV = nRT\), \(n^*\) et \(\rho\). Van der Waals (\(a\), \(b\)). <strong>Schéma interactif</strong> : gaz microscopique avec piston.</p>
+<span class="badge-state todo" data-state="1">à lire</span></a></div>
+<div class="card"><a class="chapter-link" href="chapitre2.html">
+<span class="num">2</span><h3>Énergie — premier principe</h3>
+<p>Transformations iso/mono, quasistatique/réversible, énergie interne, fonctions d'état vs grandeurs d'échange, \(\Delta U = W + Q\). <strong>Démos</strong> : \(\delta W = -P_{ext}dV\), \(\Delta H = Q\), équipartition, relation de Mayer, <strong>loi de Laplace</strong>, transformation imaginaire. <strong>Schémas interactifs</strong> : travail du piston, Laplace vs isotherme.</p>
+<span class="badge-state todo" data-state="2">à lire</span></a></div>
+<div class="card"><a class="chapter-link" href="chapitre3.html">
+<span class="num">3</span><h3>Entropie — deuxième principe</h3>
+<p>\(\Delta S = S_{éch} + S_{créée}\), causes d'irréversibilité, identité thermodynamique. <strong>Démos</strong> : \(S(T,V)\) du gaz parfait, \(S\) des phases condensées, bilan de deux corps en contact, détente de Joule–Gay-Lussac, \(S = k_B\ln\Omega\), 3e principe. <strong>Schéma interactif</strong> : contact thermique et entropie créée.</p>
+<span class="badge-state todo" data-state="3">à lire</span></a></div>
+<div class="card"><a class="chapter-link" href="chapitre4.html">
+<span class="num">4</span><h3>Machines thermiques</h3>
+<p>Cycles, diagramme de Watt, moteur/réfrigérateur/PAC et leurs performances. <strong>Démos</strong> : bilan sur un cycle, moteur monotherme impossible, <strong>inégalité de Clausius</strong>, <strong>théorème de Carnot</strong> (moteur et récepteur), \(r<1\) et \(e_{PAC}>1\), rendement de Beau de Rochas. <strong>Schéma interactif</strong> : cycle de Carnot.</p>
+<span class="badge-state todo" data-state="4">à lire</span></a></div>
+<div class="card"><a class="chapter-link" href="chapitre5.html">
+<span class="num">5</span><h3>Changements d'état des corps purs</h3>
+<p>Diagrammes \((P,T)\) et de Clapeyron \((P,v)\), point triple/critique, cas de l'eau. <strong>Démos</strong> : <strong>théorème des moments</strong>, \(L = T\Delta s\), relation de Clapeyron, \(\Delta U = mL - P_{sat}\Delta V\). Diagramme des frigoristes, évaporation/ébullition/retards, applications. <strong>Schémas interactifs</strong> : diagramme de phase manipulable, mélange diphasé.</p>
+<span class="badge-state todo" data-state="5">à lire</span></a></div>
+<div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+<h3>📝 S'entraîner</h3>
+<p><a class="btn" href="quiz.html">Quiz auto-corrigés</a></p>
+<p><a class="btn secondary" href="flashcards.html">Flashcards recto-verso</a></p>
+<p class="hint">Construits à partir des questions de cours et des corrigés de votre cours. Scores sauvegardés dans le navigateur.</p>
+</div>
+</div>
+
+<div class="footer">Thermo Révision — site de révision statique (HTML/CSS/JS, formules KaTeX). Contenu aligné sur le plan de cours, les fiches et les questions de cours de thermodynamique L2 (C. Pinettes, CY Cergy Paris Université). Progression stockée localement, aucun compte requis.</div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const names = {
+    1: "Description des systèmes",
+    2: "Énergie — premier principe",
+    3: "Entropie — deuxième principe",
+    4: "Machines thermiques",
+    5: "Changements d'état"
+  };
+  function refresh() {
+    const p = loadProgress();
+    let read = 0;
+    let html = "";
+    for (let ch = 1; ch <= 5; ch++) {
+      const isRead = !!p.chapters[ch];
+      if (isRead) read++;
+      const quiz = p.quizzes[ch];
+      const cards = p.cards[ch];
+      html += '<div class="card" style="padding:14px 16px;">' +
+        "<strong>Ch. " + ch + " · " + names[ch] + "</strong><br>" +
+        (isRead ? '<span class="badge-state done">✓ lu</span> ' : '<span class="badge-state todo">à lire</span> ') +
+        (quiz ? '<span class="badge-state done">Quiz : ' + quiz.score + "/" + quiz.total + "</span> " : '<span class="badge-state todo">quiz non fait</span> ') +
+        (cards ? '<span class="badge-state done">Cartes : ' + cards.known + "/" + cards.total + "</span>" : '<span class="badge-state todo">cartes non faites</span>') +
+        '<br><a href="chapitre' + ch + '.html">Réviser →</a></div>';
+      const badge = document.querySelector('[data-state="' + ch + '"]');
+      if (badge) {
+        badge.textContent = isRead ? "✓ lu" : "à lire";
+        badge.className = "badge-state " + (isRead ? "done" : "todo");
+      }
+    }
+    document.getElementById("progress-chapters").innerHTML = html;
+    document.getElementById("progress-global").innerHTML =
+      "<strong>" + read + " / 5 chapitres lus</strong> — " +
+      (read === 5 ? "Tout le cours a été parcouru, entretenez avec les quiz !" : "Continuez ainsi : un chapitre à la fois, avec quiz et flashcards.");
+    document.getElementById("progress-bar-fill").style.width = (read / 5 * 100) + "%";
+  }
+  document.getElementById("progress-reset").addEventListener("click", function () {
+    localStorage.removeItem(STORE_KEY);
+    refresh();
+  });
+  refresh();
+});
+</script>
+</body>
+</html>

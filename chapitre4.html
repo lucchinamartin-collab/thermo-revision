@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 4 — Machines thermiques | Thermo Révision</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/common.js"></script>
+<script defer src="assets/js/widgets.js"></script>
+</head>
+<body data-page="chap4">
+<nav class="topnav"><div class="container">
+<a class="brand" href="index.html">🌡️ Thermo Révision</a>
+<a class="navlink" data-nav="accueil" href="index.html">Accueil</a>
+<details><summary>Chapitres ▾</summary><div class="dropdown">
+<a href="chapitre1.html">1 · Description des systèmes</a>
+<a href="chapitre2.html">2 · Énergie — premier principe</a>
+<a href="chapitre3.html">3 · Entropie — deuxième principe</a>
+<a href="chapitre4.html">4 · Machines thermiques</a>
+<a href="chapitre5.html">5 · Changements d'état</a>
+</div></details>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
+</div></nav>
+<main class="container">
+
+<h1>Chapitre 4 — Machines thermiques</h1>
+<div class="keypoint"><span class="tag">Objectifs (questions de cours)</span>
+Définir une machine thermique (MT) et le sens de parcours des cycles dans le diagramme de Watt ; connaître les schémas d'échanges et les expressions des rendements/efficacités des 3 MT dithermes ; énoncer et démontrer l'inégalité de Clausius, l'impossibilité du moteur monotherme et le théorème de Carnot ; montrer que \(r < 1\) pour un moteur et \(e_{PAC} > 1\) ; connaître les ordres de grandeur et le principe du moteur à essence, du réfrigérateur et de la PAC.</div>
+
+<div class="sommaire"><strong>Sommaire</strong><ul>
+<li><a href="#s1">1. Définition, bilan sur un cycle</a></li>
+<li><a href="#s2">2. Diagramme de Watt, sens de parcours</a></li>
+<li><a href="#s3">3. Les trois machines dithermes</a></li>
+<li><a href="#s4">4. Moteur monotherme impossible</a></li>
+<li><a href="#s5">5. Inégalité de Clausius</a></li>
+<li><a href="#s6">6. Théorème de Carnot (démos)</a></li>
+<li><a href="#s7">7. Machine de Carnot, schéma interactif</a></li>
+<li><a href="#s8">8. Moteur à explosion, frigo et PAC</a></li>
+</ul></div>
+
+<h2 id="s1">1. Définition et bilan sur un cycle</h2>
+<div class="definition"><span class="tag">Machine thermique <span class="qc">Question de cours n°1</span></span>
+Une <strong>machine thermique</strong> est un dispositif dans lequel un <strong>fluide caloporteur</strong> (le « système ») subit une succession de transformations <strong>cycliques</strong> (il revient périodiquement à son état initial) en <strong>échangeant du travail et des transferts thermiques</strong> avec l'extérieur, pour <strong>produire du travail</strong> (moteur) ou <strong>transférer de la chaleur</strong> (récepteur : réfrigérateur, pompe à chaleur).
+Le système est <strong>fermé</strong> dans le modèle (le même fluide est recyclé, ex. fluide frigorigène) ; certaines machines réelles sont <strong>ouvertes</strong> (moteur à explosion : admission d'air et échappement), mais on modélise leur cycle sur le fluide qui le parcourt.</div>
+
+<div class="demo"><span class="tag">Démonstration 1 — Bilan du 1er principe sur un cycle</span>
+<ol>
+<li>Sur un cycle, le fluide revient à son état initial : ses fonctions d'état reprennent leurs valeurs, donc \(\Delta U_{cycle} = 0\) (et \(\Delta H_{cycle} = 0\), \(\Delta S_{cycle} = 0\)).</li>
+<li>1er principe appliqué au cycle : \(\Delta U_{cycle} = W_{cycle} + Q_{cycle} = 0\).</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{W_{cycle} + Q_{cycle} = 0 \qquad \text{soit} \qquad W_{cycle} = -Q_{cycle}} \]</div>
+<p>La machine <strong>convertit</strong> une partie des transferts thermiques reçus en travail, ou inversement : elle ne « crée » pas d'énergie. Avec deux sources (chaude \(C\), froide \(F\)) : \(W + Q_C + Q_F = 0\).</p>
+</div>
+
+<h2 id="s2">2. Diagramme de Watt : dans quel sens tourne le cycle ? <span class="qc">Question de cours n°2</span></h2>
+<div class="definition"><span class="tag">Diagramme de Watt (P, V)</span>
+Pour un cycle <strong>réversible</strong>, \(W_{cycle} = -\oint P\,dV\) : le travail reçu est <strong>moins l'aire encerclée</strong> par le cycle dans le diagramme \((P, V)\).
+<ul>
+<li><strong>Moteur</strong> : le cycle est parcouru dans le <strong>sens horaire</strong>. La détente (\(V\) augmente, \(dV > 0\)) a lieu à <strong>haute pression</strong> et la compression (\(dV < 0\)) à <strong>basse pression</strong> : l'aire « détente » est plus grande que l'aire « compression », donc \(-\oint P\,dV < 0\), c'est-à-dire \(W_{cycle} < 0\) : le fluide <strong>fournit</strong> du travail au sens « reçu ». Le sens horaire correspond bien à un <strong>moteur</strong>.</li>
+<li><strong>Récepteur</strong> (frigo, PAC) : cycle parcouru dans le <strong>sens antihoraire</strong> : \(W_{cycle} > 0\), il <strong>faut fournir</strong> du travail.</li>
+</ul>
+Dans le diagramme \((T, S)\), pour un cycle réversible, \(Q_{cycle} = \oint T\,dS\) : l'aire encerclée représente le transfert thermique net.</div>
+
+<h2 id="s3">3. Les trois machines dithermes <span class="qc">Question de cours n°3</span></h2>
+<p>Convention : \(W\), \(Q_C\), \(Q_F\) sont <strong>reçus par le fluide</strong> de la machine. Source <strong>chaude</strong> à \(T_C\), source <strong>froide</strong> à \(T_F\) (\(T_C > T_F\)).</p>
+<table class="data">
+<tr><th>Machine</th><th>Signe des échanges</th><th>Ce qui est utile</th><th>Performance</th></tr>
+<tr><td><strong>Moteur ditherme</strong></td><td>\(Q_C > 0\) (reçoit de la chaude), \(Q_F < 0\) (cède à la froide), \(W < 0\) (fournit du travail)</td><td>le travail fourni \(-W\)</td><td><strong>Rendement</strong> \[ r = \frac{-W}{Q_C} = 1 + \frac{Q_F}{Q_C} \]</td></tr>
+<tr><td><strong>Réfrigérateur</strong></td><td>\(W > 0\) (reçoit du travail), \(Q_F > 0\) (prélève à la source froide = intérieur du frigo), \(Q_C < 0\) (cède à la chaude = cuisine)</td><td>la chaleur \(Q_F\) <strong>retirée</strong> à l'intérieur</td><td><strong>Efficacité</strong> \[ e_F = \frac{Q_F}{W} \]</td></tr>
+<tr><td><strong>Pompe à chaleur (PAC)</strong></td><td><strong>mêmes signes</strong> que le réfrigérateur</td><td>la chaleur \(-Q_C\) <strong>cédée</strong> à la source chaude = pièce à chauffer</td><td><strong>Efficacité</strong> \[ e_C = \frac{-Q_C}{W} = 1 + e_F \]</td></tr>
+</table>
+<div class="pitfall"><span class="tag">⚠ Pièges (corrigés du cours)</span>
+<ul>
+<li>Un réfrigérateur ne « produit » pas de froid : son fluide <strong>prélève</strong> de la chaleur \(Q_F > 0\) à l'intérieur du frigo (source froide) et la <strong>cède</strong> à l'extérieur.</li>
+<li>Frigo et PAC fonctionnent sur le <strong>même principe</strong> (machine ditherme <strong>réceptrice</strong>) ; seule l'<strong>utilisation</strong> diffère (refroidir la source froide ou chauffer la source chaude), d'où des efficacités différentes.</li>
+<li>\(e_{PAC} > 1\) ne viole pas le 1er principe : l'énergie cédée à la source chaude est \(-Q_C = W + Q_F\) — le travail fourni <strong>plus</strong> la chaleur prélevée à l'extérieur. La PAC ne crée pas d'énergie, elle la <strong>déplace</strong>.</li>
+</ul></div>
+
+<div class="demo"><span class="tag">Démonstration 2 — L'efficacité d'une PAC est toujours > 1 <span class="qc">Question de cours n°8</span></span>
+<ol>
+<li>1er principe sur le cycle : \(W + Q_C + Q_F = 0\), donc \(-Q_C = W + Q_F\).</li>
+<li>Pour une PAC (réceptrice) : \(W > 0\) et \(Q_F > 0\) (elle prélève de la chaleur à la source froide).</li>
+<li>Donc \(-Q_C = W + Q_F > W\), et :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{e_C = \frac{-Q_C}{W} = 1 + \frac{Q_F}{W} = 1 + e_F > 1} \]</div>
+</div>
+
+<div class="keypoint"><span class="tag">Ordres de grandeur <span class="qc">Question de cours n°9</span></span>
+Moteur thermique réel (essence, diesel) : \(r \approx 0{,}2\)–\(0{,}45\) ; moteur <strong>électrique</strong> : \(r \approx 0{,}8\)–\(0{,}95\) (ce n'est pas une machine <em>thermique</em>, pas de limite de Carnot) ; réfrigérateur domestique : \(e_F \approx 2\)–\(4\) ; PAC domestique : \(e_C \approx 3\)–\(5\).</div>
+
+<h2 id="s4">4. Un moteur monotherme ne peut pas exister</h2>
+<div class="demo"><span class="tag">Démonstration 3 — Impossibilité du moteur monotherme (Kelvin) <span class="qc">Question de cours n°5</span></span>
+<p>Supposons une machine qui décrit un cycle en n'échangeant de la chaleur qu'<strong>avec une seule source</strong> à \(T_0\) (monotherme), et qui <strong>fournisse</strong> du travail.</p>
+<ol>
+<li>Sur un cycle, \(\Delta S_{fluide} = 0\) (fonction d'état). Le 2nd principe pour le fluide :</li>
+\[ 0 = \Delta S = S_{éch} + S_{créée} = \frac{Q}{T_0} + S_{créée} \]
+<li>Donc \(Q = -T_0\,S_{créée}\). Comme \(S_{créée} \geq 0\) et \(T_0 > 0\) : \(Q \leq 0\). Le fluide ne peut que <strong>céder</strong> de la chaleur à la source unique (ou n'en échanger aucune si réversible).</li>
+<li>1er principe sur le cycle : \(W = -Q \geq 0\). Le fluide ne peut que <strong>recevoir</strong> du travail.</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\text{Il n'existe pas de moteur monotherme : une MT cyclique ne peut pas convertir intégralement en travail la chaleur prélevée à une source unique.}} \]</div>
+<p>Un moteur a donc <strong>nécessairement au moins deux sources</strong> : il doit <strong>rejeter</strong> une partie \(Q_F\) vers une source froide.</p>
+</div>
+
+<h2 id="s5">5. Inégalité de Clausius</h2>
+<div class="demo"><span class="tag">Démonstration 4 — Inégalité de Clausius <span class="qc">Question de cours n°4</span></span>
+<ol>
+<li>Cycle <strong>ditherme</strong> du fluide : \(\Delta S_{cycle} = 0\). Le 2nd principe s'écrit :</li>
+\[ 0 = \frac{Q_C}{T_C} + \frac{Q_F}{T_F} + S_{créée} \]
+<li>Comme \(S_{créée} \geq 0\) :</li>
+</ol>
+<div class="result"><span class="tag">Résultat — inégalité de Clausius</span>\[ \boxed{\frac{Q_C}{T_C} + \frac{Q_F}{T_F} = -S_{créée} \leq 0} \qquad \text{égalité si et seulement si le cycle est réversible} \]</div>
+<p>Forme générale pour un cycle quelconque décrivant des échanges avec des sources à \(T_i\) : \(\displaystyle\oint \frac{\delta Q}{T_{ext}} \leq 0\).</p>
+</div>
+
+<h2 id="s6">6. Théorème de Carnot</h2>
+<div class="demo"><span class="tag">Démonstration 5 — Théorème de Carnot pour un moteur <span class="qc">Questions de cours n°6 et n°7</span></span>
+<ol>
+<li>Rendement du moteur : \(r = 1 + \dfrac{Q_F}{Q_C}\) avec \(Q_C > 0\) et \(Q_F < 0\).</li>
+<li>Clausius : \(\dfrac{Q_C}{T_C} + \dfrac{Q_F}{T_F} \leq 0\), donc \(Q_F \leq -Q_C\dfrac{T_F}{T_C}\) (en multipliant par \(T_F > 0\)).</li>
+<li>En divisant par \(Q_C > 0\) : \(\dfrac{Q_F}{Q_C} \leq -\dfrac{T_F}{T_C}\), donc :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{r \leq 1 - \frac{T_F}{T_C} = r_{Carnot}} \]</div>
+<p>L'égalité a lieu pour le cycle <strong>réversible</strong> (\(S_{créée} = 0\)) : la <strong>machine de Carnot</strong> est la machine ditherme de <strong>rendement maximal</strong> entre \(T_C\) et \(T_F\). Comme \(T_F > 0\ \text{K}\) :</p>
+\[ \boxed{r < 1 \ \text{pour tout moteur ditherme}} \]
+<p>Un moteur ne convertit <strong>jamais totalement</strong> la chaleur reçue en travail : il en rejette forcément une partie à la source froide. « Un moteur transforme toute la chaleur reçue en travail » est donc <strong>faux</strong>.</p>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 6 — Théorème de Carnot pour un récepteur (PAC)</span>
+<ol>
+<li>PAC : \(e_C = \dfrac{-Q_C}{W}\) avec \(Q_C < 0\), \(Q_F > 0\), \(W = -(Q_C + Q_F) > 0\). En posant \(|Q_C| = -Q_C\) : \(e_C = \dfrac{|Q_C|}{|Q_C| - Q_F}\).</li>
+<li>Clausius : \(\dfrac{Q_F}{T_F} \leq \dfrac{|Q_C|}{T_C}\), donc \(Q_F \leq |Q_C|\dfrac{T_F}{T_C}\).</li>
+<li>Le dénominateur vérifie \(|Q_C| - Q_F \geq |Q_C|\left(1 - \dfrac{T_F}{T_C}\right)\), d'où :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{e_C \leq \frac{T_C}{T_C - T_F} = e_{C,Carnot} \qquad ; \qquad e_F \leq \frac{T_F}{T_C - T_F} = e_{F,Carnot}} \]</div>
+<p>Plus l'écart \(T_C - T_F\) est <strong>petit</strong>, plus l'efficacité maximale est <strong>grande</strong> : une PAC est d'autant plus performante que la différence entre l'extérieur et l'intérieur est faible.</p>
+</div>
+
+<h2 id="s7">7. La machine de Carnot</h2>
+<div class="definition"><span class="tag">Cycle de Carnot</span>
+Cycle <strong>ditherme réversible</strong> composé de : <strong>2 isothermes</strong> (à \(T_C\) et \(T_F\), contact avec les sources) et <strong>2 adiabatiques réversibles</strong> (sans échange thermique). Dans le diagramme \((T, S)\), c'est un <strong>rectangle</strong> : pendant l'isotherme chaude, \(Q_C = T_C\,\Delta S\) ; pendant l'isotherme froide, \(Q_F = -T_F\,\Delta S\) (même \(|\Delta S|\) car les adiabatiques sont à \(S\) constante). On retrouve alors \(r_{Carnot} = \dfrac{Q_C + Q_F}{Q_C} = 1 - \dfrac{T_F}{T_C}\).</div>
+<div class="pitfall"><span class="tag">⚠ Carnot est un idéal inatteignable en pratique</span>
+La machine de Carnot a le meilleur rendement... mais elle est <strong>réversible</strong>, donc <strong>infiniment lente</strong> : la durée d'un cycle est infinie et sa <strong>puissance</strong> \(P = W_{cycle}/\Delta t_{cycle}\) est <strong>nulle</strong>. En pratique il faut un <strong>compromis rendement/puissance</strong> : les machines réelles sont irréversibles, avec un rendement <em>inférieur</em> à celui de Carnot.</div>
+
+<div id="widget-carnot" class="widget"></div>
+
+<h2 id="s8">8. Moteur à explosion, réfrigérateur et PAC <span class="qc">Question de cours n°10</span></h2>
+<h3>Moteur à essence : le cycle de Beau de Rochas (4 temps)</h3>
+<ol>
+<li><strong>Admission</strong> : le piston descend, le mélange air-essence entre (système ouvert réel).</li>
+<li><strong>Compression</strong> : piston remontant, transformation modélisée <strong>adiabatique réversible</strong> (rapide).</li>
+<li><strong>Combustion–détente</strong> : l'étincelle enflamme le mélange ; la combustion est très rapide, modélisée par un <strong>chauffage isochore</strong> (volume quasi constant), puis <strong>détente adiabatique</strong> qui pousse le piston (temps moteur).</li>
+<li><strong>Échappement</strong> : les gaz brûlés sont évacués, modélisé par un <strong>refroidissement isochore</strong>.</li>
+</ol>
+<div class="demo"><span class="tag">Démonstration 7 — Rendement du cycle de Beau de Rochas (modèle air standard)</span>
+<ol>
+<li>Le cycle modèle : 1→2 compression adiabatique réversible, 2→3 chauffage isochore (combustion), 3→4 détente adiabatique réversible, 4→1 refroidissement isochore (échappement). Les seuls transferts thermiques ont lieu sur les isochores : \(Q_C = C_V(T_3 - T_2) > 0\) et \(Q_F = C_V(T_1 - T_4) < 0\).</li>
+<li>Rendement : \(r = 1 + \dfrac{Q_F}{Q_C} = 1 - \dfrac{T_4 - T_1}{T_3 - T_2}\).</li>
+<li>Les adiabatiques réversibles donnent, avec le <strong>taux de compression</strong> \(\alpha = V_1/V_2 = V_4/V_3\) : \(T_2 = T_1\,\alpha^{\gamma-1}\) et \(T_3 = T_4\,\alpha^{\gamma-1}\).</li>
+<li>Donc \(\dfrac{T_4 - T_1}{T_3 - T_2} = \dfrac{T_4 - T_1}{\alpha^{\gamma-1}(T_4 - T_1)} = \alpha^{1-\gamma}\), et :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{r_{Beau\ de\ Rochas} = 1 - \frac{1}{\alpha^{\gamma-1}}} \]</div>
+<p>Le rendement <strong>augmente avec le taux de compression</strong> \(\alpha\) (\(\alpha \approx 8\)–\(12\) en pratique, limité par le <strong>cliquetis</strong> : auto-inflammation du mélange). Pour \(\gamma = 1{,}4\) et \(\alpha = 10\) : \(r_{th} \approx 0{,}60\), contre \(r_{réel} \approx 0{,}25\)–\(0{,}30\) (irréversibilités, combustion non isochore…).</p>
+</div>
+
+<h3>Réfrigérateur et pompe à chaleur</h3>
+<p>Le fluide frigorigène décrit un cycle <strong>avec changements d'état</strong> (voir chapitre 5) :</p>
+<ul>
+<li><strong>évaporation</strong> dans l'évaporateur (à l'intérieur du frigo ou à l'extérieur pour une PAC air/air) : le fluide bout à basse pression et <strong>prélève la chaleur latente</strong> à la source froide ;</li>
+<li><strong>compression</strong> par un compresseur (travail \(W\) fourni) ;</li>
+<li><strong>condensation</strong> dans le condenseur : le fluide <strong>cède sa chaleur latente</strong> à la source chaude ;</li>
+<li><strong>détente</strong> dans un détendeur (détente <strong>isenthalpique</strong>, \(h = \text{cste}\)) qui ramène le fluide à basse pression.</li>
+</ul>
+<p>Le cycle se lit dans le <strong>diagramme des frigoristes \((\ln P, h)\)</strong> (chapitre 5). Applications : réfrigérateur, climatiseur, PAC air/air ou géothermique.</p>
+
+<div class="keypoint"><span class="tag">Fiche express</span>
+<ul>
+<li>Cycle : \(\Delta U = 0\), \(\Delta S = 0\) ⇒ \(W + Q_C + Q_F = 0\).</li>
+<li>Watt : moteur = sens <strong>horaire</strong> (\(W < 0\)), récepteur = antihoraire ; \(W = -\oint P\,dV\) = −aire.</li>
+<li>Moteur : \(r = -W/Q_C\) ; frigo : \(e_F = Q_F/W\) ; PAC : \(e_C = -Q_C/W = 1 + e_F > 1\).</li>
+<li>Monotherme : \(Q = -T_0 S_{créée} \leq 0\) ⇒ pas de moteur monotherme.</li>
+<li>Clausius : \(Q_C/T_C + Q_F/T_F \leq 0\) (= si réversible).</li>
+<li>Carnot : \(r \leq 1 - T_F/T_C < 1\) ; \(e_C \leq T_C/(T_C - T_F)\) ; \(e_F \leq T_F/(T_C - T_F)\).</li>
+<li>Beau de Rochas : \(r = 1 - \alpha^{1-\gamma}\).</li>
+</ul>
+</div>
+
+<div class="chapter-nav">
+<a class="btn secondary" href="chapitre3.html">← Chapitre 3</a>
+<a class="btn secondary" href="chapitre5.html">Chapitre 5 →</a>
+</div>
+<div class="card">
+<h3>✅ À vous de jouer</h3>
+<p>Refaites les démonstrations de Clausius, Carnot (moteur et récepteur) et du moteur monotherme sans regarder :</p>
+<p><a class="btn" href="quiz.html#chap4">Quiz du chapitre 4</a> <a class="btn secondary" href="flashcards.html#chap4">Flashcards du chapitre 4</a></p>
+<button class="btn" id="read-toggle" data-chapter="4"></button>
+</div>
+
+<div class="footer">Thermo Révision — L2 CY Cergy Paris Université. Contenu aligné sur le plan de cours et les questions de cours. Progression sauvegardée localement dans votre navigateur.</div>
+</main>
+</body>
+</html>

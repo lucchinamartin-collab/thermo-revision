@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 1 — Description des systèmes thermodynamiques | Thermo Révision</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/common.js"></script>
+<script defer src="assets/js/widgets.js"></script>
+</head>
+<body data-page="chap1">
+<nav class="topnav"><div class="container">
+<a class="brand" href="index.html">🌡️ Thermo Révision</a>
+<a class="navlink" data-nav="accueil" href="index.html">Accueil</a>
+<details><summary>Chapitres ▾</summary><div class="dropdown">
+<a href="chapitre1.html">1 · Description des systèmes</a>
+<a href="chapitre2.html">2 · Énergie — premier principe</a>
+<a href="chapitre3.html">3 · Entropie — deuxième principe</a>
+<a href="chapitre4.html">4 · Machines thermiques</a>
+<a href="chapitre5.html">5 · Changements d'état</a>
+</div></details>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
+</div></nav>
+<main class="container">
+
+<h1>Chapitre 1 — Description des systèmes thermodynamiques</h1>
+<div class="keypoint"><span class="tag">Objectifs (questions de cours)</span>
+Savoir définir un système thermodynamique, l'échelle mésoscopique, les grandeurs extensives/intensives et l'équilibre thermodynamique ; donner le sens physique de \(P\) et \(T\) avec leurs ordres de grandeur ; connaître les hypothèses du gaz parfait et établir \(PV = nRT\) ; établir \(n^*\) et \(\rho\) pour un gaz parfait ; expliquer les termes \(a\) et \(b\) de Van der Waals.</div>
+
+<div class="sommaire"><strong>Sommaire</strong><ul>
+<li><a href="#s1">1. Systèmes thermodynamiques</a></li>
+<li><a href="#s2">2. Pression et température</a></li>
+<li><a href="#s3">3. Du microscopique au macroscopique (démos)</a></li>
+<li><a href="#s4">4. Grandeurs extensives / intensives, équilibre</a></li>
+<li><a href="#s5">5. Équations d'état de corps purs</a></li>
+<li><a href="#s6">6. Schéma interactif</a></li>
+</ul></div>
+
+<h2 id="s1">1. Systèmes thermodynamiques</h2>
+<div class="definition"><span class="tag">Définition — système thermodynamique <span class="qc">Question de cours n°1</span></span>
+Un <strong>système thermodynamique</strong> est une portion d'univers (un corps, ou un ensemble de corps) que l'on isole mentalement du reste, appelé <strong>milieu extérieur</strong>, pour étudier ses échanges d'énergie et de matière. On le décrit à l'<strong>échelle macroscopique</strong> par un petit nombre de variables d'état : \(P\), \(T\), \(V\), \(n\)…</div>
+
+<div class="definition"><span class="tag">Échelle mésoscopique</span>
+Échelle intermédiaire, très grande devant l'échelle microscopique (molécules, \(\sim\) nm) et très petite devant l'échelle macroscopique : typiquement le <strong>micromètre</strong> (\(\sim \mu\text{m}^3\)). Un volume mésoscopique contient un <strong>très grand nombre de particules</strong> (ce qui permet de négliger les fluctuations statistiques et de définir \(P\), \(T\), \(\rho\)) tout en étant assez petit pour que ces grandeurs y soient <strong>uniformes</strong> (utile en présence de gradients, par exemple de température).</div>
+
+<table class="data">
+<tr><th>Type de système</th><th>Matière</th><th>Énergie</th><th>Exemple</th></tr>
+<tr><td><strong>Fermé</strong></td><td>ne échange pas</td><td>échange (\(W\), \(Q\))</td><td>gaz dans un piston fermé</td></tr>
+<tr><td><strong>Ouvert</strong></td><td>échange</td><td>échange</td><td>turboréacteur, tuyau</td></tr>
+<tr><td><strong>Isolé</strong></td><td>ne échange pas</td><td>ne échange pas</td><td>enceinte calorifugée rigide fermée</td></tr>
+</table>
+<div class="pitfall"><span class="tag">⚠ Piège</span>
+En thermodynamique, <strong>isolé</strong> signifie « ni matière <em>ni</em> énergie » — ce n'est pas le même sens qu'en mécanique (où seul le moment/énergie mécanique est conservé). Un système isolé thermodynamiquement a \(W = Q = 0\), donc \(\Delta U = 0\).</div>
+
+<table class="data">
+<tr><th></th><th>Gaz</th><th>Liquide</th><th>Solide</th></tr>
+<tr><td>Densité de particules \(n^*\)</td><td>\(\sim 10^{25}\ \text{part/m}^3\)</td><td>\(\sim 10^{28}\ \text{part/m}^3\)</td><td>\(\sim 10^{28}\ \text{part/m}^3\)</td></tr>
+<tr><td>Masse volumique \(\rho\)</td><td>\(\sim 1\ \text{kg/m}^3\)</td><td>\(\sim 10^3\ \text{kg/m}^3\)</td><td>\(\sim 10^3\ \text{kg/m}^3\)</td></tr>
+<tr><td>Compressibilité</td><td>forte</td><td>très faible</td><td>encore plus faible</td></tr>
+<tr><td>Forme</td><td>déformable</td><td>déformable</td><td>indéformable</td></tr>
+</table>
+
+<h2 id="s2">2. Pression et température : sens physique et ordres de grandeur</h2>
+<div class="definition"><span class="tag">Pression <span class="qc">Question de cours n°2</span></span>
+La <strong>pression</strong> \(P\) (en pascals, \(1\ \text{bar} = 10^5\ \text{Pa}\)) est l'intensité de la <strong>force pressante par unité de surface</strong> exercée par le fluide sur une paroi. <strong>Sens microscopique :</strong> elle résulte des <strong>chocs des molécules sur les parois</strong> — c'est l'effet moyenné d'un très grand nombre de collisions. C'est une grandeur <strong>locale</strong> et <strong>intensive</strong>.</div>
+
+<div class="definition"><span class="tag">Température <span class="qc">Question de cours n°2</span></span>
+La <strong>température</strong> \(T\) (en kelvins) mesure l'<strong>état d'agitation thermique microscopique</strong> : elle est proportionnelle à l'<strong>énergie cinétique moyenne des particules</strong>. Elle est associée au <strong>transfert thermique spontané</strong> : la chaleur va spontanément du corps le plus chaud (\(T\) élevée) vers le plus froid. C'est une grandeur <strong>locale</strong> et <strong>intensive</strong>.</div>
+
+<table class="data">
+<tr><th>Pressions</th><th>Valeur</th><th>Températures</th><th>Valeur</th></tr>
+<tr><td>Vide interstellaire</td><td>\(10^{-15}\ \text{Pa}\)</td><td>Rayonnement fossile</td><td>3 K</td></tr>
+<tr><td>Point triple de l'eau</td><td>611 Pa</td><td>Azote liquide</td><td>77 K</td></tr>
+<tr><td>Atmosphère (niveau mer)</td><td>\(1{,}013\times10^5\ \text{Pa}\)</td><td>Point triple de l'eau</td><td>273,16 K (0,01 °C)</td></tr>
+<tr><td>10 m sous l'eau</td><td>2 bar</td><td>Eau qui bout à 1 atm</td><td>373 K (100 °C)</td></tr>
+<tr><td>Fond des fosses marines</td><td>\(\sim 1000\ \text{bar}\)</td><td>Surface du Soleil</td><td>\(6000\ \text{K}\)</td></tr>
+<tr><td>Centre du Soleil</td><td>\(10^{11}\ \text{bar}\)</td><td>Centre du Soleil</td><td>\(10^7\ \text{K}\)</td></tr>
+</table>
+<div class="keypoint"><span class="tag">CNTP — à connaître par cœur</span>
+Conditions Normales de Température et de Pression : \(T = 273{,}15\ \text{K}\) (\(0\ ^\circ\text{C}\)) et \(P = 1{,}013\times10^5\ \text{Pa}\) (1 atm). Une mole de gaz parfait y occupe \(V_m = RT/P \approx 22{,}4\ \text{L}\).</div>
+
+<h2 id="s3">3. Du microscopique au macroscopique : les démonstrations</h2>
+
+<div class="demo"><span class="tag">Démonstration 1 — Pression cinétique <span class="qc">Question de cours n°2 et n°5</span></span>
+<p><strong>Hypothèses (modèle du gaz parfait)</strong> : \(N\) particules ponctuelles de masse \(m\), sans interaction à distance hors chocs, chocs <strong>élastiques</strong> sur les parois ; à l'équilibre, les vitesses sont isotrópique (toutes directions équiprobables).</p>
+<ol>
+<li>Considérons une paroi perpendiculaire à l'axe \(x\). Une particule de vitesse \(\vec v\) y rebondit élastiquement : sa composante \(v_x\) devient \(-v_x\). La paroi lui a donc transféré la quantité de mouvement \(\Delta p_{paroi} = -2 m v_x\) ; par réaction, la particule cède à la paroi \(+2 m v_x\).</li>
+<li>Pendant \(dt\), seules les particules situées dans un cylindre de section \(S\) et de longueur \(v_x\,dt\) (celles qui vont vers la paroi) la frappent : il y en a \(dN = \tfrac12 n^* S v_x\,dt\) en moyennant sur les \(v_x > 0\) (le \(\tfrac12\) vient du fait que la moitié des particules va vers la paroi).</li>
+<li>La force totale est la somme des impulsions cédées par unité de temps, en moyennant sur toutes les particules : \(F = n^* S\, m \langle v_x^2 \rangle\) (le facteur 2 de l'impulsion compense le \(\tfrac12\) des particules entrantes, après moyenne sur un cycle aller-retour).</li>
+<li>Par isotropie, \(\langle v_x^2\rangle = \langle v_y^2\rangle = \langle v_z^2\rangle = \tfrac13 \langle v^2\rangle\), donc :
+\[ P = \frac{F}{S} = \tfrac13 n^* m \langle v^2 \rangle \qquad\text{soit}\qquad PV = \tfrac13 N m \langle v^2 \rangle . \]</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{P = \tfrac13\, n^* m\, v_{quad}^2} \quad\text{avec}\quad v_{quad} = \sqrt{\langle v^2\rangle} \]</div>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 2 — Température cinétique <span class="qc">Question de cours n°6</span></span>
+<ol>
+<li>On <strong>définit</strong> la température cinétique \(T\) par l'énergie cinétique moyenne de translation : \[ \tfrac12 m \langle v^2\rangle = \tfrac32 k_B T \] (le facteur \(\tfrac32\) correspond aux 3 degrés de liberté de translation, voir le théorème d'équipartition au chapitre 2).</li>
+<li>On en déduit la vitesse quadratique moyenne : \[ v_{quad} = \sqrt{\langle v^2\rangle} = \sqrt{\frac{3 k_B T}{m}} = \sqrt{\frac{3RT}{M}} \] avec \(M = m\,N_A\) la masse molaire et \(R = k_B N_A\).</li>
+<li><strong>Application numérique</strong> (diazote \(M = 28\ \text{g/mol}\), \(T = 300\ \text{K}\)) : \[ v_{quad} = \sqrt{\frac{3 \times 8{,}314 \times 300}{0{,}028}} \approx 5{,}2\times10^2\ \text{m/s} \] Soit environ <strong>500 m/s à température ambiante</strong> — l'ordre de grandeur à retenir.</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\tfrac12 m v_{quad}^2 = \tfrac32 k_B T \quad ; \quad v_{quad} = \sqrt{\tfrac{3RT}{M}} \sim 500\ \text{m/s à } 300\ \text{K}} \]</div>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 3 — Équation d'état du gaz parfait <span class="qc">Question de cours n°5</span></span>
+<ol>
+<li>On combine les deux résultats précédents : \(PV = \tfrac13 N m \langle v^2\rangle\) et \(\tfrac12 m\langle v^2\rangle = \tfrac32 k_B T\), donc \(m\langle v^2\rangle = 3 k_B T\).</li>
+<li>En injectant : \(PV = \tfrac13 N \times 3 k_B T = N k_B T\).</li>
+<li>Avec \(N = n N_A\) et \(R = N_A k_B = 8{,}314\ \text{J·K}^{-1}\text{·mol}^{-1}\) :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{PV = N k_B T = nRT} \]</div>
+<p><strong>Validité :</strong> pour <strong>tous</strong> les gaz, \(PV/(nT) \to R\) lorsque \(P \to 0\). Le gaz parfait est donc le modèle des <strong>basses pressions</strong> (et éloigné de la liquéfaction) : les molécules sont loin les unes des autres, leurs interactions sont négligeables.</p>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 4 — Densité de particules et masse volumique <span class="qc">Petite question (corrigé du cours)</span></span>
+<ol>
+<li>De \(PV = Nk_BT\), on tire directement la <strong>densité de particules</strong> : \[ n^* = \frac{N}{V} = \frac{P}{k_B T}. \]</li>
+<li>La masse totale dans \(V\) est \(m_{tot} = nM\) (\(M\) : masse molaire). La <strong>masse volumique</strong> vaut donc : \[ \rho = \frac{m_{tot}}{V} = \frac{nM}{V} = \frac{MP}{RT}. \]</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{n^* = \frac{P}{k_B T} \qquad ; \qquad \rho = \frac{MP}{RT}} \]</div>
+<p>On vérifie qu'à \(T\) fixée, \(\rho\) est proportionnelle à \(P\) : comprimer un gaz à \(T\) constante augmente sa masse volumique.</p>
+</div>
+
+<div id="widget-gp" class="widget"></div>
+
+<h2 id="s4">4. Grandeurs extensives / intensives et équilibre thermodynamique</h2>
+<div class="definition"><span class="tag">Grandeurs extensives / intensives <span class="qc">Question de cours n°3</span></span>
+Une grandeur <strong>extensive</strong> est <strong>proportionnelle à la quantité de matière</strong> : elle s'additionne lorsqu'on réunit deux systèmes. Exemples : \(m\), \(V\), \(U\), \(H\), \(S\), \(n\).
+Une grandeur <strong>intensive</strong> est <strong>indépendante de la quantité de matière</strong>. Exemples : \(P\), \(T\), \(\rho\), \(n^*\), les grandeurs <em>massiques</em> (\(v\), \(u\), \(h\), \(s\)) ou <em>molaires</em>.</div>
+<div class="pitfall"><span class="tag">⚠ Piège classique (corrigé du cours)</span>
+\(P\) et \(T\) étant <strong>intensives</strong>, elles <strong>ne s'additionnent pas</strong> lorsqu'on réunit deux gaz : on n'a pas \(P = P_1 + P_2\) ni \(T = T_1 + T_2\). De plus, \(P\) et \(T\) sont des grandeurs <strong>locales</strong> : si \(P_1 \neq P_2\) ou \(T_1 \neq T_2\), elles ne sont même <strong>pas définies</strong> pour le système global tant que l'équilibre n'est pas atteint.</div>
+
+<div class="definition"><span class="tag">Équilibre thermodynamique <span class="qc">Question de cours n°4</span></span>
+Un système est à l'<strong>équilibre thermodynamique</strong> lorsque ses variables d'état sont <strong>uniformes et constantes dans le temps</strong>. Il faut trois équilibres simultanés :
+<ul>
+<li><strong>équilibre mécanique</strong> : \(P\) uniforme (pas de mouvement de matière) ;</li>
+<li><strong>équilibre thermique</strong> : \(T\) uniforme (pas de transfert thermique interne) ;</li>
+<li><strong>équilibre chimique</strong> (ou de phases) : pas de transformation chimique ni de transfert de matière net (potentiels chimiques uniformes).</li>
+</ul>
+Seuls les états d'équilibre sont décrits par des variables d'état \((P, T, V…\)) : c'est pourquoi on ne peut pas définir \(P\) ou \(T\) au cours d'une transformation brutale.</div>
+
+<h2 id="s5">5. Équations d'état de corps purs</h2>
+<h3>Gaz parfait</h3>
+<div class="definition"><span class="tag">Hypothèses du gaz parfait <span class="qc">Question de cours n°5</span></span>
+<ul>
+<li>particules <strong>ponctuelles</strong> (volume propre négligeable devant \(V\)) ;</li>
+<li><strong>aucune interaction à distance</strong> entre particules (hors chocs) : pas d'énergie potentielle d'interaction ;</li>
+<li>chocs <strong>élastiques</strong> entre particules et avec les parois ;</li>
+<li>grand nombre de particules, agitation désordonnée (isotropie des vitesses).</li>
+</ul>
+Équation d'état : \(PV = nRT\). Valable d'autant mieux que <strong>\(P\) est faible</strong> (\(PV/nT \to R\) pour tous les gaz quand \(P \to 0\)).</div>
+
+<h3>Gaz réels : le modèle de Van der Waals</h3>
+<div class="definition"><span class="tag">Van der Waals <span class="qc">Question de cours n°7</span></span>
+\[ \left(P + \frac{a n^2}{V^2}\right)(V - nb) = nRT \]
+<ul>
+<li>\(b\) (<strong>covolume</strong>, en \(\text{m}^3/\text{mol}\)) : traduit le <strong>volume propre des molécules</strong>, non négligeable lorsque le gaz est comprimé. Le volume disponible pour le mouvement est \(V - nb\) et non \(V\).</li>
+<li>\(a\) (en \(\text{Pa·m}^6/\text{mol}^2\)) : traduit les <strong>interactions attractives</strong> entre molécules. Elles « tirent » les molécules du gaz vers l'intérieur, ce qui <strong>diminue la pression sur les parois</strong> : la pression mesurée \(P\) est plus faible que \(nRT/(V-nb)\), d'où le terme correctif \(+\dfrac{an^2}{V^2}\) (pression interne, d'autant plus grande que le gaz est dense).</li>
+</ul>
+Lorsque \(a\) et \(b\) sont négligeables (basse pression), on retrouve \(PV = nRT\).</div>
+
+<h3>Phases condensées (liquides et solides)</h3>
+<p>Dans les conditions usuelles, les phases condensées sont <strong>très peu compressibles et peu dilatables</strong> : on modélise souvent leur volume comme <strong>constant</strong> (\(V = \text{cste}\), transformation toujours isochore). Plus finement, on introduit les <strong>coefficients thermoélastiques</strong> :</p>
+<table class="data">
+<tr><th>Coefficient</th><th>Définition</th><th>Gaz</th><th>Liquide</th><th>Solide</th></tr>
+<tr><td>Dilatation isobare \(\alpha\)</td><td>\(\alpha = \frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_P\) (en \(\text{K}^{-1}\))</td><td>\(10^{-3}\)</td><td>\(10^{-4}\)</td><td>\(10^{-5}\)</td></tr>
+<tr><td>Compressibilité isotherme \(\chi_T\)</td><td>\(\chi_T = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_T\) (en \(\text{Pa}^{-1}\))</td><td>\(10^{-5}\)</td><td>\(10^{-10}\)</td><td>\(10^{-11}\)</td></tr>
+</table>
+
+<h2 id="s6">6. L'essentiel à retenir</h2>
+<div class="keypoint"><span class="tag">Fiche express</span>
+<ul>
+<li>\(P\) = force/surface due aux chocs moléculaires ; \(T\) ∝ énergie cinétique moyenne d'agitation. Grandeurs <strong>intensives et locales</strong>.</li>
+<li>\(P = \tfrac13 n^* m v_{quad}^2\) et \(\tfrac12 m v_{quad}^2 = \tfrac32 k_B T\) ⇒ \(PV = Nk_BT = nRT\).</li>
+<li>\(v_{quad} = \sqrt{3RT/M} \sim 500\ \text{m/s}\) à 300 K ; \(n^* = P/(k_BT)\) ; \(\rho = MP/(RT)\).</li>
+<li>GP valable aux <strong>basses pressions</strong> ; Van der Waals : \(a\) = attractions, \(b\) = volume propre.</li>
+<li>CNTP : \(273{,}15\ \text{K}\), \(1{,}013\times10^5\ \text{Pa}\), \(V_m \approx 22{,}4\ \text{L/mol}\).</li>
+</ul>
+</div>
+
+<div class="chapter-nav">
+<a class="btn secondary" href="index.html">← Accueil</a>
+<a class="btn secondary" href="chapitre2.html">Chapitre 2 →</a>
+</div>
+<div class="card">
+<h3>✅ À vous de jouer</h3>
+<p>Refaire les 4 démonstrations sans regarder, puis testez-vous :</p>
+<p><a class="btn" href="quiz.html#chap1">Quiz du chapitre 1</a> <a class="btn secondary" href="flashcards.html#chap1">Flashcards du chapitre 1</a></p>
+<button class="btn" id="read-toggle" data-chapter="1"></button>
+</div>
+
+<div class="footer">Thermo Révision — L2 CY Cergy Paris Université. Contenu aligné sur le plan de cours et les questions de cours. Progression sauvegardée localement dans votre navigateur.</div>
+</main>
+</body>
+</html>

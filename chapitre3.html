@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 3 — Entropie et deuxième principe | Thermo Révision</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/common.js"></script>
+<script defer src="assets/js/widgets.js"></script>
+</head>
+<body data-page="chap3">
+<nav class="topnav"><div class="container">
+<a class="brand" href="index.html">🌡️ Thermo Révision</a>
+<a class="navlink" data-nav="accueil" href="index.html">Accueil</a>
+<details><summary>Chapitres ▾</summary><div class="dropdown">
+<a href="chapitre1.html">1 · Description des systèmes</a>
+<a href="chapitre2.html">2 · Énergie — premier principe</a>
+<a href="chapitre3.html">3 · Entropie — deuxième principe</a>
+<a href="chapitre4.html">4 · Machines thermiques</a>
+<a href="chapitre5.html">5 · Changements d'état</a>
+</div></details>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
+</div></nav>
+<main class="container">
+
+<h1>Chapitre 3 — Entropie et deuxième principe</h1>
+<div class="keypoint"><span class="tag">Objectifs (questions de cours)</span>
+Énoncer le 2nd principe et donner le sens physique de l'entropie ; citer les causes d'irréversibilité ; établir l'expression de l'entropie d'un gaz parfait en fonction de \(T\) et \(V\) ; faire des bilans d'entropie (deux corps en contact, détente de Joule–Gay-Lussac) ; connaître l'interprétation statistique \(S = k_B\ln\Omega\) et le 3e principe.</div>
+
+<div class="sommaire"><strong>Sommaire</strong><ul>
+<li><a href="#s1">1. Le deuxième principe</a></li>
+<li><a href="#s2">2. Expressions de l'entropie (démos)</a></li>
+<li><a href="#s3">3. Bilan : deux corps en contact</a></li>
+<li><a href="#s4">4. Détente de Joule–Gay-Lussac</a></li>
+<li><a href="#s5">5. Interprétation statistique</a></li>
+<li><a href="#s6">6. Troisième principe</a></li>
+<li><a href="#s7">7. Signes de ΔS, S_éch, S_créée</a></li>
+</ul></div>
+
+<h2 id="s1">1. Le deuxième principe</h2>
+<p>Le 1er principe conserve l'énergie mais <strong>ne dit rien du sens des transformations</strong> : il autoriserait un transfert thermique du froid vers le chaud, ou une détente qui se referme toute seule… Or on ne les observe jamais spontanément. Le <strong>2nd principe</strong> introduce une nouvelle fonction d'état, l'<strong>entropie</strong> \(S\), qui <strong>sélectionne le sens des transformations</strong>.</p>
+
+<div class="definition"><span class="tag">Deuxième principe (système fermé) <span class="qc">Questions de cours n°1 et n°2</span></span>
+L'entropie \(S\) est une <strong>fonction d'état extensive</strong>, en \(\text{J·K}^{-1}\). Pour toute transformation d'un système fermé entre deux états d'équilibre :
+\[ \boxed{\Delta S = S_{éch} + S_{créée}} \]
+<ul>
+<li>\(S_{éch}\) = <strong>entropie échangée</strong> avec l'extérieur, due aux transferts thermiques : pour un échange \(Q\) avec un thermostat à \(T_{ext}\), \[ S_{éch} = \frac{Q}{T_{ext}} \] (avec \(Q\) <strong>reçu</strong> par le système ; plusieurs sources : \(S_{éch} = \sum_i Q_i/T_i\)).</li>
+<li>\(S_{créée}\) = <strong>entropie créée</strong> par les irréversibilités <strong>à l'intérieur</strong> du système : \[ S_{créée} \geq 0 \qquad \text{et} \qquad S_{créée} = 0 \ \Longleftrightarrow\ \text{transformation réversible}. \]</li>
+</ul>
+<strong>Sens physique</strong> : l'entropie mesure le <strong>« désordre » microscopique</strong> (nombre de configurations possibles, voir §5). Le 2nd principe dit que toute transformation réelle <strong>crée</strong> de l'entropie : l'univers évolue vers des états <strong>plus désordonnés, plus probables</strong>. Exemple concret : l'entropie d'un corps gazeux est supérieure à celle du même corps liquide, car les molécules y sont plus libres et disposent de plus de configurations (énergie plus « dispersée »).</div>
+
+<div class="definition"><span class="tag">Causes physiques d'irréversibilité <span class="qc">Question de cours n°3</span></span>
+<ol>
+<li><strong>frottements</strong> (ils transforment du travail en agitation thermique désordonnée) ;</li>
+<li><strong>transferts thermiques à travers une différence de température finie</strong> (conduction du chaud vers le froid) ;</li>
+<li><strong>détentes brutales ou dans le vide</strong> (pas d'équilibre mécanique avec l'extérieur) ;</li>
+<li><strong>mélange de substances différentes</strong> (diffusion) ;</li>
+<li><strong>réactions chimiques</strong>.</li>
+</ol>
+</div>
+
+<h2 id="s2">2. Expressions de l'entropie</h2>
+<div class="demo"><span class="tag">Démonstration 1 — Entropie et identité thermodynamique</span>
+<ol>
+<li>Pour une transformation <strong>réversible</strong>, \(S_{créée} = 0\), donc \(dS = \delta S_{éch} = \dfrac{\delta Q_{rév}}{T}\) : l'entropie échangée se calcule sur le chemin <strong>réversible</strong>, avec la température <strong>T du système</strong> (égale à celle de l'extérieur à chaque instant).</li>
+<li>1er principe sur ce chemin réversible : \(\delta Q_{rév} = dU - \delta W_{rév} = dU + P\,dV\).</li>
+<li>En divisant par \(T\) :</li>
+</ol>
+<div class="result"><span class="tag">Résultat — identité thermodynamique</span>\[ \boxed{dS = \frac{\delta Q_{rév}}{T} \qquad ; \qquad dU = T\,dS - P\,dV} \]</div>
+<p>Cette identité relie les fonctions d'état entre elles ; elle est valable <strong>entre deux états d'équilibre quels que soient</strong>, car ce sont des fonctions d'état (on l'écrit sur un chemin réversible imaginaire).</p>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 2 — Entropie d'un gaz parfait en fonction de T et V <span class="qc">Question de cours n°4</span></span>
+<ol>
+<li>Partons de l'identité thermodynamique : \(dU = T\,dS - P\,dV\), donc \(dS = \dfrac{dU}{T} + \dfrac{P}{T}\,dV\).</li>
+<li>Gaz parfait : \(U = U(T)\) uniquement, donc \(dU = nC_{V,m}\,dT\).</li>
+<li>Équation d'état : \(\dfrac{P}{T} = \dfrac{nR}{V}\).</li>
+<li>En injectant : \[ dS = nC_{V,m}\frac{dT}{T} + nR\frac{dV}{V}. \]</li>
+<li>En intégrant entre un état de référence et l'état \((T, V)\) (avec \(C_{V,m}\) constant) :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{S(T, V) = nC_{V,m}\ln T + nR\ln V + S_0} \]</div>
+<p>Entre deux états : \(\Delta S = nC_{V,m}\ln\dfrac{T_f}{T_i} + nR\ln\dfrac{V_f}{V_i}\). On obtient de même \(S(T,P) = nC_{P,m}\ln T - nR\ln P + S_0'\).</p>
+<div class="pitfall"><span class="tag">⚠ Piège</span>Ne pas oublier l'hypothèse \(C_{V,m}\) constant sur l'intervalle de température, et utiliser des <strong>températures en kelvins</strong> dans les logarithmes.</div>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 3 — Entropie d'une phase condensée</span>
+<ol>
+<li>Phase condensée idéale incompressible : \(dU = mc\,dT\) et \(dV = 0\).</li>
+<li>Identité thermodynamique : \(dS = \dfrac{dU}{T} + \dfrac{P}{T}dV = mc\,\dfrac{dT}{T}\).</li>
+<li>En intégrant (\(c\) constant) :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{S(T) = mc\ln T + \text{cste} \qquad ; \qquad \Delta S = mc\ln\frac{T_f}{T_i}} \]</div>
+</div>
+
+<h2 id="s3">3. Bilan d'entropie : deux corps en contact thermique</h2>
+<div class="demo"><span class="tag">Démonstration 4 — Deux corps en contact <span class="qc">Plan du cours III</span></span>
+<p>Deux corps identiques (même masse \(m\), même capacité massique \(c\)) aux températures \(T_1\) et \(T_2\) sont mis en contact dans une enceinte <strong>calorifugée</strong> (système {2 corps} <strong>isolé</strong>).</p>
+<ol>
+<li><strong>Température finale</strong> : le système est isolé, donc \(\Delta U_{total} = 0\) : \(mc(T_f - T_1) + mc(T_f - T_2) = 0\), d'où \(T_f = \dfrac{T_1 + T_2}{2}\).</li>
+<li><strong>Variations d'entropie</strong> : \(S\) étant une fonction d'état, on calcule \(\Delta S\) sur un chemin imaginaire réversible pour chaque corps (phase condensée, §2) : \[ \Delta S_1 = mc\ln\frac{T_f}{T_1} > 0 \quad ; \quad \Delta S_2 = mc\ln\frac{T_f}{T_2} < 0 \quad (\text{si } T_1 < T_f < T_2). \]</li>
+<li><strong>Bilan pour le système isolé</strong> : \(S_{éch} = 0\) (aucun échange avec l'extérieur), donc \(S_{créée} = \Delta S_1 + \Delta S_2\) :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{S_{créée} = mc\ln\frac{T_f^2}{T_1 T_2} > 0} \]</div>
+<p>En effet \(T_f = \dfrac{T_1+T_2}{2}\) est la <strong>moyenne arithmétique</strong>, toujours <strong>strictement supérieure</strong> à la moyenne géométrique \(\sqrt{T_1T_2}\) quand \(T_1 \neq T_2\) : donc \(T_f^2 > T_1T_2\) et \(S_{créée} > 0\). <strong>La transformation est irréversible</strong>, même si elle est très lente (conduction). Quand \(T_1 \to T_2\), \(S_{créée} \to 0\) : on approche de la réversibilité.</p>
+</div>
+
+<div id="widget-contact" class="widget"></div>
+
+<h2 id="s4">4. Détente de Joule–Gay-Lussac</h2>
+<div class="definition"><span class="tag">Dispositif</span>
+Une enceinte <strong>rigide et calorifugée</strong> est divisée en deux compartiments : l'un contient un gaz à \((T_i, V_i)\), l'autre est <strong>vide</strong>. On ouvre un robinet : le gaz occupe tout le volume \(V_f\). Transformation <strong>brutale, adiabatique, sans travail</strong> (parois rigides : \(W = 0\) ; calorifugée : \(Q = 0\)).</div>
+
+<div class="demo"><span class="tag">Démonstration 5 — Bilan d'entropie de la détente de Joule–Gay-Lussac <span class="qc">Plan du cours III</span></span>
+<ol>
+<li>1er principe : \(\Delta U = W + Q = 0\). Pour un <strong>gaz parfait</strong>, \(U = U(T)\) donc \(T_f = T_i\) (pour un gaz réel, \(T\) varie en général).</li>
+<li>\(S\) est une fonction d'état : on calcule \(\Delta S\) sur un chemin <strong>imaginaire</strong> simple entre les mêmes états : une <strong>isotherme réversible</strong> de \(V_i\) à \(V_f\) à \(T_i\). D'après la démonstration 2 avec \(T_f = T_i\) : \[ \Delta S = nR\ln\frac{V_f}{V_i} > 0. \]</li>
+<li>La transformation réelle est <strong>adiabatique</strong> : \(S_{éch} = 0\). Donc :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\Delta S = S_{créée} = nR\ln\frac{V_f}{V_i} > 0} \]</div>
+<p>Le gaz s'est détendu <strong>spontanément</strong> dans le vide en créant de l'entropie ; l'opération inverse (le gaz se rassemblerait tout seul dans un compartiment) est <strong>impossible</strong> : elle diminuerait l'entropie de l'univers.</p>
+</div>
+
+<h2 id="s5">5. Interprétation statistique de l'entropie</h2>
+<div class="definition"><span class="tag">Entropie de Boltzmann</span>
+\[ \boxed{S = k_B \ln \Omega} \]
+ où \(\Omega\) est le <strong>nombre de microétats</strong> (configurations microscopiques) compatibles avec l'état macroscopique donné. Plus \(\Omega\) est grand, plus l'état est <strong>désordonné</strong> et <strong>probable</strong>. Le 2nd principe s'interprète alors : un système isolé évolue vers les macroétats de <strong>plus grand nombre de microétats</strong>, c'est-à-dire les plus probables.</div>
+
+<div class="demo"><span class="tag">Démonstration 6 — Retrouver Joule–Gay-Lussac par le dénombrement <span class="qc">Plan du cours IV</span></span>
+<ol>
+<li>Pour chaque particule du gaz, le nombre de positions accessibles est proportionnel au <strong>volume</strong> qui lui est offert. Pour \(N\) particules indépendantes, les configurations se multiplient : \[ \frac{\Omega_f}{\Omega_i} = \left(\frac{V_f}{V_i}\right)^N. \]</li>
+<li>Avec \(S = k_B\ln\Omega\) : \[ \Delta S = k_B\ln\frac{\Omega_f}{\Omega_i} = N k_B \ln\frac{V_f}{V_i} = nR\ln\frac{V_f}{V_i}. \]</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>On retrouve exactement le résultat macroscopique \(\Delta S = nR\ln(V_f/V_i)\) : l'entropie créée correspond à l'<strong>augmentation du nombre de configurations accessibles</strong> aux molécules.</div>
+</div>
+
+<h2 id="s6">6. Troisième principe</h2>
+<div class="definition"><span class="tag">Troisième principe (énoncé de Nernst)</span>
+L'entropie d'un <strong>cristal parfait</strong> (ordonné, sans défaut) <strong>tend vers zéro lorsque \(T \to 0\ \text{K}\)</strong> : \(S(T \to 0) \to 0\). Interprétation statistique : à \(T = 0\), le cristal n'a qu'<strong>une seule configuration</strong> possible (\(\Omega = 1\), \(S = k_B\ln 1 = 0\)).
+<strong>Conséquence pratique</strong> : il est <strong>impossible d'atteindre 0 K</strong> en un nombre fini de transformations (chaque détente adiabatique refroidit sans jamais atteindre 0).</div>
+
+<h2 id="s7">7. Signes de ΔS, S_éch et S_créée : entraînement</h2>
+<table class="data">
+<tr><th>Transformation (système fermé)</th><th>\(S_{éch}\)</th><th>\(S_{créée}\)</th><th>\(\Delta S\)</th></tr>
+<tr><td>Gaz réel comprimé <strong>adiabatique réversible</strong></td><td>0 (adiabatique)</td><td>0 (réversible)</td><td><strong>0</strong></td></tr>
+<tr><td>GP comprimé <strong>isotherme réversible</strong> à \(T_0\)</td><td>\(Q/T_0 < 0\) (le gaz cède \(Q\))</td><td>0</td><td><strong>&lt; 0</strong></td></tr>
+<tr><td>Gaz réel détendu <strong>brutalement, adiabatique</strong></td><td>0</td><td>&gt; 0 (irréversible)</td><td><strong>&gt; 0</strong></td></tr>
+</table>
+<div class="pitfall"><span class="tag">⚠ Pièges (corrigés du cours)</span>
+<ul>
+<li>« L'entropie d'un système fermé ne peut que croître » : <strong>faux en général</strong>. C'est vrai seulement pour un système <strong>calorifugé</strong> (\(S_{éch} = 0\)) subissant une transformation <strong>irréversible</strong>. Sinon \(\Delta S = S_{éch} + S_{créée}\) peut être négatif (compression isotherme réversible).</li>
+<li>« Si \(S\) augmente, le système reçoit forcément de la chaleur » : <strong>faux</strong>. Lors d'une détente adiabatique brutale, \(S_{éch} = 0\) et pourtant \(\Delta S = S_{créée} > 0\).</li>
+<li><strong>Résultat à savoir démontrer</strong> : entre deux états \(A\) et \(B\), on ne peut pas avoir <strong>à la fois</strong> une adiabatique réversible et une adiabatique irréversible. Preuve par l'absurde : l'adiabatique irréversible impose \(\Delta S = S_{créée} > 0\), donc \(S(B) 
+eq S(A)\) ; l'adiabatique réversible imposerait \(\Delta S = 0\), donc \(S(B) = S(A)\). Or \(S\) est une <strong>fonction d'état</strong> : ses valeurs en \(A\) et \(B\) sont fixées — contradiction.</li>
+</ul></div>
+
+<div class="keypoint"><span class="tag">Fiche express</span>
+<ul>
+<li>\(\Delta S = S_{éch} + S_{créée}\), \(S_{éch} = Q/T_{ext}\), \(S_{créée} \geq 0\) (nulle si et seulement si réversible).</li>
+<li>\(dS = \delta Q_{rév}/T\) ; \(dU = T dS - P dV\).</li>
+<li>GP : \(\Delta S = nC_{V,m}\ln(T_f/T_i) + nR\ln(V_f/V_i)\) ; phase condensée : \(\Delta S = mc\ln(T_f/T_i)\).</li>
+<li>Deux corps identiques en contact (enceinte isolée) : \(T_f = (T_1+T_2)/2\), \(S_{créée} = mc\ln(T_f^2/T_1T_2) > 0\).</li>
+<li>Joule–Gay-Lussac : \(\Delta U = 0\), \(T_f = T_i\) (GP), \(\Delta S = S_{créée} = nR\ln(V_f/V_i) > 0\).</li>
+<li>\(S = k_B\ln\Omega\) ; 3e principe : \(S \to 0\) quand \(T \to 0\) (cristal parfait).</li>
+</ul>
+</div>
+
+<div class="chapter-nav">
+<a class="btn secondary" href="chapitre2.html">← Chapitre 2</a>
+<a class="btn secondary" href="chapitre4.html">Chapitre 4 →</a>
+</div>
+<div class="card">
+<h3>✅ À vous de jouer</h3>
+<p>Refaites les bilans d'entropie (deux corps, Joule–Gay-Lussac) et la démonstration de \(S(T,V)\) sans regarder :</p>
+<p><a class="btn" href="quiz.html#chap3">Quiz du chapitre 3</a> <a class="btn secondary" href="flashcards.html#chap3">Flashcards du chapitre 3</a></p>
+<button class="btn" id="read-toggle" data-chapter="3"></button>
+</div>
+
+<div class="footer">Thermo Révision — L2 CY Cergy Paris Université. Contenu aligné sur le plan de cours et les questions de cours. Progression sauvegardée localement dans votre navigateur.</div>
+</main>
+</body>
+</html>

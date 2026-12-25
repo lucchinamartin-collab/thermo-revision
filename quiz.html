@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz auto-corrigés | Thermo Révision</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/common.js"></script>
+<script defer src="assets/js/quiz-data.js"></script>
+<script defer src="assets/js/quiz.js"></script>
+</head>
+<body data-page="quiz">
+<nav class="topnav"><div class="container">
+<a class="brand" href="index.html">🌡️ Thermo Révision</a>
+<a class="navlink" data-nav="accueil" href="index.html">Accueil</a>
+<details><summary>Chapitres ▾</summary><div class="dropdown">
+<a href="chapitre1.html">1 · Description des systèmes</a>
+<a href="chapitre2.html">2 · Énergie — premier principe</a>
+<a href="chapitre3.html">3 · Entropie — deuxième principe</a>
+<a href="chapitre4.html">4 · Machines thermiques</a>
+<a href="chapitre5.html">5 · Changements d'état</a>
+</div></details>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
+</div></nav>
+<main class="container">
+
+<h1>📝 Quiz auto-corrigés</h1>
+<p>Questions construites à partir des <strong>questions de cours et des corrigés</strong> de votre cours de thermodynamique. Choisissez un chapitre, répondez : la correction s'affiche <strong>immédiatement avec une explication</strong> renvoyant aux démonstrations du cours. Votre meilleur score par chapitre est sauvegardé dans le navigateur.</p>
+
+<div class="card">
+<h3>Choisir les questions</h3>
+<div id="quiz-chapters"></div>
+<p style="margin-bottom:0;"><button class="btn secondary" id="quiz-reset">↺ Recommencer la sélection</button></p>
+</div>
+
+<div class="quiz-score" id="quiz-score"></div>
+<div id="quiz-container"></div>
+
+<div class="method"><span class="tag">Méthode de révision</span>
+Faites le quiz <strong>sans regarder le cours</strong> (rappel actif). Pour chaque erreur, retournez à la démonstration indiquée dans l'explication, <strong>refaites-la à la main</strong>, puis refaites le quiz quelques jours plus tard (répétition espacée) : votre score est sauvegardé pour mesurer vos progrès.</div>
+
+<div class="footer">Thermo Révision — L2 CY Cergy Paris Université. Progression sauvegardée localement dans votre navigateur.</div>
+</main>
+</body>
+</html>

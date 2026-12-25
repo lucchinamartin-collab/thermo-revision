@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapitre 2 — Énergie et premier principe | Thermo Révision</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/common.js"></script>
+<script defer src="assets/js/widgets.js"></script>
+</head>
+<body data-page="chap2">
+<nav class="topnav"><div class="container">
+<a class="brand" href="index.html">🌡️ Thermo Révision</a>
+<a class="navlink" data-nav="accueil" href="index.html">Accueil</a>
+<details><summary>Chapitres ▾</summary><div class="dropdown">
+<a href="chapitre1.html">1 · Description des systèmes</a>
+<a href="chapitre2.html">2 · Énergie — premier principe</a>
+<a href="chapitre3.html">3 · Entropie — deuxième principe</a>
+<a href="chapitre4.html">4 · Machines thermiques</a>
+<a href="chapitre5.html">5 · Changements d'état</a>
+</div></details>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
+</div></nav>
+<main class="container">
+
+<h1>Chapitre 2 — Énergie et premier principe</h1>
+<div class="keypoint"><span class="tag">Objectifs (questions de cours)</span>
+Définir l'énergie interne et le 1er principe ; distinguer fonction d'état et grandeur d'échange ; établir le travail des forces de pression et le 1er principe avec \(H\) ; connaître les capacités thermiques (équipartition, relation de Mayer) ; énoncer les hypothèses de la loi de Laplace et la démontrer ; savoir calculer \(\Delta U\) via une transformation imaginaire.</div>
+
+<div class="sommaire"><strong>Sommaire</strong><ul>
+<li><a href="#s1">1. Transformations et parois</a></li>
+<li><a href="#s2">2. Énergie interne, fonctions d'état</a></li>
+<li><a href="#s3">3. Premier principe</a></li>
+<li><a href="#s4">4. Travail des forces de pression</a></li>
+<li><a href="#s5">5. Premier principe avec l'enthalpie H</a></li>
+<li><a href="#s6">6. Transferts thermiques, capacités thermiques</a></li>
+<li><a href="#s7">7. Loi de Laplace (démonstration)</a></li>
+<li><a href="#s8">8. Calcul de ΔU via une transformation imaginaire</a></li>
+</ul></div>
+
+<h2 id="s1">1. Transformations thermodynamiques et modélisation des parois</h2>
+<table class="data">
+<tr><th>Transformation</th><th>Définition</th><th>Réalisation pratique</th></tr>
+<tr><td><strong>Isochore</strong></td><td>\(V = \text{cste}\)</td><td>enceinte rigide et fermée ; toujours le cas pour une phase condensée idéale</td></tr>
+<tr><td><strong>Isobare</strong></td><td>\(P = \text{cste}\) (du système)</td><td>piston sans frottement + \(P_{ext}\) constante + transformation <em>lente</em></td></tr>
+<tr><td><strong>Monobare</strong></td><td>\(P_{ext} = \text{cste}\)</td><td>piston + pression extérieure constante (atmosphère, masse posée)</td></tr>
+<tr><td><strong>Isotherme</strong></td><td>\(T = \text{cste}\) (du système)</td><td>contact avec un thermostat + transformation <em>lente</em></td></tr>
+<tr><td><strong>Monotherme</strong></td><td>\(T_{ext} = \text{cste}\)</td><td>contact avec un thermostat (bain d'eau, air de la pièce)</td></tr>
+<tr><td><strong>Adiabatique</strong></td><td>\(Q = 0\)</td><td>parois calorifugées (vase Dewar) <em>ou</em> transformation très rapide</td></tr>
+<tr><td>Compression / détente</td><td>\(V\) diminue / augmente</td><td>—</td></tr>
+</table>
+
+<div class="definition"><span class="tag">Quasistatique et réversible</span>
+Une transformation est <strong>quasistatique</strong> si, à chaque instant, le système est dans un <strong>état d'équilibre interne</strong> (variables d'état uniformes, évoluant continûment) : elle est <strong>infiniment lente</strong>.
+Elle est <strong>réversible</strong> si, en plus, le système est à chaque instant <strong>en équilibre avec l'extérieur</strong> (\(P = P_{ext}\), \(T = T_{ext}\)…) : elle est alors inversible « sans laisser de trace » dans l'univers. Une transformation réversible nécessite l'intervention d'un <strong>opérateur extérieur</strong> qui contrôle les contraintes.</div>
+<div class="pitfall"><span class="tag">⚠ Pièges (corrigés du cours)</span>
+<ul>
+<li><strong>Lent n'implique pas réversible</strong> : des frottements, ou un contact thermique entre deux corps à \(T\) différentes (conduction lente mais irréversible), rendent une transformation lente irréversible.</li>
+<li><strong>Brutale implique irréversible</strong> : le système n'est pas à l'équilibre à chaque instant, \(P\) et \(T\) ne sont pas définies.</li>
+<li><strong>Monobare/monotherme ≠ isobare/isotherme</strong> : c'est la pression (température) <em>extérieure</em> qui est constante ; celle du système peut varier.</li>
+<li><strong>Isotherme ≠ adiabatique</strong> : lors d'une compression isotherme réversible d'un GP, le gaz <em>cède</em> de la chaleur (\(Q < 0\)) tout en restant à \(T\) constante.</li>
+<li><strong>Contact avec un thermostat ≠ isotherme</strong> : il faut en plus que la transformation soit quasistatique.</li>
+</ul></div>
+
+<div class="definition"><span class="tag">Parois</span>
+Parois <strong>calorifugées</strong> (ou athermanes) : ne laissent pas passer le transfert thermique (vase Dewar, calorimètre) → transformations adiabatiques. Parois <strong>diathermanes</strong> : laissent passer le transfert thermique → permettent les échanges avec un thermostat. Paroi <strong>rigide</strong> : \(V\) constant ; paroi <strong>mobile</strong> (piston) : permet le travail des forces de pression.</div>
+
+<h2 id="s2">2. Énergie d'un système : énergie interne et fonctions d'état</h2>
+<div class="definition"><span class="tag">Énergie interne U <span class="qc">Question de cours n°1</span></span>
+L'<strong>énergie interne</strong> \(U\) (en joules) est l'<strong>énergie microscopique</strong> du système : somme de l'<strong>énergie cinétique d'agitation désordonnée</strong> des particules et de leur <strong>énergie potentielle d'interaction</strong>. C'est une <strong>fonction d'état extensive</strong>.
+<ul>
+<li><strong>Gaz parfait</strong> : pas d'interactions ⇒ \(U = U(T)\) <strong>uniquement</strong> (énergie purement cinétique microscopique).</li>
+<li><strong>Gaz réel</strong> : \(U = U(T, V)\) car l'énergie potentielle d'interaction dépend de la distance entre molécules, donc de \(V\).</li>
+<li><strong>Phase condensée idéale</strong> (conditions usuelles) : \(U = mcT + \text{cste}\) avec \(c\) la capacité thermique massique.</li>
+</ul>
+Exemples parlants : deux verres d'eau à des températures différentes n'ont pas la même \(U\) ; en se frottant les mains, le travail des frottements augmente \(U\) et les mains s'échauffent.</div>
+
+<div class="definition"><span class="tag">Énergie totale</span>
+\[ E = U + E_{c,\text{macro}} + E_{p,\text{macro}} \]
+Pour un système <strong>macroscopiquement au repos</strong> (pas de vitesse ni d'altitude macroscopique varient), \(E = U\).</div>
+
+<div class="definition"><span class="tag">Fonction d'état vs grandeur d'échange <span class="qc">Questions de cours n°2 et n°6</span></span>
+Une <strong>fonction d'état</strong> (\(U\), \(H\), \(S\), \(P\), \(T\), \(V\)…) ne dépend que de l'état du système : sa <strong>variation</strong> entre deux états est <strong>indépendante du chemin suivi</strong> ; on écrit \(\Delta U = U_f - U_i\).
+\(W\) et \(Q\) sont des <strong>grandeurs d'échange</strong> : elles décrivent un <strong>transfert en cours de transformation</strong> et <strong>dépendent du chemin suivi</strong>. C'est pourquoi on écrit \(W\) et \(Q\), <strong>pas</strong> \(\Delta W\) et \(\Delta Q\) : on note \(\delta W\) et \(\delta Q\) leurs petites quantités élémentaires (différentielles non exactes).</div>
+
+<h2 id="s3">3. Premier principe</h2>
+<div class="definition"><span class="tag">Premier principe <span class="qc">Questions de cours n°1 et n°3</span></span>
+Pour un <strong>système fermé</strong> passant d'un état d'équilibre \(i\) à un état d'équilibre \(f\) :
+\[ \Delta E = W + Q \]
+où \(W\) et \(Q\) sont les énergies <strong>reçues</strong> par le système (travail et transfert thermique, convention « reçu » positif). C'est la <strong>conservation de l'énergie</strong> appliquée à la thermodynamique : l'énergie ne se crée pas, elle se convertit ou se transfère.
+Pour un système <strong>macroscopiquement au repos</strong> : \[ \boxed{\Delta U = W + Q} \]
+Pour un système <strong>isolé</strong> : \(W = Q = 0\) donc \(\Delta U = 0\).</div>
+<div class="pitfall"><span class="tag">⚠ Température ≠ chaleur</span>
+On peut augmenter la température d'un corps <strong>sans</strong> lui fournir de chaleur, par du <strong>travail</strong> : compression adiabatique d'un GP, \(\Delta U = C_V\Delta T = W > 0\) donc \(\Delta T > 0\). Et une transformation isotherme peut s'accompagner d'un transfert thermique non nul.</div>
+
+<h2 id="s4">4. Travail des forces de pression</h2>
+<div class="demo"><span class="tag">Démonstration 1 — Expression du travail <span class="qc">Plan du cours IV</span></span>
+<ol>
+<li>Système : gaz dans un cylindre de section \(S\) fermé par un <strong>piston mobile</strong> soumis à la pression extérieure \(P_{ext}\). La force pressante extérieure sur le piston vaut \(F = P_{ext} S\), dirigée vers l'intérieur.</li>
+<li>Si le piston se déplace de \(dx\) (vers l'intérieur si \(dx > 0\) dans le sens de la force), le travail <strong>reçu</strong> par le gaz vaut \(\delta W = -F\,dx = -P_{ext} S\,dx\) (signe « − » car on compte l'énergie reçue par le gaz, et le gaz reçoit un travail positif quand on le comprime).</li>
+<li>Or la variation de volume est \(dV = -S\,dx\) (le volume diminue quand le piston entre). Donc :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\delta W = -P_{ext}\,dV} \]</div>
+<ol start="4">
+<li><strong>Cas particuliers</strong> :
+<ul>
+<li><strong>Isochore</strong> : \(dV = 0\) ⇒ \(W = 0\).</li>
+<li><strong>Monobare</strong> (\(P_{ext}\) constante) : \[ W = -P_{ext}(V_f - V_i). \]</li>
+<li><strong>Réversible</strong> : à chaque instant \(P = P_{ext}\) (équilibre mécanique), donc \(P_{ext}\) est la pression \(P\) du gaz, connue par l'équation d'état : \[ W = -\int_{V_i}^{V_f} P\,dV \] C'est <strong>moins l'aire sous la courbe dans le diagramme de Watt \((P, V)\)</strong>.</li>
+</ul></li>
+</ol>
+</div>
+
+<div id="widget-travail" class="widget"></div>
+
+<div class="demo"><span class="tag">Démonstration 2 — Application : isotherme réversible d'un gaz parfait</span>
+<ol>
+<li>GP à \(T = T_0\) constante, transformation réversible : \(P = nRT_0/V\).</li>
+<li>\(W = -\displaystyle\int_{V_i}^{V_f} \frac{nRT_0}{V}\,dV = -nRT_0\ln\frac{V_f}{V_i}\).</li>
+<li>GP isotherme : \(\Delta U = 0\) car \(U = U(T)\). Le 1er principe donne \(Q = -W = nRT_0\ln\frac{V_f}{V_i}\).</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ W = -nRT_0\ln\frac{V_f}{V_i} \qquad ; \qquad Q = nRT_0\ln\frac{V_f}{V_i} \]</div>
+<p>Pour une <strong>compression</strong> (\(V_f < V_i\)) : \(W > 0\) et \(Q < 0\) — le gaz <strong>cède</strong> de la chaleur au thermostat alors que sa température reste constante.</p>
+</div>
+
+<h2 id="s5">5. Premier principe avec l'enthalpie H</h2>
+<div class="demo"><span class="tag">Démonstration 3 — 1er principe avec H <span class="qc">Question de cours n°4</span></span>
+<p><strong>Hypothèses</strong> : système fermé, macroscopiquement au repos, transformation <strong>monobare</strong> avec \(P_i = P_f = P_{ext}\) (états initial et final en équilibre mécanique avec l'extérieur à la même pression).</p>
+<ol>
+<li>On définit la fonction d'état <strong>enthalpie</strong> : \[ H = U + PV. \]</li>
+<li>1er principe : \(\Delta U = W + Q\) avec, en monobare, \(W = -P_{ext}(V_f - V_i)\).</li>
+<li>Calculons \(\Delta H\) : \[ \Delta H = \Delta U + \Delta(PV) = W + Q + P_fV_f - P_iV_i. \]</li>
+<li>Comme \(P_i = P_f = P_{ext} = P\) : \(P_fV_f - P_iV_i = P(V_f - V_i)\), et \(W = -P(V_f - V_i)\). Les deux termes s'<strong>annulent</strong> :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\Delta H = Q} \quad \text{(monobare avec } P_i = P_f = P_{ext}\text{)} \]</div>
+<p><strong>Intérêt</strong> : dans une transformation à pression constante (réaction chimique à l'air libre, chauffage isobare…), le transfert thermique se lit <strong>directement</strong> sur la variation d'enthalpie, sans calculer \(W\).</p>
+</div>
+
+<h2 id="s6">6. Transferts thermiques et capacités thermiques</h2>
+<div class="definition"><span class="tag">Transfert thermique Q</span>
+Le <strong>transfert thermique</strong> (ou « chaleur », abus de langage) \(Q\) est un <strong>transfert d'énergie microscopique désordonnée</strong>, sans déplacement macroscopique de matière et sans travail macroscopique. Il se fait <strong>spontanément du corps chaud vers le corps froid</strong>. Unité : le joule. Exemples sans travail : une cuillère plongée dans un café chaud (\(W = 0\) car volumes quasi constants) ; exemple sans transfert thermique : compression brutale d'une seringue (\(Q = 0\), c'est le travail qui échauffe le gaz).</div>
+
+<div class="definition"><span class="tag">Capacités thermiques</span>
+Capacité thermique <strong>à volume constant</strong> : \(C_V = \left(\dfrac{\partial U}{\partial T}\right)_V\) ; sur un chemin <strong>isochore</strong>, \(\delta Q = dU = C_V\,dT\).
+Capacité thermique <strong>à pression constante</strong> : \(C_P = \left(\dfrac{\partial H}{\partial T}\right)_P\) ; sur un chemin <strong>isobare</strong>, \(\delta Q = dH = C_P\,dT\).
+En <strong>massique</strong> : \(c_V\), \(c_P\) (en \(\text{J·K}^{-1}\text{·kg}^{-1}\)) avec \(C = mc\) ; en <strong>molaire</strong> : \(C_{V,m}\), \(C_{P,m}\).</div>
+
+<div class="demo"><span class="tag">Démonstration 4 — Théorème d'équipartition et capacités d'un gaz parfait <span class="qc">Question de cours n°9</span></span>
+<p><strong>Énoncé du théorème d'équipartition</strong> : à l'équilibre thermique à la température \(T\), chaque <strong>degré de liberté quadratique</strong> (translation selon un axe, rotation autour d'un axe) contribue pour <strong>\(\tfrac12 k_B T\)</strong> à l'énergie moyenne par particule.</p>
+<ol>
+<li><strong>Gaz monoatomique</strong> : 3 degrés de liberté de translation, pas de rotation (particule ponctuelle) ni de vibration. \[ U = N\times\tfrac32 k_B T = \tfrac32 nRT, \qquad C_V = \tfrac32 nR. \] Comme \(H = U + PV = U + nRT\) : \[ H = \tfrac52 nRT, \qquad C_P = \tfrac52 nR, \qquad \gamma = \frac{C_P}{C_V} = \frac53 \approx 1{,}67. \]</li>
+<li><strong>Gaz diatomique</strong> (à \(T\) usuelle, vibration non excitée) : 3 translations + 2 rotations = 5 degrés de liberté. \[ U = \tfrac52 nRT, \quad C_V = \tfrac52 nR, \qquad H = \tfrac72 nRT, \quad C_P = \tfrac72 nR, \qquad \gamma = \frac75 = 1{,}4. \]</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ U = \frac{nR T}{\gamma - 1} \qquad ; \qquad H = \frac{\gamma\, nR T}{\gamma - 1} \]</div>
+</div>
+
+<div class="demo"><span class="tag">Démonstration 5 — Relation de Mayer <span class="qc">Question de cours n°10</span></span>
+<ol>
+<li>Pour un gaz parfait, \(H = U + PV = U + nRT\).</li>
+<li>En dérivant par rapport à \(T\) (\(U\) et \(H\) ne dépendent que de \(T\) pour un GP) : \[ \frac{dH}{dT} = \frac{dU}{dT} + nR \quad\Longrightarrow\quad C_P = C_V + nR. \]</li>
+<li>Avec \(\gamma = C_P/C_V\) : \(C_V(\gamma - 1) = nR\), d'où :</li>
+</ol>
+<div class="result"><span class="tag">Résultat — relation de Mayer</span>\[ \boxed{C_P - C_V = nR} \qquad ; \qquad \boxed{C_V = \frac{nR}{\gamma - 1} \quad ; \quad C_P = \frac{\gamma nR}{\gamma - 1}} \]</div>
+</div>
+
+<div class="definition"><span class="tag">Phases condensées <span class="qc">Questions de cours n°7, n°11 et n°12</span></span>
+Pour une phase condensée <strong>idéale</strong> (incompressible, \(V\) constant) : \(U = mcT + \text{cste}\) et \(H = U + PV \approx mcT + \text{cste}\) (le terme \(PV\) varie peu). Comme \(V\) ne varie pas, \(c_P \approx c_V = c\) : <strong>la capacité thermique ne dépend pas du chemin suivi</strong>, et quelle que soit la transformation (sans changement d'état) :
+\[ \delta Q = mc\,dT \qquad ; \qquad Q = mc\,\Delta T \quad \text{si } c \text{ constant}. \]
+<strong>Ordres de grandeur</strong> : eau liquide \(c = 4180\ \text{J·K}^{-1}\text{·kg}^{-1}\) (à connaître) ; autres liquides \(1500\)–\(2500\) ; fer \(460\), cuivre \(390\), silice \(750\ \text{J·K}^{-1}\text{·kg}^{-1}\).</div>
+<div class="pitfall"><span class="tag">⚠ Piège</span>
+\(Q = mc\Delta T\) n'est <strong>pas</strong> général : pour les gaz, \(\delta Q\) dépend du chemin (\(C_V\) en isochore, \(C_P\) en isobare) et \(C_V\), \(C_P\) dépendent en général de \(T\). Et lors d'un <strong>changement d'état</strong>, \(Q \neq mc\Delta T\) (chaleur latente, \(\Delta T = 0\) — voir chapitre 5).</div>
+
+<div class="definition"><span class="tag">Thermostat <span class="qc">Question de cours n°8</span></span>
+Un <strong>thermostat</strong> est un système maintenu à <strong>température constante</strong> \(T_0\), quelle que soit l'énergie qu'il échange. Sa <strong>capacité thermique est infinie</strong> (\(C \to \infty\)) : il peut céder ou recevoir une quantité finie d'énergie sans que sa température varie (\(\Delta T = Q/C \to 0\)).
+<strong>Réalisation pratique</strong> : un grand bain d'eau thermostaté, l'air d'une pièce, un bain de glace fondante (\(0\ ^\circ\text{C}\) tant qu'il reste de la glace).</div>
+
+<h2 id="s7">7. Loi de Laplace</h2>
+<div class="demo"><span class="tag">Démonstration 6 — Loi de Laplace <span class="qc">Question de cours n°13</span></span>
+<p><strong>Hypothèses</strong> : gaz parfait, transformation <strong>adiabatique</strong> (\(Q = 0\)) <strong>et réversible</strong>, \(C_V\) constant (\(\gamma\) constant).</p>
+<ol>
+<li>Adiabatique : \(\delta Q = 0\), donc le 1er principe s'écrit \(dU = \delta W\).</li>
+<li>Réversible : \(\delta W = -P\,dV\). Et pour un GP, \(dU = C_V\,dT = \dfrac{nR}{\gamma-1}\,dT\). Ainsi : \[ \frac{nR}{\gamma-1}\,dT = -P\,dV = -\frac{nRT}{V}\,dV \quad (P = nRT/V). \]</li>
+<li>On simplifie par \(nR\) et on sépare les variables : \[ \frac{dT}{T} = -(\gamma - 1)\,\frac{dV}{V}. \]</li>
+<li>En intégrant entre \(i\) et \(f\) : \[ \ln\frac{T_f}{T_i} = -(\gamma-1)\ln\frac{V_f}{V_i} \quad\Longrightarrow\quad T_f V_f^{\gamma-1} = T_i V_i^{\gamma-1}. \]</li>
+<li>En utilisant \(T = PV/(nR)\) : \(P V \cdot V^{\gamma-1} = \text{cste}\), c'est-à-dire :</li>
+</ol>
+<div class="result"><span class="tag">Résultat — lois de Laplace</span>\[ \boxed{PV^{\gamma} = \text{cste} \qquad ; \qquad TV^{\gamma-1} = \text{cste} \qquad ; \qquad T^{\gamma}P^{1-\gamma} = \text{cste}} \]</div>
+<p>Conséquence : en <strong>compression adiabatique réversible</strong>, \(V\) diminue donc \(T\) <strong>augmente</strong> (le gaz s'échauffe) ; en <strong>détente</strong>, le gaz se <strong>refroidit</strong>. C'est le principe du réfrigérateur à détente et de l'échauffement d'une pompe à vélo.</p>
+</div>
+
+<div id="widget-laplace" class="widget"></div>
+
+<h2 id="s8">8. Calculer ΔU via une transformation imaginaire</h2>
+<div class="method"><span class="tag">Méthode — transformation imaginaire <span class="qc">Plan du cours VII</span></span>
+\(U\) (et \(H\), \(S\)) sont des <strong>fonctions d'état</strong> : leur variation entre deux états ne dépend <strong>pas du chemin réel suivi</strong>. Pour calculer \(\Delta U\) entre deux états lorsque la transformation réelle est compliquée (irréversible, chemin inconnu) :
+<ol>
+<li>identifier les états initial et final (mêmes \(T\), \(P\), \(V\)…) ;</li>
+<li><strong>imaginer un chemin simple</strong> entre ces mêmes états : typiquement une succession d'isochores, isobares ou isothermes <strong>réversibles</strong>, pour lesquels on sait calculer \(W\), \(Q\) et \(\Delta U\) ;</li>
+<li>calculer \(\Delta U\) le long de ce chemin imaginaire : le résultat est <strong>le même</strong> que pour la transformation réelle.</li>
+</ol>
+<strong>Exemple (détente de Joule–Gay-Lussac, détaillée au chapitre 3)</strong> : un gaz se détend dans le vide dans une enceinte rigide calorifugée. Transformation réelle brutale : \(W = 0\) (paroi rigide, pas de piston) et \(Q = 0\) (calorifugée), donc \(\Delta U = 0\). Pour un GP, \(U = U(T)\) donc \(T_f = T_i\). Mais pour calculer \(\Delta S\) (chapitre 3), on <strong>imagine</strong> une isotherme <strong>réversible</strong> entre les mêmes volumes : c'est elle qui permet le calcul, pas le chemin réel.</div>
+
+<div class="keypoint"><span class="tag">Fiche express</span>
+<ul>
+<li>\(\Delta U = W + Q\) (système fermé au repos) ; \(W\), \(Q\) reçus, dépendent du chemin ; \(U\), \(H\), \(S\) sont des fonctions d'état.</li>
+<li>\(\delta W = -P_{ext}dV\) ; réversible : \(W = -\int P\,dV\) ; monobare : \(W = -P_{ext}\Delta V\) ; isochore : \(W = 0\).</li>
+<li>Monobare avec \(P_i = P_f = P_{ext}\) : \(\Delta H = Q\) avec \(H = U + PV\).</li>
+<li>Équipartition : \(\tfrac12 k_B T\) par degré de liberté ; Mayer : \(C_P - C_V = nR\) ; \(C_V = \dfrac{nR}{\gamma-1}\).</li>
+<li>Phase condensée : \(Q = mc\Delta T\), \(c_{eau} = 4180\ \text{J·K}^{-1}\text{·kg}^{-1}\).</li>
+<li>Laplace (GP, adiabatique <strong>et</strong> réversible) : \(PV^\gamma = \text{cste}\), \(TV^{\gamma-1} = \text{cste}\).</li>
+</ul>
+</div>
+
+<div class="chapter-nav">
+<a class="btn secondary" href="chapitre1.html">← Chapitre 1</a>
+<a class="btn secondary" href="chapitre3.html">Chapitre 3 →</a>
+</div>
+<div class="card">
+<h3>✅ À vous de jouer</h3>
+<p>Refaites les démonstrations du travail, de \(\Delta H = Q\), de Mayer et de Laplace sans regarder :</p>
+<p><a class="btn" href="quiz.html#chap2">Quiz du chapitre 2</a> <a class="btn secondary" href="flashcards.html#chap2">Flashcards du chapitre 2</a></p>
+<button class="btn" id="read-toggle" data-chapter="2"></button>
+</div>
+
+<div class="footer">Thermo Révision — L2 CY Cergy Paris Université. Contenu aligné sur le plan de cours et les questions de cours. Progression sauvegardée localement dans votre navigateur.</div>
+</main>
+</body>
+</html>
