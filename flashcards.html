@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flashcards | L2 Révision</title>
+<title>Flashcards — Thermo &amp; Mécanique | L2 Révision</title>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <script defer src="assets/js/common.js"></script>
 <script defer src="assets/js/cards-data.js"></script>
+<script defer src="assets/js/meca-cards-data.js"></script>
 <script defer src="assets/js/cards.js"></script>
 </head>
 <body data-page="cards">
@@ -24,16 +25,18 @@
 <a href="chapitre5.html">5 · Changements d'état</a>
 </div></details>
 <a class="navlink" data-nav="meca" href="mecanique.html">🛠️ Mécanique</a>
-<a class="navlink" data-nav="quiz" href="quiz.html">Quiz thermo</a>
-<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards thermo</a>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
 </div></nav>
 <main class="container">
 
-<h1>🗂️ Flashcards — thermodynamique</h1>
-<p>Cartes recto-verso construites à partir des <strong>questions de cours et de leurs corrigés</strong>. Lisez la question, <strong>cherchez la réponse de mémoire</strong>, puis retournez la carte pour vérifier. Indiquez ensuite honnêtement si vous saviez : le score de la session est sauvegardé.</p>
+<h1>🗂️ Flashcards</h1>
+<p>Choisissez la <strong>matière</strong>, puis le chapitre ou le CM. Les cartes de mécanique sont construites à partir des démonstrations D1–D15 : elles demandent de retrouver le sens physique, la méthode et les pièges, pas seulement de réciter une formule. Lisez le recto, cherchez la réponse de mémoire, retournez la carte, puis indiquez honnêtement si vous saviez.</p>
 
 <div class="card">
-<h3>Choisir un chapitre</h3>
+<h3>1. Choisir la matière</h3>
+<div id="cards-subjects"></div>
+<h3>2. Choisir le chapitre ou le CM</h3>
 <div id="cards-chapters"></div>
 </div>
 
@@ -41,9 +44,9 @@
 <div id="cards-area"></div>
 
 <div class="method"><span class="tag">Méthode de révision</span>
-Le recto-verso est du <strong>rappel actif</strong> : c'est l'effort de récupération en mémoire qui fait progresser, pas la relecture. Faites une session par chapitre, puis <strong>revenez 1 jour, 3 jours, 7 jours plus tard</strong> (répétition espacée) : ne revoyez que les cartes marquées « à revoir » en priorité.</div>
+Le recto-verso est du <strong>rappel actif</strong>. Faites une première passe sur toutes les cartes d'un CM, puis ne revoyez en priorité que celles marquées « à revoir ». Revenez à J+1, J+3 et J+7, et terminez par le quiz du même CM pour vérifier que vous savez aussi démontrer.</div>
 
-<div class="footer">L2 Révision — CY Cergy Paris Université. Progression sauvegardée localement dans votre navigateur.</div>
+<div class="footer">L2 Révision — CY Cergy Paris Université. Flashcards de thermodynamique et de mécanique, progression sauvegardée localement dans votre navigateur.</div>
 </main>
 </body>
 </html>

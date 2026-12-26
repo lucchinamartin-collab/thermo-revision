@@ -22,15 +22,15 @@
 <a href="chapitre5.html">5 · Changements d'état</a>
 </div></details>
 <a class="navlink" data-nav="meca" href="mecanique.html">🛠️ Mécanique</a>
-<a class="navlink" data-nav="quiz" href="quiz.html">Quiz thermo</a>
-<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards thermo</a>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
 </div></nav>
 <main class="container">
 
 <div class="hero">
 <span class="badge">L2 · CY Cergy Paris Université · Thermodynamique &amp; Mécanique</span>
 <h1>Réviser la thermodynamique et la mécanique en comprenant, pas en récitant.</h1>
-<p>Le cours de thermodynamique en 5 chapitres avec <strong>toutes les démonstrations détaillées pas à pas</strong>, des <strong>schémas interactifs</strong>, des <strong>quiz auto-corrigés</strong> et des <strong>flashcards</strong> — et maintenant une page de <strong>mécanique du corps rigide</strong> avec les six CM transcrits et leurs démonstrations importantes.</p>
+<p>Le cours de thermodynamique en 5 chapitres avec <strong>toutes les démonstrations détaillées pas à pas</strong>, des <strong>schémas interactifs</strong>, des <strong>quiz auto-corrigés</strong> et des <strong>flashcards</strong> — et maintenant une page de <strong>mécanique du corps rigide</strong> avec les six CM reformulés en plusieurs passes de compréhension, leurs démonstrations importantes, un quiz et des flashcards.</p>
 <p><a class="btn" href="chapitre1.html" style="background:#fff;color:var(--accent-dark);">Thermodynamique →</a>
 <a class="btn secondary" href="mecanique.html" style="background:rgba(255,255,255,0.15);color:#fff;">🛠️ Mécanique →</a>
 <a class="btn secondary" href="#methode" style="background:rgba(255,255,255,0.15);color:#fff;">Méthodes de révision</a></p>
@@ -87,20 +87,21 @@ Alternez les chapitres et les formats (cours → flashcards → quiz → démons
 <h3>📝 S'entraîner</h3>
 <p><a class="btn" href="quiz.html">Quiz auto-corrigés</a></p>
 <p><a class="btn secondary" href="flashcards.html">Flashcards recto-verso</a></p>
-<p class="hint">Construits à partir des questions de cours et des corrigés de votre cours. Scores sauvegardés dans le navigateur.</p>
+<p class="hint">Construits à partir des cours et corrigés de thermodynamique et des CM de mécanique. Scores sauvegardés dans le navigateur.</p>
 </div>
 </div>
 
-<h2>🛠️ Mécanique — les CM transcrits</h2>
+<h2>🛠️ Mécanique — comprendre les CM en plusieurs passes</h2>
 <div class="card">
 <span class="num">Σ</span>
-<h3><a href="mecanique.html">Mécanique du corps rigide — 6 CM et 15 démonstrations importantes</a></h3>
-<p>Translation et rotation, systèmes de forces équivalents, champ de vitesses et Varignon, théorèmes de <strong>Koenig I et II</strong>, moment d'inertie, équation de rotation, <strong>Steiner</strong> et roulement sans glissement. La page distingue la transcription nettoyée des scans et les passages illisibles.</p>
+<h3><a href="mecanique.html">Mécanique du corps rigide — 6 CM, 15 démonstrations et 3 passes de compréhension</a></h3>
+<p>Translation et rotation, systèmes de forces équivalents, champ de vitesses et Varignon, théorèmes de <strong>Koenig I et II</strong>, moment d'inertie, équation de rotation, <strong>Steiner</strong> et roulement sans glissement. La page ne recopie pas les scans : elle conserve les mêmes démonstrations et ajoute intuition, preuve et rappel actif.</p>
 <p><strong>Schémas interactifs :</strong> champ de vitesses \(\vec v_P=\vec v_O+\vec\Omega\wedge\vec{OP}\) et roue motorisée avec condition \(f_s\leq\mu N\).</p>
-<p><a class="btn" href="mecanique.html">Ouvrir la page Mécanique →</a></p>
+<p><a class="btn" href="mecanique.html">Comprendre les CM →</a> <a class="btn secondary" href="quiz.html#meca">📝 36 questions de quiz</a> <a class="btn secondary" href="flashcards.html#meca">🗂️ 36 flashcards</a></p>
+<p id="meca-progress" class="hint"></p>
 </div>
 
-<div class="footer">L2 Révision — site de révision statique (HTML/CSS/JS, formules KaTeX). Thermodynamique : contenu aligné sur le plan de cours et les questions de cours L2 (C. Pinettes, CY Cergy Paris Université). Mécanique : transcription nettoyée des six CM fournis. Progression stockée localement, aucun compte requis.</div>
+<div class="footer">L2 Révision — site de révision statique (HTML/CSS/JS, formules KaTeX). Thermodynamique : contenu aligné sur le plan de cours et les questions de cours L2 (C. Pinettes, CY Cergy Paris Université). Mécanique : reformulation pédagogique des six CM fournis, avec quiz et flashcards. Progression stockée localement, aucun compte requis.</div>
 </main>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -137,6 +138,13 @@ document.addEventListener("DOMContentLoaded", function () {
       "<strong>" + read + " / 5 chapitres lus</strong> — " +
       (read === 5 ? "Tout le cours a été parcouru, entretenez avec les quiz !" : "Continuez ainsi : un chapitre à la fois, avec quiz et flashcards.");
     document.getElementById("progress-bar-fill").style.width = (read / 5 * 100) + "%";
+    const mecaQuizDone = Object.keys(p.quizzes).filter(function (key) { return key.indexOf("meca-") === 0; }).length;
+    const mecaCardsDone = Object.keys(p.cards).filter(function (key) { return key.indexOf("meca-") === 0; }).length;
+    const mecaProgress = document.getElementById("meca-progress");
+    if (mecaProgress) {
+      mecaProgress.innerHTML = (p.chapters.meca ? "✓ Page Mécanique lue" : "Page Mécanique à lire") +
+        " · <strong>" + mecaQuizDone + " / 6 CM</strong> avec quiz terminé · <strong>" + mecaCardsDone + " / 6 CM</strong> avec session de flashcards";
+    }
   }
   document.getElementById("progress-reset").addEventListener("click", function () {
     localStorage.removeItem(STORE_KEY);

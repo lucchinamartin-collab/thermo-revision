@@ -1,31 +1,65 @@
-let quizState = { chapter: "all", answered: {} };
+let quizState = { subject: "thermo", chapter: "all", answered: {} };
+
+function quizDataForSubject(subject) {
+  if (subject === "meca") return typeof MECA_QUIZ !== "undefined" ? MECA_QUIZ : {};
+  return QUIZ;
+}
+
+function quizData() {
+  return quizDataForSubject(quizState.subject);
+}
 
 function quizChapters() {
-  return Object.keys(QUIZ).map(Number).sort();
+  return Object.keys(quizData()).sort();
+}
+
+function quizChapterLabel(chapter) {
+  return quizState.subject === "meca" ? "CM " + String(chapter).replace(/^cm/, "") : "Chapitre " + chapter;
+}
+
+function quizEntryKey(entry) {
+  return entry.subject + "-" + entry.chapter + "-" + entry.index;
 }
 
 function quizBuildList() {
   const list = [];
   quizChapters().forEach(function (ch) {
-    if (quizState.chapter === "all" || quizState.chapter === ch) {
-      QUIZ[ch].forEach(function (item, idx) {
-        list.push({ chapter: ch, index: idx, item: item });
+    if (quizState.chapter === "all" || String(quizState.chapter) === String(ch)) {
+      quizData()[ch].forEach(function (item, idx) {
+        list.push({ subject: quizState.subject, chapter: ch, index: idx, item: item });
       });
     }
   });
   return list;
 }
 
+function quizRenderSubjectSelector() {
+  const sel = document.getElementById("quiz-subjects");
+  if (!sel) return;
+  sel.innerHTML = '<span class="chip" data-subject="thermo">🌡️ Thermodynamique</span>' +
+    '<span class="chip" data-subject="meca">🛠️ Mécanique</span>';
+  sel.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      quizState.subject = chip.dataset.subject;
+      quizState.chapter = "all";
+      quizState.answered = {};
+      quizRenderSelector();
+      quizRender();
+    });
+  });
+}
+
 function quizRenderSelector() {
+  quizRenderSubjectSelector();
   const sel = document.getElementById("quiz-chapters");
   let html = '<span class="chip" data-ch="all">Tous les chapitres</span>';
   quizChapters().forEach(function (ch) {
-    html += '<span class="chip" data-ch="' + ch + '">Chapitre ' + ch + "</span>";
+    html += '<span class="chip" data-ch="' + ch + '">' + quizChapterLabel(ch) + "</span>";
   });
   sel.innerHTML = html;
   sel.querySelectorAll(".chip").forEach(function (chip) {
     chip.addEventListener("click", function () {
-      quizState.chapter = chip.dataset.ch === "all" ? "all" : Number(chip.dataset.ch);
+      quizState.chapter = chip.dataset.ch;
       quizState.answered = {};
       quizRenderSelector();
       quizRender();
@@ -35,9 +69,11 @@ function quizRenderSelector() {
 }
 
 function quizHighlightSelector() {
+  document.querySelectorAll("#quiz-subjects .chip").forEach(function (chip) {
+    chip.classList.toggle("active", chip.dataset.subject === quizState.subject);
+  });
   document.querySelectorAll("#quiz-chapters .chip").forEach(function (chip) {
-    const ch = chip.dataset.ch === "all" ? "all" : Number(chip.dataset.ch);
-    chip.classList.toggle("active", ch === quizState.chapter);
+    chip.classList.toggle("active", chip.dataset.ch === String(quizState.chapter));
   });
 }
 
@@ -46,12 +82,13 @@ function quizRender() {
   const container = document.getElementById("quiz-container");
   container.innerHTML = "";
   list.forEach(function (entry, pos) {
-    const key = entry.chapter + "-" + entry.index;
+    const key = quizEntryKey(entry);
     const div = document.createElement("div");
     div.className = "quiz-question";
     div.id = "q-" + key;
+    const badge = entry.subject === "meca" ? "CM " + String(entry.chapter).replace(/^cm/, "") : "chap. " + entry.chapter;
     let html = '<div class="qtext">' + (pos + 1) + ". " + entry.item.q +
-      ' <span class="qc">chap. ' + entry.chapter + "</span></div>";
+      ' <span class="qc">' + badge + "</span></div>";
     entry.item.choices.forEach(function (choice, i) {
       html += '<button class="quiz-choice" data-key="' + key + '" data-choice="' + i + '">' + choice + "</button>";
     });
@@ -77,8 +114,9 @@ function quizRestoreAnswered() {
 
 function quizPaint(key, choice, animate) {
   const entry = quizFind(key);
-  if (!entry) return;
+  if (!entry || !entry.item) return;
   const qDiv = document.getElementById("q-" + key);
+  if (!qDiv) return;
   qDiv.querySelectorAll(".quiz-choice").forEach(function (btn) {
     const i = Number(btn.dataset.choice);
     btn.disabled = true;
@@ -94,9 +132,14 @@ function quizPaint(key, choice, animate) {
 
 function quizFind(key) {
   const parts = key.split("-");
-  const ch = Number(parts[0]);
-  const idx = Number(parts[1]);
-  return { chapter: ch, item: QUIZ[ch][idx] };
+  if (parts.length === 2) {
+    return { subject: "thermo", chapter: parts[0], item: QUIZ[parts[0]][Number(parts[1])] };
+  }
+  const subject = parts[0];
+  const chapter = parts[1];
+  const idx = Number(parts[2]);
+  const data = quizDataForSubject(subject);
+  return { subject: subject, chapter: chapter, item: data[chapter] ? data[chapter][idx] : undefined };
 }
 
 function quizAnswer(btn) {
@@ -111,19 +154,21 @@ function quizAnswer(btn) {
 
 function quizUpdateScore() {
   const list = quizBuildList();
-  let correct = 0, answered = 0;
+  let correct = 0;
+  let answered = 0;
   const perChapter = {};
   list.forEach(function (entry) {
-    const key = entry.chapter + "-" + entry.index;
-    if (!perChapter[entry.chapter]) perChapter[entry.chapter] = { correct: 0, answered: 0, total: 0 };
-    perChapter[entry.chapter].total++;
+    const key = quizEntryKey(entry);
+    const group = entry.subject + "-" + entry.chapter;
+    if (!perChapter[group]) perChapter[group] = { subject: entry.subject, chapter: entry.chapter, correct: 0, answered: 0, total: 0 };
+    perChapter[group].total++;
     const record = quizState.answered[key];
     if (record) {
       answered++;
-      perChapter[entry.chapter].answered++;
+      perChapter[group].answered++;
       if (record.choice === entry.item.answer) {
         correct++;
-        perChapter[entry.chapter].correct++;
+        perChapter[group].correct++;
       }
     }
   });
@@ -139,20 +184,37 @@ function quizUpdateScore() {
 
 function quizMaybeSave() {
   const perChapter = quizUpdateScore();
-  Object.keys(perChapter).forEach(function (ch) {
-    const stat = perChapter[ch];
+  Object.keys(perChapter).forEach(function (group) {
+    const stat = perChapter[group];
     if (stat.answered === stat.total && stat.total > 0) {
-      saveQuizScore(Number(ch), stat.correct, stat.total);
+      const saveKey = stat.subject === "meca" ? "meca-" + stat.chapter : Number(stat.chapter);
+      saveQuizScore(saveKey, stat.correct, stat.total);
     }
   });
 }
 
+function quizApplyHash() {
+  const hash = location.hash.replace(/^#/, "");
+  if (hash === "meca") {
+    quizState.subject = "meca";
+    quizState.chapter = "all";
+  } else if (hash.indexOf("meca-") === 0) {
+    const chapter = hash.slice(5);
+    quizState.subject = "meca";
+    quizState.chapter = quizDataForSubject("meca")[chapter] ? chapter : "all";
+  } else if (hash.indexOf("chap") === 0) {
+    const chapter = hash.slice(4);
+    quizState.subject = "thermo";
+    quizState.chapter = QUIZ[chapter] ? chapter : "all";
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const hash = location.hash.replace("#chap", "");
-  if (hash && QUIZ[Number(hash)]) quizState.chapter = Number(hash);
+  quizApplyHash();
   quizRenderSelector();
   quizRender();
-  document.getElementById("quiz-reset").addEventListener("click", function () {
+  const reset = document.getElementById("quiz-reset");
+  if (reset) reset.addEventListener("click", function () {
     quizState.answered = {};
     quizRender();
   });

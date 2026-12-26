@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mécanique — CM transcrits et démonstrations | L2 Révision</title>
+<title>Mécanique — comprendre les CM et les démonstrations | L2 Révision</title>
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -23,17 +23,18 @@
 <a href="chapitre5.html">5 · Changements d'état</a>
 </div></details>
 <a class="navlink" data-nav="meca" href="mecanique.html">🛠️ Mécanique</a>
-<a class="navlink" data-nav="quiz" href="quiz.html">Quiz thermo</a>
-<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards thermo</a>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards</a>
 </div></nav>
 <main class="container">
 
-<h1>🛠️ Mécanique du corps rigide — CM transcrits</h1>
-<div class="keypoint"><span class="tag">Contenu de la page</span>
-Transcription structurée des <strong>six CM fournis</strong> : systèmes de particules, systèmes de forces équivalents, cinématique du corps rigide, théorèmes de Koenig, dynamique de rotation, moment d'inertie, théorème de Steiner et roulement sans glissement. Les <strong>démonstrations importantes</strong> sont isolées dans des encadrés bleus et numérotées D1 à D15.</div>
+<h1>🛠️ Mécanique du corps rigide — comprendre les CM</h1>
+<div class="keypoint"><span class="tag">Une reformulation pour comprendre, pas une recopie</span>
+Les <strong>six CM fournis</strong> sont réorganisés en un parcours pédagogique : systèmes de particules, forces équivalentes, cinématique du corps rigide, Koenig, inertie, Steiner et roulement. <strong>Les mêmes démonstrations et les mêmes résultats sont conservés</strong>, mais le texte n'est pas recopié mot à mot : chaque notion est expliquée par son intuition, sa preuve et ses questions de rappel. Les démonstrations importantes restent numérotées D1 à D15.</div>
 
-<div class="pitfall"><span class="tag">Note de transcription</span>
-Les PDF sont des notes manuscrites scannées. Cette page propose une <strong>transcription nettoyée et structurée</strong>, pas une reproduction photographique : les notations sont harmonisées (\(G\) pour le centre de masse, \(\vec\Omega\) pour le vecteur rotation) et les équations sont réécrites en LaTeX. Les passages trop dégradés sont signalés plutôt qu'inventés. La page 1 du fichier <code>CM1_6-11-2026.pdf</code> n'a pas pu être extraite automatiquement, et la fin du CM du 1/12 est coupée dans le scan fourni.</div>
+<div class="pitfall"><span class="tag">Note sur les sources</span>
+Les PDF sont des notes manuscrites scannées. Les notations sont harmonisées (\(G\) pour le centre de masse, \(\vec\Omega\) pour le vecteur rotation) et les équations sont réécrites en LaTeX pour être révisables. Les passages trop dégradés sont signalés plutôt qu'inventés : la page 1 du fichier <code>CM1_6-11-2026.pdf</code> n'a pas pu être extraite automatiquement, et la fin du CM du 1/12 est coupée dans le scan fourni.</div>
+<p><a class="btn" href="quiz.html#meca">📝 Quiz Mécanique</a> <a class="btn secondary" href="flashcards.html#meca">🗂️ Flashcards Mécanique</a></p>
 
 <div class="sommaire"><strong>Sommaire des CM</strong><ul>
 <li><a href="#cm1">CM1 · 6/11 — Systèmes de particules</a></li>
@@ -42,8 +43,21 @@ Les PDF sont des notes manuscrites scannées. Cette page propose une <strong>tra
 <li><a href="#cm4">CM4 · 24/11 — Contact et Koenig</a></li>
 <li><a href="#cm5">CM5 · 26/11 — Inertie et rotation</a></li>
 <li><a href="#cm6">CM6 · 1/12 — Énergie, Steiner, roulement</a></li>
+<li><a href="#passes">Les trois passes de compréhension</a></li>
 <li><a href="#demos">Démonstrations à refaire en priorité</a></li>
 </ul></div>
+
+<h2 id="passes">🔁 Comprendre chaque CM en trois passes</h2>
+<div class="grid cols-3">
+<div class="method"><span class="tag">Passe 1 · Intuition</span>
+<strong>Avant les équations</strong>, dessinez le système, choisissez le référentiel et demandez-vous ce qui bouge, ce qui est conservé et quelle grandeur vous cherchez. Une formule sans cette image reste difficile à réutiliser.</div>
+<div class="method"><span class="tag">Passe 2 · Démonstration</span>
+<strong>Cachez le résultat</strong> et refaites la démonstration D correspondante sur feuille blanche : loi de départ, terme qui s'annule, projection éventuelle, résultat encadré. Comparez ensuite seulement avec le CM.</div>
+<div class="method"><span class="tag">Passe 3 · Rappel actif</span>
+<strong>Sans les notes</strong>, répondez aux questions de la passe de compréhension, faites les flashcards du CM puis son quiz. Revenez à J+1, J+3 et J+7 sur les seules notions manquées.</div>
+</div>
+<div class="keypoint"><span class="tag">Le bon rythme</span>
+Ne lisez pas les six CM une seule fois de haut en bas. Pour chaque CM : <strong>5 minutes d'intuition → 15 minutes de preuve → 10 minutes de quiz/flashcards</strong>, puis une seconde passe espacée. Les liens de chaque bloc ci-dessous ouvrent directement le bon CM dans les quiz et les flashcards.</div>
 
 <h2 id="demos">⭐ Les démonstrations importantes à connaître</h2>
 <table class="data">
@@ -68,6 +82,12 @@ Les PDF sont des notes manuscrites scannées. Cette page propose une <strong>tra
 <h2 id="cm1">CM1 · 6 novembre 2026 — Systèmes de particules et corps rigide</h2>
 <p><strong>Source :</strong> <code>CM1_6-11-2026.pdf</code>, pages 2–4 lisibles. La page 1 n'a pas pu être transcrite automatiquement.</p>
 
+<div class="method"><span class="tag">Comprendre CM1 en 3 passes</span>
+<ol>
+<li><strong>Intuition :</strong> imaginez un ensemble de particules que vous poussez de l'extérieur. Les interactions internes peuvent déformer le système, mais seule la résultante extérieure fait accélérer \(G\). Demandez-vous toujours : « quel est mon système, et quelles forces sont externes ? »</li>
+<li><strong>Preuve :</strong> cachez D1, D2 et D3. Refaites la somme des lois de Newton, puis le produit vectoriel par \(\vec r_i\), et enfin la dérivation de \(d^2\). Repérez précisément où les termes internes s'annulent.</li>
+<li><strong>Rappel :</strong> sans notes, expliquez pourquoi \(\vec P_{sys}=M\vec v_G\), pourquoi les moments internes ne s'annulent que pour des interactions centrales, et ce que signifie géométriquement la rigidité. Testez-vous avec le <a href="quiz.html#meca-cm1">quiz CM1</a> et les <a href="flashcards.html#meca-cm1">flashcards CM1</a>.</li>
+</ol></div>
 <h3>1. Quantité de mouvement d'un système</h3>
 <p>Pour un système de \(N\) particules, on note \(\vec p_i=m_i\vec v_i\) la quantité de mouvement de la particule \(i\) et :</p>
 \[ \vec P_{sys}=\sum_{i=1}^{N}\vec p_i=\sum_{i=1}^{N}m_i\vec v_i. \]
@@ -119,6 +139,12 @@ Les PDF sont des notes manuscrites scannées. Cette page propose une <strong>tra
 <h2 id="cm2">CM2 · 17 novembre 2026 — Systèmes de forces équivalents et liaisons</h2>
 <p><strong>Source :</strong> <code>CM1_17-11-2026.pdf</code>. Le nom du fichier porte « CM1 », mais son contenu correspond à la suite du chapitre sur les systèmes de forces ; il est présenté ici comme CM2 pour respecter la chronologie des six documents.</p>
 
+<div class="method"><span class="tag">Comprendre CM2 en 3 passes</span>
+<ol>
+<li><strong>Intuition :</strong> dessinez une force \(\vec F\), puis déplacez son point d'application. Demandez-vous séparément ce qui arrive à la résultante et au moment : ce sont deux questions différentes.</li>
+<li><strong>Preuve :</strong> refaites D4 pour une force glissée sur sa droite d'action, puis pour un couple. Refaites D5 en écrivant explicitement le moment nul qui fixe le point de la résultante et celui du poids en \(G\).</li>
+<li><strong>Rappel :</strong> expliquez pourquoi un déplacement parallèle nécessite un couple, pourquoi le moment d'un couple ne dépend pas de \(O\), et pourquoi un appui sans frottement donne une réaction normale. Utilisez le <a href="quiz.html#meca-cm2">quiz CM2</a> et les <a href="flashcards.html#meca-cm2">flashcards CM2</a>.</li>
+</ol></div>
 <h3>1. Ce qui détermine le mouvement</h3>
 <p>Les équations dynamiques sont déterminées par deux grandeurs : la <strong>résultante des forces</strong> et le <strong>moment total des forces</strong> :</p>
 \[ \sum\vec F_{ext}=\frac{d\vec P_{sys}}{dt}=\frac{d\vec P_G}{dt},\qquad \vec P_G=M\vec v_G, \]
@@ -168,6 +194,12 @@ Les PDF sont des notes manuscrites scannées. Cette page propose une <strong>tra
 <h2 id="cm3">CM3 · 19 novembre 2026 — Cinématique du corps rigide</h2>
 <p><strong>Source :</strong> <code>CM3_19-11-2026.pdf</code>. Sauf indication contraire, le référentiel \(\mathcal R\) est supposé <strong>inertiel</strong>.</p>
 
+<div class="method"><span class="tag">Comprendre CM3 en 3 passes</span>
+<ol>
+<li><strong>Intuition :</strong> faites tourner un objet devant vous et choisissez un point \(O\). Distinguez la translation de \(O\) et la rotation autour de \(O\). Le vecteur \(\vec\Omega\) doit vous sembler aussi naturel que \(\vec v_O\).</li>
+<li><strong>Preuve :</strong> refaites D6 en partant de \(\vec v=\omega r\vec u_\theta\), puis établissez le champ général et Varignon. Vérifiez à chaque étape que la condition de rigidité D3 est conservée.</li>
+<li><strong>Rappel :</strong> expliquez pourquoi le point de référence est arbitraire, pourquoi les points d'une droite parallèle à l'axe ont la même vitesse, et dans quel ordre écrire les produits vectoriels. Faites le <a href="quiz.html#meca-cm3">quiz CM3</a> et les <a href="flashcards.html#meca-cm3">flashcards CM3</a>.</li>
+</ol></div>
 <h3>1. Les mouvements possibles</h3>
 <ul>
 <li><strong>Translation pure</strong> : tous les points du solide ont la même vitesse \(\vec v_i=\vec v\).</li>
@@ -207,6 +239,12 @@ Les PDF sont des notes manuscrites scannées. Cette page propose une <strong>tra
 <h2 id="cm4">CM4 · 24 novembre 2026 — Contact, référentiel barycentrique et Koenig</h2>
 <p><strong>Source :</strong> <code>CM4_24-11-2026.pdf</code>.</p>
 
+<div class="method"><span class="tag">Comprendre CM4 en 3 passes</span>
+<ol>
+<li><strong>Intuition :</strong> regardez le point de contact d'une roue. En glissement, il patine ; sans glissement, sa vitesse instantanée est nulle sur un support fixe. Cette image précède la relation \(v_C=\omega R\).</li>
+<li><strong>Preuve :</strong> refaites Koenig I et II en surlignant les deux termes croisés qui disparaissent grâce à \(\sum_i m_i\vec r_i\,'=0\). Refaites aussi la projection qui conduit à \(L_\Delta=I_\Delta\omega\).</li>
+<li><strong>Rappel :</strong> expliquez pourquoi \(R^*\) n'est pas toujours inertiel, pourquoi Koenig sépare le mouvement de \(G\) et celui autour de \(G\), et pourquoi \(\vec L\) peut ne pas être parallèle à l'axe. Utilisez le <a href="quiz.html#meca-cm4">quiz CM4</a> et les <a href="flashcards.html#meca-cm4">flashcards CM4</a>.</li>
+</ol></div>
 <h3>1. Solides en contact et roulement</h3>
 <ul>
 <li><strong>Avec glissement</strong> : les vitesses des points en contact ne sont pas égales. Sans frottement, une roue peut glisser sans être contrainte de tourner.</li>
@@ -275,6 +313,12 @@ Le scan semble suggérer que \(R^*\) est toujours inertiel lorsque \(\mathcal R\
 <h2 id="cm5">CM5 · 26 novembre 2026 — Axes principaux, inertie et équation de rotation</h2>
 <p><strong>Source :</strong> <code>CM5_26-11-2026.pdf</code>.</p>
 
+<div class="method"><span class="tag">Comprendre CM5 en 3 passes</span>
+<ol>
+<li><strong>Intuition :</strong> comparez deux masses identiques placées près ou loin de l'axe. La seconde tourne plus difficilement : c'est le sens physique de \(\rho^2\) dans \(I_\Delta\). Cherchez ensuite les symétries avant de calculer.</li>
+<li><strong>Preuve :</strong> refaites l'intégrale du cylindre D10 sans regarder le résultat, puis déduisez D11 de \(\vec L=I_\Delta\vec\Omega\) sur un axe principal. Vérifiez les unités à chaque étape.</li>
+<li><strong>Rappel :</strong> expliquez pourquoi \(L_\Delta=I_\Delta\omega\) ne suffit pas à affirmer \(\vec L=I_\Delta\vec\Omega\), pourquoi \(I_\Delta\) est analogue à une masse, et ce que mesure \(K\). Faites le <a href="quiz.html#meca-cm5">quiz CM5</a> et les <a href="flashcards.html#meca-cm5">flashcards CM5</a>.</li>
+</ol></div>
 <h3>1. Axes principaux d'inertie</h3>
 <p>Le CM recherche les axes \(\Delta\) pour lesquels \(\vec L^O\) peut s'écrire \(\vec L^O=I_\Delta\vec\Omega\). Ce sont les <strong>axes principaux d'inertie</strong>, de directions \((\vec u_1,\vec u_2,\vec u_3)\) mutuellement perpendiculaires, avec les moments correspondants \(I_1,I_2,I_3\).</p>
 <ul>
@@ -325,6 +369,13 @@ Le scan semble suggérer que \(R^*\) est toujours inertiel lorsque \(\mathcal R\
 
 <h2 id="cm6">CM6 · 1er décembre 2026 — Énergie de rotation, Steiner et roulement</h2>
 <p><strong>Source :</strong> <code>CM6_1-12-2026.pdf</code>. La dernière page s'arrête au début de l'exercice du cylindre sur plan incliné.</p>
+
+<div class="method"><span class="tag">Comprendre CM6 en 3 passes</span>
+<ol>
+<li><strong>Intuition :</strong> séparez l'énergie due au déplacement de \(G\) et celle due à la rotation autour de \(G\). Pour Steiner, imaginez simplement l'axe que l'on éloigne du centre de masse.</li>
+<li><strong>Preuve :</strong> refaites D12 et D13 en identifiant le terme croisé nul. Pour D15, écrivez d'abord les trois équations — roulement, translation, rotation — avant de les combiner ; ne mémorisez pas seulement le résultat final.</li>
+<li><strong>Rappel :</strong> expliquez pourquoi les formules avec un facteur \(2\) supposent \(I_\Delta=MR^2\), et pourquoi il faut comparer \(f_s\) à \(\mu N\). Terminez par le <a href="quiz.html#meca-cm6">quiz CM6</a> et les <a href="flashcards.html#meca-cm6">flashcards CM6</a>, puis refaites une seconde passe à J+1 et J+7.</li>
+</ol></div>
 
 <div class="demo" id="demo-d12"><span class="tag">⭐ Démonstration D12 — Énergie cinétique de rotation</span>
 <ol>
@@ -407,10 +458,11 @@ Pour chaque démonstration D1 à D15, refaites la preuve sur feuille blanche en 
 <div class="card">
 <h3>✅ Marquer la page comme révisée</h3>
 <p>La progression de cette page est enregistrée séparément dans votre navigateur.</p>
+<p><a class="btn" href="quiz.html#meca">📝 Quiz Mécanique</a> <a class="btn secondary" href="flashcards.html#meca">🗂️ Flashcards Mécanique</a></p>
 <button class="btn" id="read-toggle" data-chapter="meca"></button>
 </div>
 
-<div class="footer">L2 Révision — Mécanique : transcription nettoyée des six CM fournis. Les démonstrations sont reformulées pour la révision ; les passages illisibles ou absents des scans sont signalés.</div>
+<div class="footer">L2 Révision — Mécanique : reformulation pédagogique des six CM fournis, avec les mêmes démonstrations et plusieurs passes de compréhension. Les passages illisibles ou absents des scans sont signalés.</div>
 </main>
 </body>
 </html>
