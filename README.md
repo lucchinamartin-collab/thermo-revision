@@ -1,16 +1,32 @@
 # thermo-revision
 
-Site web statique de révision de **thermodynamique (L2 – CY Cergy Paris Université)**.
+Site web statique de révision de **thermodynamique et de mécanique (L2 – CY Cergy Paris Université)**.
 
 ## Contenu
 
+### Thermodynamique
+
 - **Cours complet des 5 chapitres** (`chapitre1.html` à `chapitre5.html`) : description des systèmes thermodynamiques, premier principe, entropie et deuxième principe, machines thermiques, changements d'état des corps purs.
-- **Toutes les démonstrations de cours détaillées pas à pas**, organisées à partir des questions de cours : hypothèses → étapes numérotées → résultat encadré → pièges classiques.
-- **7 schémas interactifs** (SVG/canvas, JavaScript sans dépendance) : gaz parfait microscopique avec piston, travail des forces de pression, Laplace vs isotherme, bilan d'entropie de deux corps en contact, cycle de Carnot (moteur/frigo/PAC), diagramme de phase \((P,T)\) manipulable, théorème des moments sur un mélange diphasé.
-- **46 questions de quiz auto-corrigés** (`quiz.html`) avec explication renvoyant aux démonstrations, construites à partir des questions de cours et de leurs corrigés.
-- **78 flashcards recto-verso** (`flashcards.html`) issues des corrigés du cours.
-- **Suivi de progression** sauvegardé dans le navigateur (localStorage) : chapitres lus, meilleurs scores de quiz, sessions de flashcards.
-- **Méthodes de révision** présentées sur la page d'accueil : rappel actif, refaire les démonstrations, répétition espacée, schémas interactifs, méthode Feynman, entrelacement.
+- **Démonstrations détaillées pas à pas** : hypothèses → étapes numérotées → résultat encadré → pièges classiques.
+- **7 schémas interactifs** : gaz parfait microscopique, travail des forces de pression, Laplace vs isotherme, contact thermique, cycle de Carnot, diagramme de phase \((P,T)\), théorème des moments.
+- **46 questions de quiz** et **78 flashcards** issues des questions de cours et de leurs corrigés.
+
+### Mécanique
+
+- **Page `mecanique.html`** : reformulation pédagogique des **six CM fournis**, sans recopie mot à mot des scans. Les mêmes résultats et démonstrations sont conservés, avec des notations harmonisées.
+- **15 démonstrations importantes (D1 à D15)** : quantité de mouvement/centre de masse, moment cinétique, rigidité, forces équivalentes, poids en \(G\), Varignon, Koenig I et II, \(L_\Delta=I_\Delta\omega\), cylindre, équation de rotation, énergie de rotation, Steiner, moment cinétique dans \(R^*\), roue motorisée.
+- **Compréhension en trois passes pour chaque CM** : intuition physique → démonstration cachée puis refaite → rappel actif avec quiz et flashcards, puis répétition espacée à J+1, J+3 et J+7.
+- **36 questions de quiz de mécanique** (6 par CM) avec explications et liens vers les démonstrations.
+- **36 flashcards de mécanique** (6 par CM) centrées sur le sens physique, la méthode et les pièges.
+- **2 schémas interactifs** (`assets/js/meca-widgets.js`) : champ de vitesses \(\vec v_P=\vec v_O+\vec\Omega\wedge\vec{OP}\) et roue motorisée avec condition \(f_s\leq\mu N\).
+- Les passages manuscrits illisibles ou absents des scans sont **signalés** plutôt que reconstitués sans source. Les trois TD de mécanique fournis ne sont pas encore intégrés.
+
+### Quiz, flashcards et progression
+
+- Les pages `quiz.html` et `flashcards.html` proposent un **sélecteur Thermodynamique / Mécanique** et un sélecteur de chapitre ou de CM.
+- Les anciens liens `#chap1`…`#chap5` restent valides ; les liens de mécanique utilisent `#meca`, `#meca-cm1`…`#meca-cm6`.
+- Les scores et sessions sont sauvegardés dans le navigateur (localStorage), avec des clés distinctes `meca-cm1`…`meca-cm6` pour ne pas écraser la progression de thermodynamique. L'accueil affiche aussi le nombre de CM de mécanique avec quiz ou session de flashcards terminée.
+- La page d'accueil présente les **méthodes de révision** : rappel actif, démonstrations refaites, répétition espacée, schémas interactifs, Feynman et entrelacement.
 
 ## Utilisation
 
@@ -22,17 +38,24 @@ Site 100 % statique (HTML/CSS/JS) ; les formules mathématiques sont rendues ave
 ## Structure
 
 ```
-index.html            Accueil : méthodes de révision, progression, plan du cours
-chapitre1..5.html     Cours et démonstrations de chaque chapitre
-quiz.html             Quiz auto-corrigés
-flashcards.html       Flashcards
-assets/css/style.css  Mise en forme
-assets/js/common.js   Progression (localStorage), rendu KaTeX, navigation
-assets/js/widgets.js  Schémas interactifs
-assets/js/quiz*.js    Moteur et données des quiz
-assets/js/cards*.js   Moteur et données des flashcards
+index.html                 Accueil : méthodes, progression, thermodynamique et mécanique
+chapitre1..5.html          Cours et démonstrations de thermodynamique
+mecanique.html             Reformulation des 6 CM, D1 à D15 et passes de compréhension
+quiz.html                  Quiz des deux matières avec sélecteur de matière
+flashcards.html            Flashcards des deux matières avec sélecteur de matière
+assets/css/style.css       Mise en forme commune
+assets/js/common.js        Progression (localStorage), rendu KaTeX, navigation
+assets/js/widgets.js       Schémas interactifs de thermodynamique
+assets/js/meca-widgets.js  Schémas interactifs de mécanique
+assets/js/quiz-data.js     Banque de quiz de thermodynamique
+assets/js/meca-quiz-data.js Banque de quiz de mécanique
+assets/js/cards-data.js    Banque de flashcards de thermodynamique
+assets/js/meca-cards-data.js Banque de flashcards de mécanique
+assets/js/quiz.js          Moteur de quiz des deux matières
+assets/js/cards.js         Moteur de flashcards des deux matières
 ```
 
 ## Sources
 
-Documents de cours de thermodynamique L2 (C. Pinettes, CY Cergy Paris Université) : plan de cours, fiches de figures, questions de cours et corrigés, TD. Le contenu rédactionnel des démonstrations est aligné sur ce plan et ces questions de cours.
+- Thermodynamique : documents de cours L2 (C. Pinettes, CY Cergy Paris Université) — plan de cours, fiches de figures, questions de cours et corrigés, TD.
+- Mécanique : six CM manuscrits fournis (`CM1_6-11-2026.pdf`, `CM1_17-11-2026.pdf`, `CM3_19-11-2026.pdf`, `CM4_24-11-2026.pdf`, `CM5_26-11-2026.pdf`, `CM6_1-12-2026.pdf`). La reformulation conserve les démonstrations et signale les limites de lisibilité des scans.

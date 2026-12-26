@@ -119,7 +119,7 @@ const QUIZ = {
       explain: "Force pressante \\(P_{ext}S\\) sur le piston, déplacement \\(dx\\), \\(dV = -S\\,dx\\) : \\(\\delta W = -P_{ext}\\,dV\\). Compression (\\(dV<0\\)) ⇒ \\(W>0\\) reçu par le gaz. Demo 1 du chapitre 2."
     },
     {
-      q: "Pour une transformation monobare avec \\(P_i = P_f = P_{ext}\), le premier principe devient :",
+      q: "Pour une transformation monobare avec \\(P_i = P_f = P_{ext}\\), le premier principe devient :",
       choices: [
         "\\(\\Delta U = Q\\)",
         "\\(\\Delta H = Q\\) avec \\(H = U + PV\\)",
@@ -206,7 +206,7 @@ const QUIZ = {
         "\\(S_{créée} = 0\\) pour toute transformation réelle"
       ],
       answer: 0,
-      explain: "L'entropie varie par échange (\\(S_{éch}\)) et par création interne due aux irréversibilités (\\(S_{créée} \\geq 0\\)). L'égalité \\(S_{créée} = 0\\) caractérise la réversibilité."
+      explain: "L'entropie varie par échange \\(S_{éch}\\) et par création interne due aux irréversibilités, avec \\(S_{créée} \\geq 0\\). L'égalité \\(S_{créée} = 0\\) caractérise la réversibilité."
     },
     {
       q: "L'entropie échangée lors d'un transfert \\(Q\\) reçu d'un thermostat à \\(T_{ext}\\) vaut :",
