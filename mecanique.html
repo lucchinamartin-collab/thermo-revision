@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mécanique — CM transcrits et démonstrations | L2 Révision</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/common.js"></script>
+<script defer src="assets/js/meca-widgets.js"></script>
+</head>
+<body data-page="meca">
+<nav class="topnav"><div class="container">
+<a class="brand" href="index.html">📚 L2 Révision</a>
+<a class="navlink" data-nav="accueil" href="index.html">Accueil</a>
+<details><summary>Thermodynamique ▾</summary><div class="dropdown">
+<a href="chapitre1.html">1 · Description des systèmes</a>
+<a href="chapitre2.html">2 · Énergie — premier principe</a>
+<a href="chapitre3.html">3 · Entropie — deuxième principe</a>
+<a href="chapitre4.html">4 · Machines thermiques</a>
+<a href="chapitre5.html">5 · Changements d'état</a>
+</div></details>
+<a class="navlink" data-nav="meca" href="mecanique.html">🛠️ Mécanique</a>
+<a class="navlink" data-nav="quiz" href="quiz.html">Quiz thermo</a>
+<a class="navlink" data-nav="cards" href="flashcards.html">Flashcards thermo</a>
+</div></nav>
+<main class="container">
+
+<h1>🛠️ Mécanique du corps rigide — CM transcrits</h1>
+<div class="keypoint"><span class="tag">Contenu de la page</span>
+Transcription structurée des <strong>six CM fournis</strong> : systèmes de particules, systèmes de forces équivalents, cinématique du corps rigide, théorèmes de Koenig, dynamique de rotation, moment d'inertie, théorème de Steiner et roulement sans glissement. Les <strong>démonstrations importantes</strong> sont isolées dans des encadrés bleus et numérotées D1 à D15.</div>
+
+<div class="pitfall"><span class="tag">Note de transcription</span>
+Les PDF sont des notes manuscrites scannées. Cette page propose une <strong>transcription nettoyée et structurée</strong>, pas une reproduction photographique : les notations sont harmonisées (\(G\) pour le centre de masse, \(\vec\Omega\) pour le vecteur rotation) et les équations sont réécrites en LaTeX. Les passages trop dégradés sont signalés plutôt qu'inventés. La page 1 du fichier <code>CM1_6-11-2026.pdf</code> n'a pas pu être extraite automatiquement, et la fin du CM du 1/12 est coupée dans le scan fourni.</div>
+
+<div class="sommaire"><strong>Sommaire des CM</strong><ul>
+<li><a href="#cm1">CM1 · 6/11 — Systèmes de particules</a></li>
+<li><a href="#cm2">CM2 · 17/11 — Forces équivalentes</a></li>
+<li><a href="#cm3">CM3 · 19/11 — Cinématique du CR</a></li>
+<li><a href="#cm4">CM4 · 24/11 — Contact et Koenig</a></li>
+<li><a href="#cm5">CM5 · 26/11 — Inertie et rotation</a></li>
+<li><a href="#cm6">CM6 · 1/12 — Énergie, Steiner, roulement</a></li>
+<li><a href="#demos">Démonstrations à refaire en priorité</a></li>
+</ul></div>
+
+<h2 id="demos">⭐ Les démonstrations importantes à connaître</h2>
+<table class="data">
+<tr><th>Repère</th><th>Résultat à savoir démontrer</th><th>Source</th></tr>
+<tr><td><a href="#demo-d1">D1</a></td><td>\(\sum\vec F_{ext}=\dfrac{d\vec P_{sys}}{dt}=M\vec a_G\)</td><td>CM1</td></tr>
+<tr><td><a href="#demo-d2">D2</a></td><td>\(\sum\vec M_{ext}^{O}=\dfrac{d\vec L_{sys}^{O}}{dt}\)</td><td>CM1</td></tr>
+<tr><td><a href="#demo-d3">D3</a></td><td>Condition de rigidité \((\vec v_B-\vec v_A)\cdot\vec{AB}=0\)</td><td>CM1</td></tr>
+<tr><td><a href="#demo-d4">D4</a></td><td>Déplacement d'une force et moment d'un couple</td><td>CM2</td></tr>
+<tr><td><a href="#demo-d5">D5</a></td><td>Résultante de forces parallèles ; poids appliqué en \(G\)</td><td>CM2</td></tr>
+<tr><td><a href="#demo-d6">D6</a></td><td>Champ de vitesses et formule de Varignon</td><td>CM3</td></tr>
+<tr><td><a href="#demo-d7">D7</a></td><td>Théorème de Koenig I pour \(\vec L^O\)</td><td>CM4</td></tr>
+<tr><td><a href="#demo-d8">D8</a></td><td>Théorème de Koenig II pour \(E_c\)</td><td>CM4</td></tr>
+<tr><td><a href="#demo-d9">D9</a></td><td>\(L_\Delta=I_\Delta\omega\)</td><td>CM4–CM5</td></tr>
+<tr><td><a href="#demo-d10">D10</a></td><td>Moment d'inertie du cylindre : \(I_\Delta=MR^2/2\)</td><td>CM5</td></tr>
+<tr><td><a href="#demo-d11">D11</a></td><td>Équation de rotation \(\sum M_\Delta=I_\Delta\dot\omega\)</td><td>CM5</td></tr>
+<tr><td><a href="#demo-d12">D12</a></td><td>Énergie cinétique de rotation \(E_c^*=I_\Delta\omega^2/2\)</td><td>CM6</td></tr>
+<tr><td><a href="#demo-d13">D13</a></td><td>Théorème de Steiner \(I_z=I_{z_G}+Ma^2\)</td><td>CM6</td></tr>
+<tr><td><a href="#demo-d14">D14</a></td><td>Théorème du moment cinétique dans \(R^*\)</td><td>CM6</td></tr>
+<tr><td><a href="#demo-d15">D15</a></td><td>Application : roue motorisée sans glissement</td><td>CM6</td></tr>
+</table>
+
+<h2 id="cm1">CM1 · 6 novembre 2026 — Systèmes de particules et corps rigide</h2>
+<p><strong>Source :</strong> <code>CM1_6-11-2026.pdf</code>, pages 2–4 lisibles. La page 1 n'a pas pu être transcrite automatiquement.</p>
+
+<h3>1. Quantité de mouvement d'un système</h3>
+<p>Pour un système de \(N\) particules, on note \(\vec p_i=m_i\vec v_i\) la quantité de mouvement de la particule \(i\) et :</p>
+\[ \vec P_{sys}=\sum_{i=1}^{N}\vec p_i=\sum_{i=1}^{N}m_i\vec v_i. \]
+<p>Le CM écrit le théorème de la quantité de mouvement sous la forme \(\sum_i\vec F_i=d\vec P_{sys}/dt\), puis fait apparaître la résultante des <strong>forces extérieures</strong> :</p>
+\[ \boxed{\sum_i\vec F_{ext,i}=\frac{d\vec P_{sys}}{dt}}. \]
+
+<div class="demo" id="demo-d1"><span class="tag">⭐ Démonstration D1 — Théorème de la quantité de mouvement et centre de masse</span>
+<ol>
+<li>Pour chaque particule, la deuxième loi de Newton s'écrit \(m_i\vec a_i=\vec F_i^{ext}+\sum_{j\neq i}\vec f_{j\to i}\), où \(\vec f_{j\to i}\) est la force exercée par \(j\) sur \(i\).</li>
+<li>En sommant sur toutes les particules, les forces internes se compensent deux à deux grâce à \(\vec f_{j\to i}=-\vec f_{i\to j}\). Il reste \(\sum_i m_i\vec a_i=\sum_i\vec F_i^{ext}\).</li>
+<li>Or \(\sum_i m_i\vec a_i=\dfrac{d}{dt}\sum_i m_i\vec v_i=\dfrac{d\vec P_{sys}}{dt}\), d'où le théorème.</li>
+<li>Le <strong>centre de masse</strong> \(G\) est défini par \[ \vec r_G=\frac{\sum_i m_i\vec r_i}{\sum_i m_i}=\frac1M\sum_i m_i\vec r_i,\qquad M=\sum_i m_i. \] C'est la moyenne des positions pondérée par les masses ; il reflète les symétries du système et ne coïncide en général avec aucune particule.</li>
+<li>À masses constantes, en dérivant : \[ M\vec v_G=\sum_i m_i\vec v_i=\vec P_{sys}. \]</li>
+<li>En dérivant une seconde fois, \(\dfrac{d\vec P_{sys}}{dt}=M\vec a_G\), donc :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\sum_i\vec F_{ext,i}=\frac{d\vec P_{sys}}{dt}=M\vec a_G} \]</div>
+<p>Le centre de masse se comporte donc comme une particule fictive portant toute la masse \(M\) et soumise à la résultante des forces extérieures. Dans le cas Soleil–planète, la masse très grande du Soleil place \(G\) très près de lui.</p>
+</div>
+
+<h3>2. Moment cinétique d'un système</h3>
+<p>Le moment cinétique de la particule \(i\) par rapport à \(O\) est \(\vec L_i^O=\vec r_i\wedge m_i\vec v_i\), et celui du système est \(\vec L_{sys}^O=\sum_i\vec L_i^O\). Le CM établit le théorème du moment cinétique en faisant le produit vectoriel de la deuxième loi de Newton par \(\vec r_i\), puis en sommant.</p>
+
+<div class="demo" id="demo-d2"><span class="tag">⭐ Démonstration D2 — Théorème du moment cinétique</span>
+<ol>
+<li>Pour chaque particule : \[ \vec r_i\wedge\left(\vec F_i^{ext}+\sum_{j\neq i}\vec f_{j\to i}\right)=\vec r_i\wedge m_i\vec a_i. \]</li>
+<li>Les moments des forces internes se compensent deux à deux <strong>si les interactions internes sont centrales</strong>, c'est-à-dire dirigées suivant la droite joignant les deux particules. Pour une paire \(i,j\), avec \(\vec f_{j\to i}=-\vec f_{i\to j}\), la somme des moments est proportionnelle à \((\vec r_i-\vec r_j)\wedge\vec f_{j\to i}\), nulle lorsque les deux vecteurs sont parallèles.</li>
+<li>Il reste donc \(\sum_i\vec r_i\wedge m_i\vec a_i=\sum_i\vec M_{F_i^{ext}}^O=\vec M_{ext}^O\).</li>
+<li>Or \[ \frac{d}{dt}(\vec r_i\wedge\vec v_i)=\vec v_i\wedge\vec v_i+\vec r_i\wedge\vec a_i=\vec r_i\wedge\vec a_i. \]</li>
+<li>En multipliant par \(m_i\) et en sommant, on obtient :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\vec M_{ext}^O=\sum_i\vec M_{F_i^{ext}}^O=\frac{d\vec L_{sys}^O}{dt}} \]</div>
+<div class="pitfall"><span class="tag">Hypothèse à ne pas oublier</span>La compensation des moments internes n'est pas automatique pour n'importe quelle interaction : elle utilise ici des forces internes <strong>opposées et portées par la droite des deux particules</strong>.</div>
+</div>
+
+<h3>3. Définition et condition de rigidité</h3>
+<p>Un <strong>corps rigide (CR)</strong> est un système dont la distance entre deux points quelconques \(A\) et \(B\) reste constante au cours du mouvement :</p>
+\[ d=\|\vec r_A-\vec r_B\|=\text{constante}. \]
+
+<div class="demo" id="demo-d3"><span class="tag">⭐ Démonstration D3 — Condition de rigidité</span>
+<ol>
+<li>On écrit \(d^2=(\vec r_A-\vec r_B)\cdot(\vec r_A-\vec r_B)=\text{constante}\).</li>
+<li>En dérivant par rapport au temps : \[ 0=\frac{d(d^2)}{dt}=2(\vec v_A-\vec v_B)\cdot(\vec r_A-\vec r_B). \]</li>
+<li>En posant \(\vec{AB}=\vec r_B-\vec r_A\), on obtient la condition équivalente :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{(\vec v_B-\vec v_A)\cdot\vec{AB}=0} \]</div>
+<p>Les vitesses relatives de deux points d'un corps rigide sont donc <strong>perpendiculaires à la droite qui les joint</strong>. Cette condition sera retrouvée à partir du champ de vitesses au CM3.</p>
+</div>
+
+<h2 id="cm2">CM2 · 17 novembre 2026 — Systèmes de forces équivalents et liaisons</h2>
+<p><strong>Source :</strong> <code>CM1_17-11-2026.pdf</code>. Le nom du fichier porte « CM1 », mais son contenu correspond à la suite du chapitre sur les systèmes de forces ; il est présenté ici comme CM2 pour respecter la chronologie des six documents.</p>
+
+<h3>1. Ce qui détermine le mouvement</h3>
+<p>Les équations dynamiques sont déterminées par deux grandeurs : la <strong>résultante des forces</strong> et le <strong>moment total des forces</strong> :</p>
+\[ \sum\vec F_{ext}=\frac{d\vec P_{sys}}{dt}=\frac{d\vec P_G}{dt},\qquad \vec P_G=M\vec v_G, \]
+\[ \sum\vec M_{ext}^O=\frac{d\vec L_{sys}^O}{dt}. \]
+<p>La question du CM est alors : peut-on modifier les forces appliquées à un système, ou leurs points d'application, tout en conservant le même mouvement, c'est-à-dire les mêmes équations dynamiques ?</p>
+
+<div class="demo" id="demo-d4"><span class="tag">⭐ Démonstration D4 — Déplacer une force et moment d'un couple</span>
+<h4>Déplacement le long de la droite d'action</h4>
+<ol>
+<li>Soit \(\vec F\) appliquée en \(P\), puis \(\vec F'=\vec F\) appliquée en \(P'\). La résultante est inchangée : \(\vec R'=\vec R=\vec F\).</li>
+<li>Le moment par rapport à \(O\) devient \[ \vec M_{F'}^O=\vec{OP'}\wedge\vec F'=(\vec{OP}+\vec{PP'})\wedge\vec F. \]</li>
+<li>Si \(P'\) est sur la <strong>même droite d'action</strong>, \(\vec{PP'}\) est parallèle à \(\vec F\), donc \(\vec{PP'}\wedge\vec F=\vec0\). Le moment est inchangé.</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>Une force peut être <strong>glissée le long de sa droite d'action</strong> sans modifier les équations dynamiques.</div>
+<h4>Couple de deux forces</h4>
+<p>Considérons \(\vec F\) appliquée en \(P\) et \(-\vec F\) appliquée en \(Q\), avec des droites d'action distinctes. Leur résultante est nulle, mais leur moment vaut :</p>
+\[ \vec C^O=\vec{OP}\wedge\vec F+\vec{OQ}\wedge(-\vec F)=(\vec{OP}-\vec{OQ})\wedge\vec F=\vec{QP}\wedge\vec F. \]
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\vec C^O=\vec{QP}\wedge\vec F\quad\text{ne dépend pas de }O} \]</div>
+<p>Le moment d'un couple est donc un <strong>vecteur libre</strong>. Plus généralement, lorsqu'on déplace une force sur une droite <strong>parallèle</strong> à sa droite d'action initiale, il faut lui associer un couple qui compense la variation de moment.</p>
+</div>
+
+<h3>2. Résultante de forces et point d'application</h3>
+<p>Pour deux forces non colinéaires, on peut les glisser le long de leurs droites d'action jusqu'à leur point d'intersection \(M\), puis les additionner : \(\vec R=\vec F_1+\vec F_2\) appliquée en \(M\).</p>
+<p>Pour deux forces <strong>parallèles</strong> appliquées en \(P_1\) et \(P_2\), le CM cherche le point \(O\) d'application de \(\vec R=\vec F_1+\vec F_2\) par décomposition des forces et conservation du moment.</p>
+
+<div class="demo" id="demo-d5"><span class="tag">⭐ Démonstration D5 — Forces parallèles et poids au centre de masse</span>
+<ol>
+<li>Le point \(O\) est tel que le moment de la résultante est nul par rapport à \(O\) : \[ \vec M_R^O=\vec M_{F_1}^O+\vec M_{F_2}^O=\vec{OP_1}\wedge\vec F_1+\vec{OP_2}\wedge\vec F_2=\vec0. \]</li>
+<li>En projetant les moments dans le plan, on obtient \(OP_1F_1\sin\alpha=OP_2F_2\sin\beta\). Comme \(\alpha+\beta=\pi\), \(\sin\alpha=\sin\beta\), donc :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{OP_1\,\|\vec F_1\|=OP_2\,\|\vec F_2\|} \]</div>
+<p><strong>Corollaire — le poids est appliqué au centre de masse.</strong> Pour un corps continu, chaque élément \(dm\) subit \(d\vec P=dm\,\vec g\). La résultante est \(\vec P=\int_V dm\,\vec g=M\vec g\). En prenant \(G\) comme origine, \(\vec r\,'\) désigne la position relative à \(G\) :</p>
+\[ \vec M_P^G=\int_V\vec r\,'\wedge(dm\,\vec g)=\left(\int_V\vec r\,'\,dm\right)\wedge\vec g=\vec0, \]
+<p>car \(\int_V\vec r\,'\,dm=M\vec r\,'_G=\vec0\) par définition de \(G\). Le poids peut donc être représenté par une force unique \(M\vec g\) appliquée en \(G\).</p>
+</div>
+
+<h3>3. Types de liaisons simplifiées</h3>
+<table class="data">
+<tr><th>Liaison</th><th>Réaction et condition d'équilibre</th></tr>
+<tr><td>Appui ponctuel <strong>sans frottement</strong></td><td>\(\vec R=\vec N\), normale au support au point de contact ; pour un support non plan, normale au plan tangent.</td></tr>
+<tr><td>Appui ponctuel <strong>avec frottement</strong></td><td>\(\vec R=\vec N+\vec f\) : composante normale \(\vec N\) et composante tangentielle \(\vec f\), dont le sens dépend de la tendance au mouvement.</td></tr>
+<tr><td>Articulation fixe</td><td>La réaction \(\vec R\) est a priori inconnue ; l'équilibre est possible si le système de forces équivalent a un moment nul par rapport au point d'articulation.</td></tr>
+<tr><td>Axe fixe</td><td>Il faut notamment annuler le moment par rapport à l'axe. Une force dont la droite d'action ne rencontre pas l'axe crée un moment ; sans frottement, l'équilibre peut être impossible, tandis qu'un frottement peut fournir le couple compensateur.</td></tr>
+</table>
+<p><small>Les lettres et certains schémas de liaisons sont partiellement lisibles dans le scan ; le tableau ci-dessus restitue les règles physiques visibles sans reconstruire les passages illisibles.</small></p>
+
+<h2 id="cm3">CM3 · 19 novembre 2026 — Cinématique du corps rigide</h2>
+<p><strong>Source :</strong> <code>CM3_19-11-2026.pdf</code>. Sauf indication contraire, le référentiel \(\mathcal R\) est supposé <strong>inertiel</strong>.</p>
+
+<h3>1. Les mouvements possibles</h3>
+<ul>
+<li><strong>Translation pure</strong> : tous les points du solide ont la même vitesse \(\vec v_i=\vec v\).</li>
+<li><strong>Rotation pure</strong> : le solide tourne autour d'un axe fixe \(\Delta\) et tous ses points ont le même vecteur rotation instantané \(\vec\Omega_i=\vec\Omega\).</li>
+<li><strong>Roto-translation</strong> : le solide tourne autour d'un axe \(\Delta\) qui peut lui-même se déplacer.</li>
+</ul>
+
+<div class="demo" id="demo-d6"><span class="tag">⭐ Démonstration D6 — Champ de vitesses et formule de Varignon</span>
+<h4>Rotation autour d'un axe fixe</h4>
+<ol>
+<li>On prend \(\vec\Omega=\omega\vec k\) et \(\vec r=r\vec u_r\). Pour un point à distance fixe \(r\) de l'axe, \(\vec v=\dot r\vec u_r+r\dot\theta\vec u_\theta=\omega r\vec u_\theta\), car \(\dot r=0\).</li>
+<li>Comme \(\vec k\wedge\vec u_r=\vec u_\theta\), on obtient :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\vec v=\vec\Omega\wedge\vec r=\omega r\vec u_\theta} \]</div>
+<p>Tout point de l'axe a une vitesse nulle. Le vecteur \(\vec r\) est mesuré par rapport à <strong>n'importe quel point de l'axe</strong> : changer ce point ajoute un vecteur parallèle à \(\vec\Omega\), dont le produit vectoriel avec \(\vec\Omega\) est nul.</p>
+<h4>Mouvement quelconque : composition des vitesses</h4>
+<p>Pour un point \(P\) du CR et un point de référence \(O\), le CM écrit :</p>
+\[ \boxed{\vec v_P=\vec v_O+\vec\Omega\wedge\vec{OP}}. \]
+<p>Pour deux points \(1\) et \(2\), en soustrayant les deux expressions :</p>
+\[ \vec v_2-\vec v_1=\vec\Omega\wedge(\vec r_2-\vec r_1). \]
+<p>En faisant le produit scalaire par \(\vec r_2-\vec r_1\), le second membre est nul car le produit vectoriel est perpendiculaire à \(\vec r_2-\vec r_1\). On retrouve exactement la condition de rigidité D3 ; ajouter un terme arbitraire au champ de vitesses la violerait.</p>
+<h4>Formule de Varignon</h4>
+<ol>
+<li>Écrire \(\vec{OP}=\vec{OQ}+\vec{QP}\).</li>
+<li>Soustraire \(\vec v_Q=\vec v_O+\vec\Omega\wedge\vec{OQ}\) de \(\vec v_P=\vec v_O+\vec\Omega\wedge\vec{OP}\).</li>
+</ol>
+<div class="result"><span class="tag">Résultat — Varignon</span>\[ \boxed{\vec v_P=\vec v_Q+\vec\Omega\wedge\vec{QP}} \]</div>
+<p>Si \(P\) et \(P'\) sont sur une droite parallèle à \(\Delta\), alors \(\vec{PP'}\) est parallèle à \(\vec\Omega\), donc \(\vec\Omega\wedge\vec{PP'}=\vec0\) : ces points ont la <strong>même vitesse</strong>. Le couple \((\vec v_O,\vec\Omega)\) n'est pas unique ; on peut notamment choisir le centre de masse comme point de référence.</p>
+</div>
+
+<div id="widget-meca-champ" class="widget"></div>
+
+<h3>2. Addition des vitesses angulaires</h3>
+<p>Lorsque le mouvement résulte de la composition de deux rotations pures, de vecteurs \(\vec\Omega_1\) et \(\vec\Omega_2\), le CM indique :</p>
+\[ \boxed{\vec\Omega=\vec\Omega_1+\vec\Omega_2}. \]
+
+<h2 id="cm4">CM4 · 24 novembre 2026 — Contact, référentiel barycentrique et Koenig</h2>
+<p><strong>Source :</strong> <code>CM4_24-11-2026.pdf</code>.</p>
+
+<h3>1. Solides en contact et roulement</h3>
+<ul>
+<li><strong>Avec glissement</strong> : les vitesses des points en contact ne sont pas égales. Sans frottement, une roue peut glisser sans être contrainte de tourner.</li>
+<li><strong>Sans glissement</strong> : si \(I\) est le point de la roue et \(I_s\) le point du support en contact, \[ \boxed{\vec v_{I/R}=\vec v_{I_s/S}}. \] Pour un support fixe, \(\vec v_{I_s/S}=\vec0\), donc \(\vec v_{I/R}=\vec0\).</li>
+</ul>
+<p>L'<strong>axe instantané de roto-translation</strong> \(\widetilde\Delta\) permet de décrire le mouvement comme une rotation pure autour de cet axe à l'instant considéré. Pour une roue de centre \(C\) et de rayon \(R\), le point de contact \(I\) vérifie :</p>
+\[ \vec v_I=\vec v_C+\vec\Omega\wedge\vec{CI}=\vec0. \]
+<p>Dans le cas usuel, cela donne la relation de roulement sans glissement \(\boxed{v_C=\omega R}\), avec les directions appropriées.</p>
+
+<h3>2. Référentiel barycentrique \(R^*\)</h3>
+<div class="definition"><span class="tag">Définition</span>
+\(R^*\) a pour origine \(O^*\equiv G\) et ses axes restent fixes par rapport au référentiel \(\mathcal R\) du sol. Il est donc <strong>en translation</strong> par rapport à \(\mathcal R\). Les positions dans les deux référentiels sont reliées par \(\vec r_i=\vec r_G+\vec r_i\,'\) et les vitesses par \(\vec v_i=\vec v_G+\vec v_i\,'\).</div>
+<div class="pitfall"><span class="tag">Précision importante</span>
+Le scan semble suggérer que \(R^*\) est toujours inertiel lorsque \(\mathcal R\) l'est. Ce n'est vrai que si \(G\) est en mouvement rectiligne uniforme : en général, \(R^*\) est <strong>en translation accélérée</strong> et n'est pas inertiel. Les relations de Koenig ci-dessous sont des relations cinétiques entre grandeurs calculées dans \(\mathcal R\) et \(R^*\).</div>
+
+<h3>3. Quantité de mouvement et moment cinétique</h3>
+<p>La quantité de mouvement du CR est :</p>
+\[ \vec P_{sys}=\vec P_G=M\vec v_G=M\frac{d\vec r_G}{dt}. \]
+<p>Pour le moment cinétique par rapport à \(O\), on part de \(\vec L^O=\sum_i\vec r_i\wedge m_i\vec v_i\) et \(\vec r_i=\vec r_G+\vec r_i\,'\) :</p>
+\[ \vec L^O=\vec r_G\wedge\sum_i m_i\vec v_i+\sum_i\vec r_i\,'\wedge m_i\vec v_i
+=\vec r_G\wedge\vec P_G+\sum_i\vec r_i\,'\wedge m_i\vec v_i. \]
+
+<div class="demo" id="demo-d7"><span class="tag">⭐ Démonstration D7 — Théorème de Koenig I</span>
+<ol>
+<li>On injecte \(\vec v_i=\vec v_G+\vec v_i\,'\) dans le second terme :</li>
+\[ \vec L^O=\vec r_G\wedge\vec P_G+\left(\sum_i m_i\vec r_i\,'\right)\wedge\vec v_G+\sum_i\vec r_i\,'\wedge m_i\vec v_i\,' . \]
+<li>Par définition du centre de masse dans \(R^*\), \(\sum_i m_i\vec r_i\,'=M\vec r_G^{\,*}=\vec0\). Le terme croisé disparaît.</li>
+<li>On note \(\vec L_G^{*}=\sum_i\vec r_i\,'\wedge m_i\vec v_i\,'\) le moment cinétique du système par rapport à \(G\) dans \(R^*\).</li>
+</ol>
+<div class="result"><span class="tag">Résultat — Koenig I</span>\[ \boxed{\vec L^O=\vec r_G\wedge\vec P_G+\vec L_G^{*}} \]</div>
+<p>Le premier terme est le moment cinétique du centre de masse, comme si toute la masse était concentrée en \(G\) ; le second est le moment cinétique du mouvement autour de \(G\).</p>
+</div>
+
+<h3>4. Énergie cinétique</h3>
+<p>Pour un système discret, \(E_c=\frac12\sum_i m_i v_i^2\) ; pour un corps continu, \(E_c=\frac12\int_V v^2(P)\,dm(P)\).</p>
+
+<div class="demo" id="demo-d8"><span class="tag">⭐ Démonstration D8 — Théorème de Koenig II</span>
+<ol>
+<li>On développe \(v_i^2=(\vec v_G+\vec v_i\,')\cdot(\vec v_G+\vec v_i\,')\) :</li>
+\[ E_c=\frac12\sum_i m_i v_G^2+\vec v_G\cdot\sum_i m_i\vec v_i\,'+\frac12\sum_i m_i v_i\,'^{2}. \]
+<li>Comme \(\sum_i m_i\vec r_i\,'=\vec0\), sa dérivée donne \(\sum_i m_i\vec v_i\,'=\vec0\) à masses constantes. Le terme croisé est donc nul.</li>
+<li>En posant \(E_c^*=\frac12\sum_i m_i v_i\,'^{2}\), on obtient :</li>
+</ol>
+<div class="result"><span class="tag">Résultat — Koenig II</span>\[ \boxed{E_c=\frac12 M v_G^2+E_c^*} \]</div>
+<p>Le premier terme est l'énergie cinétique du centre de masse portant toute la masse ; \(E_c^*\) est l'énergie cinétique du mouvement par rapport au centre de masse.</p>
+</div>
+
+<h3>5. Début de la dynamique du CR : projection sur l'axe</h3>
+<p>Pour un CR en rotation autour de \(\Delta\equiv z\), \(\vec\Omega=\omega\vec k\). Une masse \(m_i\) décrit un cercle de rayon \(\rho_i\) ; en écrivant \(\vec r_i=z_i\vec k+\rho_i\vec u_r\) et \(\vec v_i=\rho_i\omega\vec u_\theta\), on obtient :</p>
+\[ \vec L_i^O=m_i\vec r_i\wedge\vec v_i
+=-m_i z_i\rho_i\omega\vec u_r+m_i\rho_i^2\omega\vec k. \]
+<p>En général, \(\vec L_{sys}^O\) n'est donc <strong>pas parallèle à l'axe</strong>. Sa projection sur \(\Delta\) est en revanche simple :</p>
+\[ L_{i,z}^O=\vec L_i^O\cdot\vec k=m_i\rho_i^2\omega. \]
+
+<div class="demo" id="demo-d9"><span class="tag">⭐ Démonstration D9 — Moment cinétique projeté et moment d'inertie</span>
+<ol>
+<li>On somme les projections : \(L_z^O=\sum_i L_{i,z}^O=\omega\sum_i m_i\rho_i^2\).</li>
+<li>On définit le <strong>moment d'inertie par rapport à \(\Delta\)</strong> :</li>
+\[ I_\Delta=\sum_i m_i\rho_i^2\qquad\text{ou, en continu,}\qquad I_\Delta=\int_V\rho^2(P)\,dm(P). \]
+<li>On obtient :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{L_\Delta=L_z^O=I_\Delta\omega} \]</div>
+<p>Cette relation est une équation <strong>scalaire projetée</strong> ; elle ne signifie pas que \(\vec L^O=I_\Delta\vec\Omega\) pour un axe quelconque.</p>
+</div>
+
+<h2 id="cm5">CM5 · 26 novembre 2026 — Axes principaux, inertie et équation de rotation</h2>
+<p><strong>Source :</strong> <code>CM5_26-11-2026.pdf</code>.</p>
+
+<h3>1. Axes principaux d'inertie</h3>
+<p>Le CM recherche les axes \(\Delta\) pour lesquels \(\vec L^O\) peut s'écrire \(\vec L^O=I_\Delta\vec\Omega\). Ce sont les <strong>axes principaux d'inertie</strong>, de directions \((\vec u_1,\vec u_2,\vec u_3)\) mutuellement perpendiculaires, avec les moments correspondants \(I_1,I_2,I_3\).</p>
+<ul>
+<li>Si \(\vec\Omega=\omega\vec u_1\), alors \(\vec L^O=I_1\vec\Omega\).</li>
+<li>Tout <strong>axe de symétrie</strong> est un axe principal. Si un axe de symétrie est connu, les deux autres directions principales sont dans le plan perpendiculaire.</li>
+<li>Il peut exister plus de trois axes principaux, par exemple pour une sphère.</li>
+<li>Si \(\vec\Omega\) n'est pas porté par un axe principal, on décompose \(\vec\Omega=\omega_1\vec u_1+\omega_2\vec u_2+\omega_3\vec u_3\), et :</li>
+</ul>
+\[ \boxed{\vec L^O=I_1\omega_1\vec u_1+I_2\omega_2\vec u_2+I_3\omega_3\vec u_3}. \]
+<p>La dimension du moment d'inertie est \([I]=ML^2\), soit \(\mathrm{kg\,m^2}\) dans le SI.</p>
+
+<h3>2. Calcul des moments d'inertie</h3>
+<p>En discret, \(I_\Delta=\sum_i\rho_i^2m_i\) ; en continu, \(I_z=\int_V\rho^2(P)\,dm(P)\), où \(\rho(P)\) est la distance de \(P\) à l'axe.</p>
+
+<div class="demo" id="demo-d10"><span class="tag">⭐ Démonstration D10 — Cylindre homogène autour de son axe</span>
+<ol>
+<li>Soit \(\mu\) la masse volumique, \(dm=\mu\,dV\). En coordonnées cylindriques, \(dV=\rho\,d\rho\,d\theta\,dz\).</li>
+<li>Pour un cylindre de rayon \(R\) et de hauteur \(H\) :</li>
+\[ I_\Delta=\int_0^H\int_0^{2\pi}\int_0^R \rho^2\,\mu\,\rho\,d\rho\,d\theta\,dz
+=2\pi H\mu\int_0^R\rho^3\,d\rho
+=\frac{\pi H\mu R^4}{2}. \]
+<li>Comme \(\mu=\dfrac{M}{\pi R^2H}\), on obtient :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{I_\Delta=\frac{MR^2}{2}} \]</div>
+<p>Le résultat est indépendant de \(H\) : seule compte la distribution de masse par rapport à l'axe. À masse totale égale, plus la masse est éloignée de l'axe, plus \(I_\Delta\) est grand.</p>
+</div>
+
+<div class="demo" id="demo-d11"><span class="tag">⭐ Démonstration D11 — Équation de la rotation autour d'un axe principal</span>
+<ol>
+<li>Si \(\Delta\) est un axe principal passant par le point de référence, \(\vec L^O=I_\Delta\vec\Omega\), avec \(\vec\Omega=\omega\vec u_k\).</li>
+<li>Le théorème du moment cinétique donne \[ \sum\vec M_{F_{ext}}^O=\frac{d\vec L^O}{dt}=I_\Delta\frac{d\vec\Omega}{dt}=I_\Delta\vec\alpha, \] car \(I_\Delta\) est constant pour un CR.</li>
+<li>En projetant sur l'axe :</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\sum M_\Delta=I_\Delta\dot\omega} \]</div>
+<p>Par comparaison avec \(\sum\vec F_{ext}=M\vec a_G\), \(I_\Delta\) joue pour la rotation un rôle analogue à la masse pour la translation.</p>
+</div>
+
+<h3>3. Ne pas confondre les grandeurs</h3>
+<table class="data">
+<tr><th>Grandeur</th><th>Dimension</th><th>Nature</th></tr>
+<tr><td>Moment d'une force \(\vec M_F^O\)</td><td>\(ML^2T^{-2}\)</td><td>vecteur</td></tr>
+<tr><td>Énergie \(E\)</td><td>\(ML^2T^{-2}\)</td><td>scalaire</td></tr>
+<tr><td>Moment cinétique \(\vec L^O\)</td><td>\(ML^2T^{-1}\)</td><td>vecteur</td></tr>
+<tr><td>Moment d'inertie \(I_\Delta\)</td><td>\(ML^2\)</td><td>scalaire</td></tr>
+</table>
+<p>Le <strong>rayon de giration</strong> \(K\) est la distance à l'axe à laquelle il faudrait placer toute la masse pour obtenir le même moment d'inertie :</p>
+\[ \boxed{I_\Delta=MK^2\qquad\text{soit}\qquad K=\sqrt{\frac{I_\Delta}{M}}}. \]
+
+<h2 id="cm6">CM6 · 1er décembre 2026 — Énergie de rotation, Steiner et roulement</h2>
+<p><strong>Source :</strong> <code>CM6_1-12-2026.pdf</code>. La dernière page s'arrête au début de l'exercice du cylindre sur plan incliné.</p>
+
+<div class="demo" id="demo-d12"><span class="tag">⭐ Démonstration D12 — Énergie cinétique de rotation</span>
+<ol>
+<li>D'après Koenig II, \(E_c=\frac12Mv_G^2+E_c^*\), où \(E_c^*\) est l'énergie dans \(R^*\), ici associée à la rotation autour d'un axe passant par \(G\).</li>
+<li>Pour un solide en rotation autour de \(\widetilde\Delta\), la vitesse d'un point à la distance \(\rho(P)\) de l'axe a pour norme \(v_P=\rho(P)\omega\).</li>
+<li>Ainsi :</li>
+\[ E_c^*=\frac12\int_Vv^2(P)\,dm(P)=\frac12\omega^2\int_V\rho^2(P)\,dm(P). \]
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{E_c^*=\frac12 I_{\widetilde\Delta}\omega^2} \]</div>
+</div>
+
+<div class="demo" id="demo-d13"><span class="tag">⭐ Démonstration D13 — Théorème de Steiner</span>
+<p>On considère deux axes parallèles \(Oz\) et \(O_Gz_G\), le second passant par le centre de masse, distants de \(a\). On note \(I_z=\int dm\,\rho^2\) et \(I_{z_G}=\int dm\,\rho'^2\).</p>
+<ol>
+<li>Dans le plan perpendiculaire aux axes, on peut écrire \(x=x'\) et \(y=a+y'\).</li>
+<li>Alors :</li>
+\[ I_z=\int dm\,[x'^2+(a+y')^2]
+=\int dm\,(x'^2+y'^2)+a^2\int dm+2a\int y'\,dm. \]
+<li>Le dernier terme est nul car \(\int y'\,dm\) est la coordonnée du centre de masse dans le référentiel centré en \(G\).</li>
+</ol>
+<div class="result"><span class="tag">Résultat — Steiner</span>\[ \boxed{I_z=I_{z_G}+Ma^2} \]</div>
+</div>
+
+<div class="demo" id="demo-d14"><span class="tag">⭐ Démonstration D14 — Théorème du moment cinétique dans \(R^*\)</span>
+<ol>
+<li>Pour une force \(\vec F\) appliquée en \(P\), \(\vec r=\vec r_G+\vec r\,'\), donc \[ \vec M_F^O=\vec r\wedge\vec F=\vec r_G\wedge\vec F+\vec r\,'\wedge\vec F. \]</li>
+<li>Koenig I donne \(\vec L^O=M\vec r_G\wedge\vec v_G+\vec L_G^*\). En dérivant : \[ \frac{d\vec L^O}{dt}=M\vec v_G\wedge\vec v_G+M\vec r_G\wedge\vec a_G+\frac{d\vec L_G^*}{dt}=\vec r_G\wedge(M\vec a_G)+\frac{d\vec L_G^*}{dt}. \]</li>
+<li>En utilisant \(\sum\vec F_{ext}=M\vec a_G\) et le théorème du moment cinétique dans \(\mathcal R\), les termes en \(\vec r_G\) se compensent.</li>
+</ol>
+<div class="result"><span class="tag">Résultat</span>\[ \boxed{\sum\vec M_{F_{ext}}^{G,*}=\frac{d\vec L_G^*}{dt}} \]</div>
+<p>Le théorème du moment cinétique conserve donc la même forme lorsqu'on calcule les moments et le moment cinétique par rapport au centre de masse dans \(R^*\).</p>
+</div>
+
+<h3>Application — roue motorisée sans glissement</h3>
+<p>Le CM considère une roue de centre \(C\), de rayon \(R\) et de masse \(M\), soumise à un couple moteur \(\vec\Gamma=-\Gamma\vec k\). On cherche \(\vec\Omega\), \(\vec v_C\), la force de frottement statique \(\vec f_s\) et \(\vec a_C\).</p>
+
+<div class="demo" id="demo-d15"><span class="tag">⭐ Démonstration D15 — Roue motorisée : méthode complète</span>
+<ol>
+<li><strong>Condition de roulement sans glissement</strong> au point de contact \(P\) : \[ \vec v_P=\vec v_C+\vec\Omega\wedge\vec{CP}=\vec0\quad\Longrightarrow\quad \vec v_C=-\vec\Omega\wedge\vec{CP}. \] Avec les axes du CM, \(\vec\Omega=-\omega\vec k\) et \(\vec{CP}=-R\vec j\), d'où \(\vec v_C=\omega R\vec i\) et \(a_C=R\dot\omega\).</li>
+<li><strong>Translation du centre</strong> : \(\vec N+M\vec g+\vec f_s=M\vec a_C\). Verticalement \(N=Mg\) ; horizontalement, avec \(\vec f_s=f_s\vec i\), \(f_s=Ma_C\).</li>
+<li><strong>Rotation autour de \(C\)</strong> dans \(R^*\) : \[ \vec{CP}\wedge\vec f_s+\vec\Gamma=\frac{d\vec L_C^*}{dt},\qquad \vec L_C^*=I_\Delta\vec\Omega. \] En projetant sur \(\vec k\) : \(Rf_s-\Gamma=-I_\Delta\dot\omega\).</li>
+<li>En éliminant \(f_s\) et \(a_C\) avec \(f_s=MR\dot\omega\), on obtient la forme générale :</li>
+</ol>
+<div class="result"><span class="tag">Résultat général</span>\[ \boxed{\dot\omega=\frac{\Gamma}{I_\Delta+MR^2},\qquad a_C=\frac{\Gamma R}{I_\Delta+MR^2},\qquad f_s=\frac{M\Gamma R}{I_\Delta+MR^2}} \]</div>
+<p>Le scan aboutit à \(f_s=\Gamma/(2R)\), \(\dot\omega=\Gamma/(2MR^2)\) et \(a_C=\Gamma/(2MR)\). Ces expressions correspondent au cas particulier \(I_\Delta=MR^2\) (roue assimilée à un <strong>cerceau</strong>) ; pour un cylindre plein, \(I_\Delta=MR^2/2\) et il faut utiliser la forme générale.</p>
+</div>
+
+<div id="widget-meca-roulement" class="widget"></div>
+
+<p>Si l'on coupe le moteur (\(\Gamma=0\)), le modèle idéal donne \(f_s=0\) et \(a_C=0\) : la roue conserve sa vitesse. Dans un cas réel, les déformations du contact et le frottement de roulement doivent être pris en compte.</p>
+<div class="pitfall"><span class="tag">Condition de non-glissement</span>
+Le frottement statique doit vérifier \(f_s\leq f_s^{max}=\mu N\). Dans le cas particulier du scan (\(I_\Delta=MR^2\)), cela donne \(\Gamma/(2R)<\mu N\) ; au-delà, le roulement sans glissement n'est plus possible. En général, il faut comparer le \(f_s\) requis par la forme générale à \(\mu N\).</div>
+
+<h3>Exercice annoncé — cylindre sur plan incliné</h3>
+<p>Le dernier CM annonce des <strong>cylindres qui roulent sans glisser sur un plan incliné</strong>, avec les données \(m\), \(R\) et \(\alpha\), et demande le calcul de \(a_C\) lors de la descente d'une hauteur \(h\). <strong>La correction n'apparaît pas dans le PDF fourni</strong> : elle n'est donc pas transcrite ici.</p>
+
+<h2>L'essentiel à refaire sans les notes</h2>
+<div class="keypoint"><span class="tag">Fiche express — mécanique du CR</span>
+<ul>
+<li>\(\vec r_G=\frac1M\sum_i m_i\vec r_i\), \(\vec P_{sys}=M\vec v_G\), \(\sum\vec F_{ext}=M\vec a_G\).</li>
+<li>\(\vec M_{ext}^O=d\vec L_{sys}^O/dt\), avec compensation des moments internes pour des interactions centrales.</li>
+<li>Rigidité : \((\vec v_B-\vec v_A)\cdot\vec{AB}=0\).</li>
+<li>Champ de vitesses : \(\vec v_P=\vec v_O+\vec\Omega\wedge\vec{OP}\) ; Varignon : \(\vec v_P=\vec v_Q+\vec\Omega\wedge\vec{QP}\).</li>
+<li>Roulement sans glissement sur support fixe : \(\vec v_I=\vec0\), donc \(v_C=\omega R\).</li>
+<li>Koenig I : \(\vec L^O=\vec r_G\wedge\vec P_G+\vec L_G^*\) ; Koenig II : \(E_c=\frac12Mv_G^2+E_c^*\).</li>
+<li>\(I_\Delta=\sum_i m_i\rho_i^2=\int\rho^2dm\), \(L_\Delta=I_\Delta\omega\), \(\sum M_\Delta=I_\Delta\dot\omega\) sur un axe principal.</li>
+<li>Cylindre plein : \(I_\Delta=MR^2/2\) ; rotation : \(E_c^*=I_\Delta\omega^2/2\).</li>
+<li>Steiner : \(I_z=I_{z_G}+Ma^2\) ; rayon de giration : \(I_\Delta=MK^2\).</li>
+<li>Dans \(R^*\) : \(\sum\vec M_{ext}^{G,*}=d\vec L_G^*/dt\).</li>
+</ul>
+</div>
+
+<div class="method"><span class="tag">Méthode de révision</span>
+Pour chaque démonstration D1 à D15, refaites la preuve sur feuille blanche en suivant quatre étapes : <strong>définir le système et le référentiel → écrire la loi utilisée → faire apparaître le terme qui s'annule → encadrer le résultat</strong>. Les deux schémas interactifs permettent ensuite de vérifier les relations de Varignon et de roulement avec des valeurs numériques.</div>
+
+<div class="chapter-nav">
+<a class="btn secondary" href="index.html">← Accueil</a>
+<a class="btn secondary" href="chapitre1.html">Thermodynamique →</a>
+</div>
+<div class="card">
+<h3>✅ Marquer la page comme révisée</h3>
+<p>La progression de cette page est enregistrée séparément dans votre navigateur.</p>
+<button class="btn" id="read-toggle" data-chapter="meca"></button>
+</div>
+
+<div class="footer">L2 Révision — Mécanique : transcription nettoyée des six CM fournis. Les démonstrations sont reformulées pour la révision ; les passages illisibles ou absents des scans sont signalés.</div>
+</main>
+</body>
+</html>
