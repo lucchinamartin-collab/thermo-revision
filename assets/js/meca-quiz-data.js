@@ -115,13 +115,13 @@ const MECA_QUIZ = {
     {
       q: String.raw`Pourquoi peut-on représenter le poids d'un corps continu par une force unique appliquée en \(G\) ?`,
       choices: [
-        String.raw`Parce que \(\int_V\vec r\,'\,dm=0\) par rapport à \(G\), donc le moment du poids en \(G\) est nul`,
+        String.raw`Parce que \(\int_V\vec r'\,dm=0\) par rapport à \(G\), donc le moment du poids en \(G\) est nul`,
         String.raw`Parce que le poids est toujours uniformément réparti`,
         String.raw`Parce que la masse volumique est constante`,
         String.raw`Parce que le centre de masse est toujours au centre géométrique`
       ],
       answer: 0,
-      explain: String.raw`La résultante vaut \(M\vec g\), et son moment en \(G\) est proportionnel à \(\int_V\vec r\,'\,dm\), nul par définition du centre de masse. L'uniformité de la masse volumique n'est pas nécessaire. <a href="mecanique.html#demo-d5">Revoir D5</a>.`
+      explain: String.raw`La résultante vaut \(M\vec g\), et son moment en \(G\) est proportionnel à \(\int_V\vec r'\,dm\), nul par définition du centre de masse. L'uniformité de la masse volumique n'est pas nécessaire. <a href="mecanique.html#demo-d5">Revoir D5</a>.`
     },
     {
       q: String.raw`Quelle est la différence entre un appui ponctuel sans frottement et un appui avec frottement ?`,
@@ -246,18 +246,18 @@ const MECA_QUIZ = {
         String.raw`\(\vec L^O=\vec r_G\wedge\vec P_G+\vec L_G^*\)`
       ],
       answer: 3,
-      explain: String.raw`Le terme croisé disparaît car \(\sum_i m_i\vec r_i\,'=0\) dans le référentiel centré en \(G\). On sépare ainsi le mouvement de \(G\) et le mouvement autour de \(G\). <a href="mecanique.html#demo-d7">Revoir D7</a>.`
+      explain: String.raw`Le terme croisé disparaît car \(\sum_i m_i\vec r_i'=0\) dans le référentiel centré en \(G\). On sépare ainsi le mouvement de \(G\) et le mouvement autour de \(G\). <a href="mecanique.html#demo-d7">Revoir D7</a>.`
     },
     {
       q: String.raw`Pourquoi le terme croisé disparaît-il dans le théorème de Koenig II pour l'énergie cinétique ?`,
       choices: [
         String.raw`Parce que \(\vec v_G=0\) dans tous les référentiels`,
-        String.raw`Parce que \(\sum_i m_i\vec v_i\,'=0\), obtenu en dérivant \(\sum_i m_i\vec r_i\,'=0\)`,
+        String.raw`Parce que \(\sum_i m_i\vec v_i'=0\), obtenu en dérivant \(\sum_i m_i\vec r_i'=0\)`,
         String.raw`Parce que les vitesses relatives sont toujours nulles`,
         String.raw`Parce que l'énergie cinétique est une grandeur vectorielle`
       ],
       answer: 1,
-      explain: String.raw`Le terme croisé est \(\vec v_G\cdot\sum_i m_i\vec v_i\,'\). La définition de \(G\) impose \(\sum_i m_i\vec r_i\,'=0\), donc sa dérivée impose aussi \(\sum_i m_i\vec v_i\,'=0\) à masses constantes. <a href="mecanique.html#demo-d8">Revoir D8</a>.`
+      explain: String.raw`Le terme croisé est \(\vec v_G\cdot\sum_i m_i\vec v_i'\). La définition de \(G\) impose \(\sum_i m_i\vec r_i'=0\), donc sa dérivée impose aussi \(\sum_i m_i\vec v_i'=0\) à masses constantes. <a href="mecanique.html#demo-d8">Revoir D8</a>.`
     },
     {
       q: String.raw`Que signifie exactement \(L_\Delta=I_\Delta\omega\) ?`,

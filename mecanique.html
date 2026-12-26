@@ -176,9 +176,9 @@ Ne lisez pas les six CM une seule fois de haut en bas. Pour chaque CM : <strong>
 <li>En projetant les moments dans le plan, on obtient \(OP_1F_1\sin\alpha=OP_2F_2\sin\beta\). Comme \(\alpha+\beta=\pi\), \(\sin\alpha=\sin\beta\), donc :</li>
 </ol>
 <div class="result"><span class="tag">Résultat</span>\[ \boxed{OP_1\,\|\vec F_1\|=OP_2\,\|\vec F_2\|} \]</div>
-<p><strong>Corollaire — le poids est appliqué au centre de masse.</strong> Pour un corps continu, chaque élément \(dm\) subit \(d\vec P=dm\,\vec g\). La résultante est \(\vec P=\int_V dm\,\vec g=M\vec g\). En prenant \(G\) comme origine, \(\vec r\,'\) désigne la position relative à \(G\) :</p>
-\[ \vec M_P^G=\int_V\vec r\,'\wedge(dm\,\vec g)=\left(\int_V\vec r\,'\,dm\right)\wedge\vec g=\vec0, \]
-<p>car \(\int_V\vec r\,'\,dm=M\vec r\,'_G=\vec0\) par définition de \(G\). Le poids peut donc être représenté par une force unique \(M\vec g\) appliquée en \(G\).</p>
+<p><strong>Corollaire — le poids est appliqué au centre de masse.</strong> Pour un corps continu, chaque élément \(dm\) subit \(d\vec P=dm\,\vec g\). La résultante est \(\vec P=\int_V dm\,\vec g=M\vec g\). En prenant \(G\) comme origine, \(\vec r'\) désigne la position relative à \(G\) :</p>
+\[ \vec M_P^G=\int_V\vec r'\wedge(dm\,\vec g)=\left(\int_V\vec r'\,dm\right)\wedge\vec g=\vec0, \]
+<p>car \(\int_V\vec r'\,dm=M\vec r'_G=\vec0\) par définition de \(G\). Le poids peut donc être représenté par une force unique \(M\vec g\) appliquée en \(G\).</p>
 </div>
 
 <h3>3. Types de liaisons simplifiées</h3>
@@ -242,7 +242,7 @@ Ne lisez pas les six CM une seule fois de haut en bas. Pour chaque CM : <strong>
 <div class="method"><span class="tag">Comprendre CM4 en 3 passes</span>
 <ol>
 <li><strong>Intuition :</strong> regardez le point de contact d'une roue. En glissement, il patine ; sans glissement, sa vitesse instantanée est nulle sur un support fixe. Cette image précède la relation \(v_C=\omega R\).</li>
-<li><strong>Preuve :</strong> refaites Koenig I et II en surlignant les deux termes croisés qui disparaissent grâce à \(\sum_i m_i\vec r_i\,'=0\). Refaites aussi la projection qui conduit à \(L_\Delta=I_\Delta\omega\).</li>
+<li><strong>Preuve :</strong> refaites Koenig I et II en surlignant les deux termes croisés qui disparaissent grâce à \(\sum_i m_i\vec r_i'=0\). Refaites aussi la projection qui conduit à \(L_\Delta=I_\Delta\omega\).</li>
 <li><strong>Rappel :</strong> expliquez pourquoi \(R^*\) n'est pas toujours inertiel, pourquoi Koenig sépare le mouvement de \(G\) et celui autour de \(G\), et pourquoi \(\vec L\) peut ne pas être parallèle à l'axe. Utilisez le <a href="quiz.html#meca-cm4">quiz CM4</a> et les <a href="flashcards.html#meca-cm4">flashcards CM4</a>.</li>
 </ol></div>
 <h3>1. Solides en contact et roulement</h3>
@@ -256,23 +256,23 @@ Ne lisez pas les six CM une seule fois de haut en bas. Pour chaque CM : <strong>
 
 <h3>2. Référentiel barycentrique \(R^*\)</h3>
 <div class="definition"><span class="tag">Définition</span>
-\(R^*\) a pour origine \(O^*\equiv G\) et ses axes restent fixes par rapport au référentiel \(\mathcal R\) du sol. Il est donc <strong>en translation</strong> par rapport à \(\mathcal R\). Les positions dans les deux référentiels sont reliées par \(\vec r_i=\vec r_G+\vec r_i\,'\) et les vitesses par \(\vec v_i=\vec v_G+\vec v_i\,'\).</div>
+\(R^*\) a pour origine \(O^*\equiv G\) et ses axes restent fixes par rapport au référentiel \(\mathcal R\) du sol. Il est donc <strong>en translation</strong> par rapport à \(\mathcal R\). Les positions dans les deux référentiels sont reliées par \(\vec r_i=\vec r_G+\vec r_i'\) et les vitesses par \(\vec v_i=\vec v_G+\vec v_i'\).</div>
 <div class="pitfall"><span class="tag">Précision importante</span>
 Le scan semble suggérer que \(R^*\) est toujours inertiel lorsque \(\mathcal R\) l'est. Ce n'est vrai que si \(G\) est en mouvement rectiligne uniforme : en général, \(R^*\) est <strong>en translation accélérée</strong> et n'est pas inertiel. Les relations de Koenig ci-dessous sont des relations cinétiques entre grandeurs calculées dans \(\mathcal R\) et \(R^*\).</div>
 
 <h3>3. Quantité de mouvement et moment cinétique</h3>
 <p>La quantité de mouvement du CR est :</p>
 \[ \vec P_{sys}=\vec P_G=M\vec v_G=M\frac{d\vec r_G}{dt}. \]
-<p>Pour le moment cinétique par rapport à \(O\), on part de \(\vec L^O=\sum_i\vec r_i\wedge m_i\vec v_i\) et \(\vec r_i=\vec r_G+\vec r_i\,'\) :</p>
-\[ \vec L^O=\vec r_G\wedge\sum_i m_i\vec v_i+\sum_i\vec r_i\,'\wedge m_i\vec v_i
-=\vec r_G\wedge\vec P_G+\sum_i\vec r_i\,'\wedge m_i\vec v_i. \]
+<p>Pour le moment cinétique par rapport à \(O\), on part de \(\vec L^O=\sum_i\vec r_i\wedge m_i\vec v_i\) et \(\vec r_i=\vec r_G+\vec r_i'\) :</p>
+\[ \vec L^O=\vec r_G\wedge\sum_i m_i\vec v_i+\sum_i\vec r_i'\wedge m_i\vec v_i
+=\vec r_G\wedge\vec P_G+\sum_i\vec r_i'\wedge m_i\vec v_i. \]
 
 <div class="demo" id="demo-d7"><span class="tag">⭐ Démonstration D7 — Théorème de Koenig I</span>
 <ol>
-<li>On injecte \(\vec v_i=\vec v_G+\vec v_i\,'\) dans le second terme :</li>
-\[ \vec L^O=\vec r_G\wedge\vec P_G+\left(\sum_i m_i\vec r_i\,'\right)\wedge\vec v_G+\sum_i\vec r_i\,'\wedge m_i\vec v_i\,' . \]
-<li>Par définition du centre de masse dans \(R^*\), \(\sum_i m_i\vec r_i\,'=M\vec r_G^{\,*}=\vec0\). Le terme croisé disparaît.</li>
-<li>On note \(\vec L_G^{*}=\sum_i\vec r_i\,'\wedge m_i\vec v_i\,'\) le moment cinétique du système par rapport à \(G\) dans \(R^*\).</li>
+<li>On injecte \(\vec v_i=\vec v_G+\vec v_i'\) dans le second terme :</li>
+\[ \vec L^O=\vec r_G\wedge\vec P_G+\left(\sum_i m_i\vec r_i'\right)\wedge\vec v_G+\sum_i\vec r_i'\wedge m_i\vec v_i' . \]
+<li>Par définition du centre de masse dans \(R^*\), \(\sum_i m_i\vec r_i'=M\vec r_G^{\,*}=\vec0\). Le terme croisé disparaît.</li>
+<li>On note \(\vec L_G^{*}=\sum_i\vec r_i'\wedge m_i\vec v_i'\) le moment cinétique du système par rapport à \(G\) dans \(R^*\).</li>
 </ol>
 <div class="result"><span class="tag">Résultat — Koenig I</span>\[ \boxed{\vec L^O=\vec r_G\wedge\vec P_G+\vec L_G^{*}} \]</div>
 <p>Le premier terme est le moment cinétique du centre de masse, comme si toute la masse était concentrée en \(G\) ; le second est le moment cinétique du mouvement autour de \(G\).</p>
@@ -283,10 +283,10 @@ Le scan semble suggérer que \(R^*\) est toujours inertiel lorsque \(\mathcal R\
 
 <div class="demo" id="demo-d8"><span class="tag">⭐ Démonstration D8 — Théorème de Koenig II</span>
 <ol>
-<li>On développe \(v_i^2=(\vec v_G+\vec v_i\,')\cdot(\vec v_G+\vec v_i\,')\) :</li>
-\[ E_c=\frac12\sum_i m_i v_G^2+\vec v_G\cdot\sum_i m_i\vec v_i\,'+\frac12\sum_i m_i v_i\,'^{2}. \]
-<li>Comme \(\sum_i m_i\vec r_i\,'=\vec0\), sa dérivée donne \(\sum_i m_i\vec v_i\,'=\vec0\) à masses constantes. Le terme croisé est donc nul.</li>
-<li>En posant \(E_c^*=\frac12\sum_i m_i v_i\,'^{2}\), on obtient :</li>
+<li>On développe \(v_i^2=(\vec v_G+\vec v_i')\cdot(\vec v_G+\vec v_i')\) :</li>
+\[ E_c=\frac12\sum_i m_i v_G^2+\vec v_G\cdot\sum_i m_i\vec v_i'+\frac12\sum_i m_i v_i'^{2}. \]
+<li>Comme \(\sum_i m_i\vec r_i'=\vec0\), sa dérivée donne \(\sum_i m_i\vec v_i'=\vec0\) à masses constantes. Le terme croisé est donc nul.</li>
+<li>En posant \(E_c^*=\frac12\sum_i m_i v_i'^{2}\), on obtient :</li>
 </ol>
 <div class="result"><span class="tag">Résultat — Koenig II</span>\[ \boxed{E_c=\frac12 M v_G^2+E_c^*} \]</div>
 <p>Le premier terme est l'énergie cinétique du centre de masse portant toute la masse ; \(E_c^*\) est l'énergie cinétique du mouvement par rapport au centre de masse.</p>
@@ -401,7 +401,7 @@ Le scan semble suggérer que \(R^*\) est toujours inertiel lorsque \(\mathcal R\
 
 <div class="demo" id="demo-d14"><span class="tag">⭐ Démonstration D14 — Théorème du moment cinétique dans \(R^*\)</span>
 <ol>
-<li>Pour une force \(\vec F\) appliquée en \(P\), \(\vec r=\vec r_G+\vec r\,'\), donc \[ \vec M_F^O=\vec r\wedge\vec F=\vec r_G\wedge\vec F+\vec r\,'\wedge\vec F. \]</li>
+<li>Pour une force \(\vec F\) appliquée en \(P\), \(\vec r=\vec r_G+\vec r'\), donc \[ \vec M_F^O=\vec r\wedge\vec F=\vec r_G\wedge\vec F+\vec r'\wedge\vec F. \]</li>
 <li>Koenig I donne \(\vec L^O=M\vec r_G\wedge\vec v_G+\vec L_G^*\). En dérivant : \[ \frac{d\vec L^O}{dt}=M\vec v_G\wedge\vec v_G+M\vec r_G\wedge\vec a_G+\frac{d\vec L_G^*}{dt}=\vec r_G\wedge(M\vec a_G)+\frac{d\vec L_G^*}{dt}. \]</li>
 <li>En utilisant \(\sum\vec F_{ext}=M\vec a_G\) et le théorème du moment cinétique dans \(\mathcal R\), les termes en \(\vec r_G\) se compensent.</li>
 </ol>
