@@ -1,4 +1,22 @@
+const QUIZ_SELECTION_KEY = "thermoRevisionQuizSelection";
+
 let quizState = { subject: "thermo", chapter: "all", answered: {} };
+
+function quizSaveSelection() {
+  try {
+    localStorage.setItem(QUIZ_SELECTION_KEY, JSON.stringify({ subject: quizState.subject, chapter: quizState.chapter }));
+  } catch (e) {}
+}
+
+function quizRestoreSelection() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(QUIZ_SELECTION_KEY));
+    if (!saved || (saved.subject !== "thermo" && saved.subject !== "meca")) return;
+    quizState.subject = saved.subject;
+    const data = quizDataForSubject(saved.subject);
+    quizState.chapter = saved.chapter === "all" || data[saved.chapter] ? saved.chapter : "all";
+  } catch (e) {}
+}
 
 function quizDataForSubject(subject) {
   if (subject === "meca") return typeof MECA_QUIZ !== "undefined" ? MECA_QUIZ : {};
@@ -43,6 +61,7 @@ function quizRenderSubjectSelector() {
       quizState.subject = chip.dataset.subject;
       quizState.chapter = "all";
       quizState.answered = {};
+      quizSaveSelection();
       quizRenderSelector();
       quizRender();
     });
@@ -61,6 +80,7 @@ function quizRenderSelector() {
     chip.addEventListener("click", function () {
       quizState.chapter = chip.dataset.ch;
       quizState.answered = {};
+      quizSaveSelection();
       quizRenderSelector();
       quizRender();
     });
@@ -206,7 +226,11 @@ function quizApplyHash() {
     const chapter = hash.slice(4);
     quizState.subject = "thermo";
     quizState.chapter = QUIZ[chapter] ? chapter : "all";
+  } else {
+    quizRestoreSelection();
+    return;
   }
+  quizSaveSelection();
 }
 
 document.addEventListener("DOMContentLoaded", function () {

@@ -48,7 +48,7 @@ const MECA_FLASHCARDS = {
     },
     {
       r: String.raw`Pourquoi le poids est-il appliqué en \(G\), et quelle réaction donne un appui sans frottement ?`,
-      v: String.raw`Le moment du poids en \(G\) est nul car \(\int\vec r\,'dm=0\). Un appui sans frottement donne une réaction normale \(\vec N\) ; avec frottement, on ajoute \(\vec f\) tangentielle. → D5 et CM2`
+      v: String.raw`Le moment du poids en \(G\) est nul car \(\int\vec r'dm=0\). Un appui sans frottement donne une réaction normale \(\vec N\) ; avec frottement, on ajoute \(\vec f\) tangentielle. → D5 et CM2`
     }
   ],
   cm3: [
@@ -96,7 +96,7 @@ const MECA_FLASHCARDS = {
     },
     {
       r: String.raw`Pourquoi le terme croisé disparaît-il dans Koenig II ?`,
-      v: String.raw`Il contient \(\sum_i m_i\vec v_i\,'\), nul car \(\sum_i m_i\vec r_i\,'=0\) par définition de \(G\). Il reste \(E_c=\frac12Mv_G^2+E_c^*\). → D8`
+      v: String.raw`Il contient \(\sum_i m_i\vec v_i'\), nul car \(\sum_i m_i\vec r_i'=0\) par définition de \(G\). Il reste \(E_c=\frac12Mv_G^2+E_c^*\). → D8`
     },
     {
       r: String.raw`Pourquoi \(L_\Delta=I_\Delta\omega\) ne signifie-t-il pas toujours \(\vec L=I_\Delta\vec\Omega\) ?`,

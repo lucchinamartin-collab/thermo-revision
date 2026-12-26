@@ -1,4 +1,23 @@
+const CARDS_SELECTION_KEY = "thermoRevisionCardsSelection";
+
 let cardState = { subject: "thermo", chapter: "1", index: 0, known: 0, flipped: false, finished: false };
+
+function cardsSaveSelection() {
+  try {
+    localStorage.setItem(CARDS_SELECTION_KEY, JSON.stringify({ subject: cardState.subject, chapter: cardState.chapter }));
+  } catch (e) {}
+}
+
+function cardsRestoreSelection() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CARDS_SELECTION_KEY));
+    if (!saved || (saved.subject !== "thermo" && saved.subject !== "meca")) return;
+    cardState.subject = saved.subject;
+    const data = cardsDataForSubject(saved.subject);
+    const chapters = Object.keys(data).sort();
+    cardState.chapter = data[saved.chapter] ? saved.chapter : chapters[0];
+  } catch (e) {}
+}
 
 function cardsDataForSubject(subject) {
   if (subject === "meca") return typeof MECA_FLASHCARDS !== "undefined" ? MECA_FLASHCARDS : {};
@@ -38,6 +57,7 @@ function cardsRenderSubjectSelector() {
       cardState.known = 0;
       cardState.flipped = false;
       cardState.finished = false;
+      cardsSaveSelection();
       cardsRenderSelector();
       cardsRender();
     });
@@ -59,6 +79,7 @@ function cardsRenderSelector() {
       cardState.known = 0;
       cardState.flipped = false;
       cardState.finished = false;
+      cardsSaveSelection();
       cardsRenderSelector();
       cardsRender();
     });
@@ -151,7 +172,11 @@ function cardsApplyHash() {
     const chapter = hash.slice(4);
     cardState.subject = "thermo";
     cardState.chapter = FLASHCARDS[chapter] ? chapter : cardsChapters()[0];
+  } else {
+    cardsRestoreSelection();
+    return;
   }
+  cardsSaveSelection();
 }
 
 document.addEventListener("DOMContentLoaded", function () {
