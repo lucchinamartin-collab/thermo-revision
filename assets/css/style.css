@@ -126,6 +126,34 @@ table.data { border-collapse: collapse; width: 100%; margin: 14px 0; background:
 table.data th, table.data td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
 table.data th { background: var(--accent-soft); color: var(--accent-dark); }
 
+.formula-map {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px; margin: 18px 0;
+}
+.formula-step {
+  background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+  border-radius: var(--radius); padding: 14px 16px;
+}
+.formula-step .tag {
+  display: block; color: var(--accent-dark); font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.03em; margin-bottom: 6px; text-transform: uppercase;
+}
+.formula-step p { font-size: 0.93rem; }
+.schema-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px; margin: 18px 0;
+}
+.schema {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  margin: 0; padding: 12px;
+}
+.schema svg { display: block; height: auto; width: 100%; }
+.schema text { font-family: "Segoe UI", system-ui, sans-serif; }
+.schema figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+.schema figcaption strong { color: var(--ink); }
+.table-scroll { overflow-x: auto; }
+.variable-table { min-width: 640px; }
+
 .widget {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px; margin: 22px 0; box-shadow: 0 2px 10px rgba(20, 40, 60, 0.05);

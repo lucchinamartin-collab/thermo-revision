@@ -13,8 +13,9 @@ Site web statique de révision de **thermodynamique et de mécanique (L2 – CY 
 
 ### Mécanique
 
-- **Page `mecanique.html`** : reformulation pédagogique des **six CM fournis**, sans recopie mot à mot des scans. Les mêmes résultats et démonstrations sont conservés, avec des notations harmonisées.
-- **15 démonstrations importantes (D1 à D15)** : quantité de mouvement/centre de masse, moment cinétique, rigidité, forces équivalentes, poids en \(G\), Varignon, Koenig I et II, \(L_\Delta=I_\Delta\omega\), cylindre, équation de rotation, énergie de rotation, Steiner, moment cinétique dans \(R^*\), roue motorisée.
+- **Page `mecanique.html`** : reformulation pédagogique des **six CM fournis**, sans recopie mot à mot des scans. Les résultats et les notations sont conservés, avec des preuves express et des relations explicites entre les formules.
+- **15 repères de démonstration (D1 à D15)** : les preuves essentielles restent détaillées, tandis que les preuves secondaires sont raccourcies pour privilégier la compréhension.
+- **Carte des formules et glossaire concret** : chaque grandeur est expliquée avec son sens physique, son unité et un exemple ; des schémas SVG légendés accompagnent le centre de masse, le champ de vitesses, l'inertie et le roulement.
 - **Compréhension en trois passes pour chaque CM** : intuition physique → démonstration cachée puis refaite → rappel actif avec quiz et flashcards, puis répétition espacée à J+1, J+3 et J+7.
 - **36 questions de quiz de mécanique** (6 par CM) avec explications et liens vers les démonstrations.
 - **36 flashcards de mécanique** (6 par CM) centrées sur le sens physique, la méthode et les pièges.
@@ -40,7 +41,7 @@ Site 100 % statique (HTML/CSS/JS) ; les formules mathématiques sont rendues ave
 ```
 index.html                 Accueil : méthodes, progression, thermodynamique et mécanique
 chapitre1..5.html          Cours et démonstrations de thermodynamique
-mecanique.html             Reformulation des 6 CM, D1 à D15 et passes de compréhension
+mecanique.html             Reformulation des 6 CM, carte des formules, schémas, D1 à D15 et passes de compréhension
 quiz.html                  Quiz des deux matières avec sélecteur de matière
 flashcards.html            Flashcards des deux matières avec sélecteur de matière
 assets/css/style.css       Mise en forme commune
