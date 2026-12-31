@@ -30,7 +30,7 @@
 
 <h1>🛠️ Mécanique du corps rigide — comprendre les CM</h1>
 <div class="keypoint"><span class="tag">Une version pour comprendre, pas réciter</span>
-Les <strong>six CM fournis</strong> sont réorganisés en un parcours pédagogique : systèmes de particules, forces équivalentes, cinématique du corps rigide, Koenig, inertie, Steiner et roulement. <strong>Les résultats et les repères D1 à D15 sont conservés</strong>, mais les preuves secondaires sont raccourcies. Pour chaque notion, vous trouverez le sens concret des grandeurs, les relations entre les formules et des schémas. Les démonstrations essentielles restent signalées.</div>
+Les <strong>six CM fournis</strong> sont réorganisés en un parcours pédagogique : systèmes de particules, forces équivalentes, cinématique du corps rigide, Koenig, inertie, Steiner et roulement. <strong>Les résultats et les repères D1 à D15 sont conservés</strong>, mais les preuves secondaires sont raccourcies. Pour chaque notion, vous trouverez le sens concret des grandeurs, les relations entre les formules et des schémas. Des blocs <strong>« À quoi ça sert ? »</strong> et une <strong>carte finale cliquable</strong> indiquent quand utiliser chaque relation. Les démonstrations essentielles restent signalées.</div>
 
 <div class="pitfall"><span class="tag">Note sur les sources</span>
 Les PDF sont des notes manuscrites scannées. Les notations sont harmonisées (\(G\) pour le centre de masse, \(\vec\Omega\) pour le vecteur rotation) et les équations sont réécrites en LaTeX pour être révisables. Les passages trop dégradés sont signalés plutôt qu'inventés : la page 1 du fichier <code>CM1_6-11-2026.pdf</code> n'a pas pu être extraite automatiquement, et la fin du CM du 1/12 est coupée dans le scan fourni.</div>
@@ -44,6 +44,7 @@ Les PDF sont des notes manuscrites scannées. Les notations sont harmonisées (\
 <li><a href="#cm5">CM5 · 26/11 — Inertie et rotation</a></li>
 <li><a href="#cm6">CM6 · 1/12 — Énergie, Steiner, roulement</a></li>
 <li><a href="#carte-formules">Carte des formules</a></li>
+<li><a href="#carte-finale">Carte finale : utilité et enchaînement</a></li>
 <li><a href="#grandeurs">Chaque grandeur concrètement</a></li>
 <li><a href="#schemas">Schémas de synthèse</a></li>
 <li><a href="#passes">Les trois passes de compréhension</a></li>
@@ -71,13 +72,13 @@ Ne lisez pas les six CM une seule fois de haut en bas. Pour chaque CM : <strong>
 \vec P_{sys}=M\vec v_G
 \;\Longrightarrow\;
 \sum\vec F_{ext}=M\vec a_G. \]
-<p><strong>Lecture :</strong> on dérive une fois la position de \(G\) pour obtenir la vitesse, puis on utilise Newton. Les forces internes ne sont pas oubliées : elles se compensent dans le bilan.</p>
+<p><strong>À quoi ça sert :</strong> prévoir l'accélération de \(G\) sans étudier chaque particule. <strong>Enchaînement :</strong> on dérive la position de \(G\) pour obtenir la vitesse, puis on utilise Newton ; les forces internes se compensent dans le bilan.</p>
 </div>
 <div class="formula-step"><span class="tag">2 · Du référentiel au théorème de Koenig</span>
 \[ \vec r_i=\vec r_G+\vec r_i',\qquad \sum_i m_i\vec r_i'=\vec0. \]
 \[ \Downarrow \]
 \[ \vec L^O=\vec r_G\wedge\vec P_G+\vec L_G^*,\qquad E_c=\frac12Mv_G^2+E_c^*. \]
-<p><strong>Lecture :</strong> le terme croisé disparaît parce que \(G\) est le centre de masse. On sépare donc le mouvement d'ensemble et le mouvement autour de \(G\).</p>
+<p><strong>À quoi ça sert :</strong> calculer \(\vec L\) ou \(E_c\) en séparant translation et rotation, sans termes croisés compliqués. <strong>Enchaînement :</strong> le terme croisé disparaît parce que \(G\) est le centre de masse.</p>
 </div>
 <div class="formula-step"><span class="tag">3 · De la rigidité au champ de vitesses</span>
 \[ (\vec v_B-\vec v_A)\cdot\vec{AB}=0
@@ -85,7 +86,7 @@ Ne lisez pas les six CM une seule fois de haut en bas. Pour chaque CM : <strong>
 \vec v_P=\vec v_O+\vec\Omega\wedge\vec{OP}. \]
 \[ \Downarrow \]
 \[ \vec v_P=\vec v_Q+\vec\Omega\wedge\vec{QP}\quad\text{(Varignon)}. \]
-<p><strong>Lecture :</strong> le premier terme est la translation du point de référence ; le second est la rotation. Changer de point de référence ne change pas le mouvement réel.</p>
+<p><strong>À quoi ça sert :</strong> trouver la vitesse d'un point quelconque à partir d'un point dont on connaît la vitesse. <strong>Enchaînement :</strong> le premier terme translate le solide, le second décrit la rotation ; Varignon permet de changer de référence.</p>
 </div>
 <div class="formula-step"><span class="tag">4 · De la distance à l'axe à l'inertie</span>
 \[ v_P=\rho\omega
@@ -95,7 +96,7 @@ E_c^*=\frac12\int\rho^2\omega^2\,dm
 \[ L_\Delta=I_\Delta\omega
 \;\Longrightarrow\;
 \sum M_\Delta=I_\Delta\dot\omega. \]
-<p><strong>Lecture :</strong> \(\rho\) est la distance à l'axe. La dernière relation suppose un <strong>axe principal</strong> et un moment d'inertie constant.</p>
+<p><strong>À quoi ça sert :</strong> calculer l'énergie de rotation et relier le couple moteur à l'accélération angulaire. <strong>Enchaînement :</strong> \(\rho\) est la distance à l'axe ; la dernière relation suppose un <strong>axe principal</strong> et un moment d'inertie constant.</p>
 </div>
 <div class="formula-step"><span class="tag">5 · Steiner et roulement : deux outils complémentaires</span>
 \[ I_z=I_{z_G}+Ma^2. \]
@@ -104,13 +105,13 @@ E_c^*=\frac12\int\rho^2\omega^2\,dm
 v_C=\omega R
 \;\Longrightarrow\;
 a_C=R\dot\omega. \]
-<p><strong>Lecture :</strong> Steiner déplace l'axe ; le roulement relie la translation du centre à la rotation. Il faut ensuite ajouter Newton en translation et en rotation pour trouver les forces.</p>
+<p><strong>À quoi ça sert :</strong> transférer \(I\) vers un autre axe et relier la vitesse du centre à la rotation d'une roue. <strong>Enchaînement :</strong> Steiner déplace l'axe ; le roulement impose \(v_C=\omega R\), puis Newton donne les forces.</p>
 </div>
 <div class="formula-step"><span class="tag">6 · Les deux équations qui pilotent une roue</span>
 \[ \sum\vec F_{ext}=M\vec a_C,\qquad \sum M_C=I_\Delta\dot\omega. \]
 \[ \Downarrow\quad\text{avec }v_C=\omega R \]
 \[ \dot\omega=\frac{\Gamma}{I_\Delta+MR^2},\qquad f_s=\frac{M\Gamma R}{I_\Delta+MR^2}. \]
-<p><strong>Lecture :</strong> le couple moteur \(\Gamma\) fait tourner la roue ; le frottement \(f_s\) la fait avancer. Le non-glissement n'est possible que si \(f_s\leq\mu N\).</p>
+<p><strong>À quoi ça sert :</strong> déterminer \(\dot\omega\), \(a_C\) et \(f_s\) pour une roue motorisée, puis vérifier que le contact ne glisse pas. <strong>Enchaînement :</strong> le couple \(\Gamma\) fait tourner la roue, le frottement \(f_s\) la fait avancer, et il faut \(f_s\leq\mu N\).</p>
 </div>
 </div>
 
@@ -220,6 +221,14 @@ a_C=R\dot\omega. \]
 <li><strong>Preuve :</strong> cachez D1, D2 et D3. Refaites la somme des lois de Newton, puis le produit vectoriel par \(\vec r_i\), et enfin la dérivation de \(d^2\). Repérez précisément où les termes internes s'annulent.</li>
 <li><strong>Rappel :</strong> sans notes, expliquez pourquoi \(\vec P_{sys}=M\vec v_G\), pourquoi les moments internes ne s'annulent que pour des interactions centrales, et ce que signifie géométriquement la rigidité. Testez-vous avec le <a href="quiz.html#meca-cm1">quiz CM1</a> et les <a href="flashcards.html#meca-cm1">flashcards CM1</a>.</li>
 </ol></div>
+<div class="keypoint utility-block"><span class="tag">À quoi ça sert ?</span>
+<p><strong>Pour répondre à « comment le système se déplace-t-il ? » sans suivre chaque particule.</strong></p>
+<ul>
+<li>Calculer l'accélération de \(G\) à partir des forces extérieures avec \(\sum\vec F_{ext}=M\vec a_G\).</li>
+<li>Choisir le système pour utiliser l'annulation des forces internes dans le bilan.</li>
+<li>Vérifier la rigidité avec \((\vec v_B-\vec v_A)\cdot\vec{AB}=0\) : les points ne se rapprochent pas et ne s'écartent pas.</li>
+</ul></div>
+
 <h3>1. Quantité de mouvement d'un système</h3>
 <p>Pour un système de \(N\) particules, on note \(\vec p_i=m_i\vec v_i\) la quantité de mouvement de la particule \(i\) et :</p>
 \[ \vec P_{sys}=\sum_{i=1}^{N}\vec p_i=\sum_{i=1}^{N}m_i\vec v_i. \]
@@ -260,6 +269,14 @@ a_C=R\dot\omega. \]
 <li><strong>Preuve :</strong> refaites D4 pour une force glissée sur sa droite d'action, puis pour un couple. Refaites D5 en écrivant explicitement le moment nul qui fixe le point de la résultante et celui du poids en \(G\).</li>
 <li><strong>Rappel :</strong> expliquez pourquoi un déplacement parallèle nécessite un couple, pourquoi le moment d'un couple ne dépend pas de \(O\), et pourquoi un appui sans frottement donne une réaction normale. Utilisez le <a href="quiz.html#meca-cm2">quiz CM2</a> et les <a href="flashcards.html#meca-cm2">flashcards CM2</a>.</li>
 </ol></div>
+<div class="keypoint utility-block"><span class="tag">À quoi ça sert ?</span>
+<p><strong>Pour remplacer plusieurs forces par un modèle plus simple et trouver les réactions d'un support.</strong></p>
+<ul>
+<li>Glisser une force sur sa droite d'action sans changer le mouvement.</li>
+<li>Remplacer des forces parallèles par une résultante appliquée au <strong>bon point</strong>, en conservant le moment.</li>
+<li>Choisir un point \(O\) qui annule le moment d'une réaction inconnue et simplifie l'équation.</li>
+</ul></div>
+
 <h3>1. Ce qui détermine le mouvement</h3>
 <p>Les équations dynamiques sont déterminées par deux grandeurs : la <strong>résultante des forces</strong> et le <strong>moment total des forces</strong> :</p>
 \[ \sum\vec F_{ext}=\frac{d\vec P_{sys}}{dt}=\frac{d\vec P_G}{dt},\qquad \vec P_G=M\vec v_G, \]
@@ -304,6 +321,14 @@ a_C=R\dot\omega. \]
 <li><strong>Preuve :</strong> refaites D6 en partant de \(\vec v=\omega r\vec u_\theta\), puis établissez le champ général et Varignon. Vérifiez à chaque étape que la condition de rigidité D3 est conservée.</li>
 <li><strong>Rappel :</strong> expliquez pourquoi le point de référence est arbitraire, pourquoi les points d'une droite parallèle à l'axe ont la même vitesse, et dans quel ordre écrire les produits vectoriels. Faites le <a href="quiz.html#meca-cm3">quiz CM3</a> et les <a href="flashcards.html#meca-cm3">flashcards CM3</a>.</li>
 </ol></div>
+<div class="keypoint utility-block"><span class="tag">À quoi ça sert ?</span>
+<p><strong>Pour calculer la vitesse de n'importe quel point du solide à partir d'un point connu.</strong></p>
+<ul>
+<li>Utiliser \(\vec v_P=\vec v_O+\vec\Omega\wedge\vec{OP}\) quand on connaît \(v_O\) et la rotation.</li>
+<li>Changer de point de référence avec Varignon pour simplifier les vecteurs.</li>
+<li>Imposer \(\vec v_I=\vec0\) au contact pour traduire un roulement sans glissement.</li>
+</ul></div>
+
 <h3>1. Les mouvements possibles</h3>
 <ul>
 <li><strong>Translation pure</strong> : tous les points du solide ont la même vitesse \(\vec v_i=\vec v\).</li>
@@ -334,6 +359,14 @@ a_C=R\dot\omega. \]
 <li><strong>Preuve :</strong> refaites Koenig I et II en surlignant les deux termes croisés qui disparaissent grâce à \(\sum_i m_i\vec r_i'=0\). Refaites aussi la projection qui conduit à \(L_\Delta=I_\Delta\omega\).</li>
 <li><strong>Rappel :</strong> expliquez pourquoi \(R^*\) n'est pas toujours inertiel, pourquoi Koenig sépare le mouvement de \(G\) et celui autour de \(G\), et pourquoi \(\vec L\) peut ne pas être parallèle à l'axe. Utilisez le <a href="quiz.html#meca-cm4">quiz CM4</a> et les <a href="flashcards.html#meca-cm4">flashcards CM4</a>.</li>
 </ol></div>
+<div class="keypoint utility-block"><span class="tag">À quoi ça sert ?</span>
+<p><strong>Pour séparer le déplacement de \(G\) de la rotation et analyser un contact sans se tromper de référentiel.</strong></p>
+<ul>
+<li>Calculer \(\vec L\) avec Koenig I et \(E_c\) avec Koenig II, sans termes croisés.</li>
+<li>Choisir \(R^*\) pour étudier le mouvement autour de \(G\), tout en vérifiant s'il est inertiel.</li>
+<li>Relier les vitesses des points en contact pour décider s'il y a glissement.</li>
+</ul></div>
+
 <h3>1. Solides en contact et roulement</h3>
 <ul>
 <li><strong>Avec glissement</strong> : les vitesses des points en contact ne sont pas égales. Sans frottement, une roue peut glisser sans être contrainte de tourner.</li>
@@ -395,6 +428,14 @@ Le scan semble suggérer que \(R^*\) est toujours inertiel lorsque \(\mathcal R\
 <li><strong>Preuve :</strong> refaites l'intégrale du cylindre D10 sans regarder le résultat, puis déduisez D11 de \(\vec L=I_\Delta\vec\Omega\) sur un axe principal. Vérifiez les unités à chaque étape.</li>
 <li><strong>Rappel :</strong> expliquez pourquoi \(L_\Delta=I_\Delta\omega\) ne suffit pas à affirmer \(\vec L=I_\Delta\vec\Omega\), pourquoi \(I_\Delta\) est analogue à une masse, et ce que mesure \(K\). Faites le <a href="quiz.html#meca-cm5">quiz CM5</a> et les <a href="flashcards.html#meca-cm5">flashcards CM5</a>.</li>
 </ol></div>
+<div class="keypoint utility-block"><span class="tag">À quoi ça sert ?</span>
+<p><strong>Pour prévoir si une rotation démarre ou freine facilement, et calculer le couple nécessaire.</strong></p>
+<ul>
+<li>Comparer deux formes avec \(I_\Delta=\sum_i m_i\rho_i^2\) : plus la masse est loin de l'axe, plus la rotation est difficile à modifier.</li>
+<li>Utiliser \(L_\Delta=I_\Delta\omega\) pour relier rotation et moment cinétique.</li>
+<li>Utiliser \(\sum M_\Delta=I_\Delta\dot\omega\) pour trouver l'accélération angulaire produite par un couple.</li>
+</ul></div>
+
 <h3>1. Axes principaux d'inertie</h3>
 <p>Le CM recherche les axes \(\Delta\) pour lesquels \(\vec L^O\) peut s'écrire \(\vec L^O=I_\Delta\vec\Omega\). Ce sont les <strong>axes principaux d'inertie</strong>, de directions \((\vec u_1,\vec u_2,\vec u_3)\) mutuellement perpendiculaires, avec les moments correspondants \(I_1,I_2,I_3\).</p>
 <ul>
@@ -445,6 +486,14 @@ Une masse \(m\) placée à \(\rho=0{,}5\ \mathrm{m}\) contribue \(m\times0{,}25\
 <li><strong>Preuve :</strong> refaites D12 et D13 en identifiant le terme croisé nul. Pour D15, écrivez d'abord les trois équations — roulement, translation, rotation — avant de les combiner ; ne mémorisez pas seulement le résultat final.</li>
 <li><strong>Rappel :</strong> expliquez pourquoi les formules avec un facteur \(2\) supposent \(I_\Delta=MR^2\), et pourquoi il faut comparer \(f_s\) à \(\mu N\). Terminez par le <a href="quiz.html#meca-cm6">quiz CM6</a> et les <a href="flashcards.html#meca-cm6">flashcards CM6</a>, puis refaites une seconde passe à J+1 et J+7.</li>
 </ol></div>
+
+<div class="keypoint utility-block"><span class="tag">À quoi ça sert ?</span>
+<p><strong>Pour résoudre les problèmes d'énergie, de changement d'axe et de roue qui roule.</strong></p>
+<ul>
+<li>Calculer l'énergie de rotation avec \(E_c^*=\frac12I_\Delta\omega^2\).</li>
+<li>Transférer le moment d'inertie vers un axe parallèle avec Steiner : \(I_z=I_{z_G}+Ma^2\).</li>
+<li>Combiner roulement, translation et rotation pour trouver \(a_C\), \(\dot\omega\) et \(f_s\), puis vérifier \(f_s\leq\mu N\).</li>
+</ul></div>
 
 <div class="demo" id="demo-d12"><span class="tag">⭐ Démonstration D12 — preuve express de l'énergie de rotation</span>
 <p>Dans le référentiel lié à \(G\), un point à distance \(\rho\) de l'axe a \(v=\rho\omega\). En substituant dans \(E_c^*=\frac12\int v^2\,dm\), \(\omega\) sort de l'intégrale :</p>
@@ -504,6 +553,52 @@ Le frottement statique doit vérifier \(f_s\leq f_s^{max}=\mu N\). Dans le cas p
 <li>Dans \(R^*\) : \(\sum\vec M_{ext}^{G,*}=d\vec L_G^*/dt\).</li>
 </ul>
 </div>
+
+<section class="card final-formula-card" id="carte-finale">
+<h2>🧭 Carte finale — quelle formule utiliser, et dans quel ordre ?</h2>
+<p>La carte du haut explique <strong>d'où viennent</strong> les relations. Celle-ci sert <strong>pendant un exercice</strong> : partez de la grandeur connue, suivez la flèche, puis cliquez sur une étape pour revoir la démonstration.</p>
+<div class="final-chain-grid">
+<div class="final-chain">
+<a class="formula-node" href="#demo-d1"><strong>1 · Décrire la translation</strong><span class="node-formula">\(\vec r_G=\frac1M\sum_i m_i\vec r_i\)</span><small>Sert à localiser le centre de masse et à obtenir \(v_G\) en dérivant.</small></a>
+<div class="chain-arrow">↓ dériver, puis appliquer Newton</div>
+<a class="formula-node" href="#demo-d1"><strong>2 · Relier les forces au mouvement</strong><span class="node-formula">\(\sum\vec F_{ext}=M\vec a_G\)</span><small>Sert à trouver l'accélération de l'ensemble sans suivre chaque particule.</small></a>
+</div>
+<div class="final-chain">
+<a class="formula-node" href="#demo-d7"><strong>1 · Séparer les mouvements</strong><span class="node-formula">\(\vec r_i=\vec r_G+\vec r_i'\)</span><small>Sert à écrire chaque position comme translation de \(G\) + position relative.</small></a>
+<div class="chain-arrow">↓ le terme croisé est nul en \(G\)</div>
+<a class="formula-node" href="#demo-d8"><strong>2 · Appliquer Koenig</strong><span class="node-formula">\(E_c=\frac12Mv_G^2+E_c^*\)</span><small>Sert à séparer l'énergie de translation et celle de rotation.</small></a>
+<div class="chain-arrow">↓ pour une rotation, \(v=\rho\omega\)</div>
+<a class="formula-node" href="#demo-d12"><strong>3 · Calculer l'énergie de rotation</strong><span class="node-formula">\(E_c^*=\frac12I_\Delta\omega^2\)</span><small>Sert à évaluer l'énergie stockée dans la rotation.</small></a>
+</div>
+<div class="final-chain">
+<a class="formula-node" href="#demo-d9"><strong>1 · Partir de la distance à l'axe</strong><span class="node-formula">\(v=\rho\omega\)</span><small>Sert à relier la vitesse d'un point à sa distance \(\rho\) à l'axe.</small></a>
+<div class="chain-arrow">↓ sommer \(m\rho^2\)</div>
+<a class="formula-node" href="#demo-d9"><strong>2 · Calculer l'inertie</strong><span class="node-formula">\(I_\Delta=\sum_i m_i\rho_i^2\)</span><small>Sert à mesurer la difficulté à modifier la rotation.</small></a>
+<div class="chain-arrow">↓ projeter puis dériver sur un axe principal</div>
+<a class="formula-node" href="#demo-d11"><strong>3 · Relier couple et rotation</strong><span class="node-formula">\(L_\Delta=I_\Delta\omega\ \Longrightarrow\ \sum M_\Delta=I_\Delta\dot\omega\)</span><small>Sert à trouver l'accélération angulaire produite par un couple.</small></a>
+</div>
+<div class="final-chain">
+<a class="formula-node" href="#demo-d15"><strong>1 · Traduire le contact</strong><span class="node-formula">\(\vec v_I=\vec0\)</span><small>Sert à exprimer l'absence de glissement au point de contact.</small></a>
+<div class="chain-arrow">↓ sur un support fixe</div>
+<a class="formula-node" href="#demo-d15"><strong>2 · Relier translation et rotation</strong><span class="node-formula">\(v_C=\omega R\)</span><small>Sert à passer de la vitesse du centre à la vitesse angulaire.</small></a>
+<div class="chain-arrow">↓ ajouter Newton en translation et en rotation</div>
+<a class="formula-node" href="#demo-d15"><strong>3 · Résoudre la roue motorisée</strong><span class="node-formula">\(\dot\omega=\frac{\Gamma}{I_\Delta+MR^2}\)</span><small>Sert à calculer \(\dot\omega\), \(a_C\) et \(f_s\), puis à vérifier \(f_s\leq\mu N\).</small></a>
+</div>
+</div>
+<div class="final-branches">
+<a class="formula-node" href="#demo-d13"><strong>Branche · changer d'axe</strong><span class="node-formula">\(I_z=I_{z_G}+Ma^2\)</span><small>Steiner sert quand l'axe ne passe pas par \(G\).</small></a>
+<a class="formula-node" href="#demo-d6"><strong>Branche · changer de point de référence</strong><span class="node-formula">\(\vec v_P=\vec v_Q+\vec\Omega\wedge\vec{QP}\)</span><small>Varignon sert à simplifier le choix du point \(Q\).</small></a>
+</div>
+<div class="final-branches">
+<a class="formula-node" href="#demo-d2"><strong>Outil · moment cinétique</strong><span class="node-formula">\(\vec M_{ext}^O=\frac{d\vec L_{sys}^O}{dt}\)</span><small>Sert à relier les forces extérieures à la rotation autour de \(O\).</small></a>
+<a class="formula-node" href="#demo-d3"><strong>Outil · rigidité</strong><span class="node-formula">\((\vec v_B-\vec v_A)\cdot\vec{AB}=0\)</span><small>Sert à vérifier que deux points du solide conservent leur distance.</small></a>
+<a class="formula-node" href="#demo-d4"><strong>Outil · forces équivalentes</strong><span class="node-formula">\(\vec C^O=\vec{QP}\wedge\vec F\)</span><small>Sert à simplifier un système de forces sans changer son effet.</small></a>
+<a class="formula-node" href="#demo-d5"><strong>Outil · poids en \(G\)</strong><span class="node-formula">\(\vec M_P^G=\vec0\)</span><small>Sert à remplacer le poids distribué par \(M\vec g\) appliqué en \(G\).</small></a>
+<a class="formula-node" href="#demo-d10"><strong>Outil · cylindre plein</strong><span class="node-formula">\(I_\Delta=\frac{MR^2}{2}\)</span><small>Sert à calculer directement son moment d'inertie autour de son axe.</small></a>
+<a class="formula-node" href="#demo-d14"><strong>Outil · référentiel barycentrique</strong><span class="node-formula">\(\sum\vec M_{ext}^{G,*}=\frac{d\vec L_G^*}{dt}\)</span><small>Sert à étudier la rotation autour de \(G\) dans \(R^*\).</small></a>
+</div>
+<div class="final-method"><strong>Réflexe d'exercice :</strong> écrivez d'abord ce que vous cherchez et ce que vous connaissez. Choisissez ensuite le système et le référentiel, suivez une seule chaîne de la carte, et vérifiez les hypothèses (axe principal, \(I\) constant, contact sans glissement) ainsi que les unités.</div>
+</section>
 
 <div class="method"><span class="tag">Méthode de révision</span>
 Pour les démonstrations essentielles, refaites la preuve sur feuille blanche en suivant quatre étapes : <strong>définir le système et le référentiel → écrire la loi utilisée → faire apparaître le terme qui s'annule → encadrer le résultat</strong>. Pour les autres, reconstituez la relation à partir de la carte des formules. Les schémas et les deux widgets permettent ensuite de vérifier les relations avec des valeurs numériques.</div>
