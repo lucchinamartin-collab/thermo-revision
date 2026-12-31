@@ -15,7 +15,7 @@ Site web statique de révision de **thermodynamique et de mécanique (L2 – CY 
 
 - **Page `mecanique.html`** : reformulation pédagogique des **six CM fournis**, sans recopie mot à mot des scans. Les résultats et les notations sont conservés, avec des preuves express et des relations explicites entre les formules.
 - **15 repères de démonstration (D1 à D15)** : les preuves essentielles restent détaillées, tandis que les preuves secondaires sont raccourcies pour privilégier la compréhension.
-- **Carte des formules et glossaire concret** : chaque grandeur est expliquée avec son sens physique, son unité et un exemple ; des schémas SVG légendés accompagnent le centre de masse, le champ de vitesses, l'inertie et le roulement.
+- **Cartes des formules et explications d'usage** : la carte du haut explique les démonstrations, une carte finale cliquable indique quelle formule utiliser dans un exercice, et des blocs « À quoi ça sert ? » précisent l'utilité de chaque CM. Le glossaire donne le sens physique, l'unité et un exemple de chaque grandeur ; des schémas SVG légendés accompagnent le centre de masse, le champ de vitesses, l'inertie et le roulement.
 - **Compréhension en trois passes pour chaque CM** : intuition physique → démonstration cachée puis refaite → rappel actif avec quiz et flashcards, puis répétition espacée à J+1, J+3 et J+7.
 - **36 questions de quiz de mécanique** (6 par CM) avec explications et liens vers les démonstrations.
 - **36 flashcards de mécanique** (6 par CM) centrées sur le sens physique, la méthode et les pièges.
